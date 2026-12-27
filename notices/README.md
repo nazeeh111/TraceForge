@@ -1,0 +1,5 @@
+# Inputs and terms
+
+* The LLVM rows are transformed straight-line word expressions extracted from the [InstCombine tests](https://github.com/llvm/llvm-project/tree/b2a99071d764f2f65aa5b4e0bac0e7fae0b8ba47/llvm/test/Transforms/InstCombine). The data files retain repository, path, revision, line, function and source digest. These derivatives are covered by [Apache-2.0 WITH LLVM-exception](LLVM.txt). We removed test expectations and lowered typed integer instructions to a two-state expression tree, with port renaming and constants rendered as raw words.
+* The decoder and its starting weights come from [AutoResearch-X](https://github.com/nazeeh111/AutoResearch-X/tree/d64a05fe8a214c96e08735ccff933433ff962baa), [MIT](AutoResearch-X.txt). The study identifies the original checkpoint by digest, retains only model weights and trains separate local policies. These are independent of the Trace-RTL-1B weights.
+* Original code, generated word programs and application cases use [MIT](../LICENSE). External synthesis, routing, SMT and Python tools are installed separately. No vendor PDK or third-party raw repository is included.
