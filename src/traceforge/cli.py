@@ -10,6 +10,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from .compiler import library, optimize
+from .forge import forge
 from .frontend import load_input
 from .ir import loads, require
 from .proof import prove_rule, whole
@@ -94,8 +95,22 @@ def main(argv=None):
     opt.add_argument("--seed", default=19, type=int)
     opt.add_argument("--mhz", default=50, type=int)
     opt.add_argument("--steps", default=1, type=int)
+    build = commands.add_parser("forge", help="check proposed replacements against their source")
+    build.add_argument("source", type=Path)
+    build.add_argument("--proposals", required=True, type=Path)
+    build.add_argument("--also", nargs="*", default=[])
+    build.add_argument("--out", required=True, type=Path)
     args = ap.parse_args(argv)
     try:
+        if args.cmd == "forge":
+            design, text = load_input(args.source.read_bytes(), args.source.suffix[1:])
+            proposals = loads(args.proposals.read_bytes())
+            rules, checks = forge(design, text, proposals, args.also)
+            args.out.mkdir(parents=True, exist_ok=False)
+            (args.out / "checks.json").write_text(dump(checks))
+            (args.out / "rules.json").write_text(dump(rules))
+            print(f"Admitted {len(rules)} typed rules from {len(checks)} proposals.")
+            return 0 if rules else 2
         if args.cmd == "prove":
             rules = library(loads(args.rules.read_bytes()))
             require(rules, "empty library")

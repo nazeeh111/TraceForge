@@ -1,0 +1,4 @@
+[
+  {"name":"drop_overlap","output":"y","rhs":["or","a","b"]},
+  {"name":"combine","output":"y","rhs":["add","a","b"]}
+]

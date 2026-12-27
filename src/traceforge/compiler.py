@@ -6,8 +6,9 @@ import itertools
 from dataclasses import dataclass
 
 from .ir import Design, Rule, cost, encode, match, require, sites, subst
-from .proof import applicable, prove_rule, whole
+from .proof import Query, applicable, prove_rule, whole
 from .rtl import check_rtl, route, verilog
+from .semantics import evaluate
 
 COMM = {"add", "or", "and", "xor", "mul"}
 
@@ -83,11 +84,43 @@ def proposals(design, rules):
                 if repl == original:
                     continue
                 p = Proposal(r, key, path, binding, repl, cost(original) - cost(repl))
-                found.setdefault((key, path, r.name, encode(repl)), p)
+                found.setdefault((key, path, r.name, encode(repl), encode(binding)), p)
                 require(len(found) <= 4096, "too many matches")
     return sorted(
         found.values(), key=lambda p: (-p.gain, p.key, p.path, p.rule.name, encode(p.replacement))
     )
+
+
+def may_apply(design, proposal):
+    """Fast *rejection* by concrete counterexample, positive decisions require proof."""
+    if not proposal.rule.when:
+        return True
+    conditions = tuple(subst(g, proposal.bindings) for g in proposal.rule.when)
+    m = (1 << design.width) - 1
+    probes = (0, m, 1, 2, 3, 7, 9, 0x55555555 & m, 0xAAAAAAAA & m)
+    for i in range(len(probes) * 2):
+        env = {
+            n: probes[(i if i < len(probes) else i + j) % len(probes)]
+            for j, n in enumerate(design.inputs)
+        }
+
+        def holds(ps):
+            return all(evaluate(p, env, design.width, design.signed) for p in ps)
+
+        if holds(design.legal) and not holds(conditions):
+            return False
+    # A satisfiable violation is an ordinary non-match. Any solver uncertainty
+    # raises and aborts the transaction. Recheck inside the final proof anyway.
+    q = Query(design.width, design.signed, design.inputs)
+    s = q.ask(f"(and {q.domain(design.legal)} (not {q.domain(conditions)}))")
+    return s["result"] == "unsat"
+
+
+def pick(design, rules):
+    for proposal in proposals(design, rules):
+        if may_apply(design, proposal):
+            return proposal
+    return None
 
 
 def verify_step(design, proposal, raw=None):
@@ -124,10 +157,10 @@ def optimize(design, rules, raw=None, seed=19, mhz=50, steps=1):
         text = original
         seen = {text}
         for _ in range(steps):
-            hits = proposals(current, rules)
-            if not hits:
+            hit = pick(current, rules)
+            if hit is None:
                 break
-            current, step = verify_step(current, hits[0], text)
+            current, step = verify_step(current, hit, text)
             report["steps"].append(step)
             text = verilog(current)
             require(text not in seen, "rewrite cycle")
