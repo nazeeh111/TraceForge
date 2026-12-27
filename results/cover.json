@@ -1,0 +1,23 @@
+{
+  "records": 2048,
+  "failures": 24313,
+  "retained": 3378,
+  "histogram": {
+    "1": 788,
+    "2": 1190,
+    "3": 70
+  },
+  "complete_bytes": 58221,
+  "compressed_bytes": 40832,
+  "equal_masks_sha256": "9d30e8fc994dc1b57642f8ff3e064f38b1bea0fdbb765de1c8a015a2ea8233e6",
+  "export": {
+    "path": "data/trajectories.jsonl.gz",
+    "sha256": "e7af72fa0332da84e6621019b48692a2c3907119569b8d88c0761be07f27e749",
+    "rows": 243,
+    "rules": 263
+  },
+  "analysis_cost": {
+    "cpu_s": 1.447119,
+    "wall_s": 45.151584
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "labels": {
+    "inputs": {
+      "data/feedback.jsonl.gz": "23c47a17ef6ddc50ac12cf22663cff329e588c2855a221a80236b0be78daf909",
+      "data/split.json": "129e4b6434e6deb07d3fc83b351bf4558919187ebfe6ffa3a8082465e1d1ba36",
+      "src/traceforge/semantics.py": "dd52194f87b32110c48a7cd44c35e69882010c814efc973b5704046d9ee9732a",
+      "study/decoder.py": "4c5d52de3a74b41ac28183b3b3a8dbfa4573b362d708e54e5214dc3e8a4b91b5",
+      "study/grammar.py": "7354083cf12a516818eba93124b23a557516923f5fe30d8d63ef6f9462176d8b",
+      "study/oracle.py": "172ec159f0f39db824853250a4916feafc37784281bb4def1d2ea75729c97f7a",
+      "study/start/decoder.safetensors": "345f3fb4adb71d52b0a4ff41325715f4e07b7c64a22ac46d4a753a4c691aa75b",
+      "study/start.py": "0d95e37332e786d32fea4c4464db9b5eb6eddac21a9af0a3abbb2848ac69cef3",
+      "study/train.py": "ca4d4d0afd23c0046360e48e38c594b777a3b020003cd817d3ebe1b520c5d180"
+    },
+    "negatives": {
+      "success": 0,
+      "binary": 24313,
+      "witness": 63548,
+      "random": 64831
+    },
+    "all_eliminated": {
+      "success": 0,
+      "binary": 0,
+      "witness": 923,
+      "random": 1467
+    }
+  },
+  "cost": {
+    "cpu_s": 0.709678,
+    "wall_s": 15.4403583
+  }
+}
