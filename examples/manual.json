@@ -1,0 +1,4 @@
+[
+  {"name":"merge8","width":8,"signed":false,"overflow":"wrap",
+   "lhs":["add",["or","x","y"],["and","x","y"]],"rhs":["add","x","y"],"when":[]}
+]

@@ -1,0 +1,5 @@
+{
+  "name":"disjoint","width":8,"signed":false,"overflow":"wrap",
+  "inputs":["a","b"],"outputs":{"result":["add","a","b"]},
+  "legal":[["eq",["and","a","b"],0]]
+}

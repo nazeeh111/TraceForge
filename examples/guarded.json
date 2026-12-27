@@ -1,0 +1,4 @@
+[
+  {"name":"nocarry","width":8,"signed":false,"overflow":"wrap",
+   "lhs":["add","x","y"],"rhs":["or","x","y"],"when":[["eq",["and","x","y"],0]]}
+]
