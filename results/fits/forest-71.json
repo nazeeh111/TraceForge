@@ -1,0 +1,22 @@
+{
+  "plan": {
+    "algorithm": "forest",
+    "seed": 71,
+    "sklearn": "1.9.1",
+    "source": {
+      "data/feedback.jsonl.gz": "23c47a17ef6ddc50ac12cf22663cff329e588c2855a221a80236b0be78daf909",
+      "data/split.json": "129e4b6434e6deb07d3fc83b351bf4558919187ebfe6ffa3a8082465e1d1ba36",
+      "study/grammar.py": "7354083cf12a516818eba93124b23a557516923f5fe30d8d63ef6f9462176d8b",
+      "study/search.py": "522685fb4a5fec3b62767627c3b1c941b12a0c3f1675795a6c8af664c867d714",
+      "study/trees.py": "2af9e298a6b21c506792db2729c23b4c7f9f8cfafc2a6ffb42f4eebdf43786ac"
+    }
+  },
+  "cost": {
+    "cpu_s": 6.944361,
+    "wall_s": 165.3656331
+  },
+  "sha256": "60751f5194153d0fdbfcc2910ac69c4b0477b0e32f16249813f78666965467ae",
+  "max_export_error": 6.8833827526759706e-15,
+  "nodes": 68548,
+  "examples": 24576
+}

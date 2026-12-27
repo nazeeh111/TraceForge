@@ -1,0 +1,8 @@
+# Supplementary checks
+
+The paired question and source choices remain fixed in PROTOCOL.md and FIT.md. The following additional analyses were chosen after training had started and before scoring consumer rewrites.
+
+* Check front-end coverage of the suboptimal RTL-OPT inputs under benchmark/ in hkust-zhiyao/RTL-OPT at 25e4bbe052f02fde7f34eb8c3e37a7656e7dce20 (MIT). Use each benchmark's same-named .v or .sv file. Pass the original text through the unchanged Verilog reader. Do not repair files or assume any extra preconditions. Report availability and unsupported inputs separately. Do not pool a parser test with physical measurements.
+* Independently reconstruct the formal rules from serialized trees with cvc5. Use two simultaneous assignments to prove non-singleton applicability domains. Re-prove the actual demonstration using only shipped HDL and an independent miter.
+* Compare the negative masks from the fit log with the smallest subset of its returned counterexamples, given the same original query labels. Count exact cardinalities per program and compare identically encoded gzip lengths. The subset analysis is retrospective.
+* Define a reuse as a verified profitable match. Price the additional CPU to regenerate that same local choice with a warm model, given its original source task, and check the three proposals. All methods still pay for the common applicability, full proofs and routes. Exclude model startup and avoid assuming a complete new library search on every hit. Estimate both total and post-training discovery cost recovery. Also show when simple synthesis or direct search costs less. A time estimate is conditional on repeat demand. No market price for area is assumed.

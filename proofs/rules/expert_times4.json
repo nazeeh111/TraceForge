@@ -1,0 +1,76 @@
+{
+  "source": {
+    "name": "expert_times4",
+    "width": 5,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      16
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  "smt2_sha256": "0eeb9929ce2ca1f2da5e83208291b67c85f067b5b7bbcabae85f92b1e301d257",
+  "obligations": [
+    {
+      "name": "expert_times4",
+      "width": 5,
+      "signed": false,
+      "domain": "sat",
+      "counterexample": "unsat"
+    },
+    {
+      "name": "expert_times4_u8",
+      "width": 8,
+      "signed": false,
+      "domain": "sat",
+      "counterexample": "unsat"
+    },
+    {
+      "name": "expert_times4_s8",
+      "width": 8,
+      "signed": true,
+      "domain": "sat",
+      "counterexample": "unsat"
+    },
+    {
+      "name": "expert_times4_u16",
+      "width": 16,
+      "signed": false,
+      "domain": "sat",
+      "counterexample": "unsat"
+    },
+    {
+      "name": "expert_times4_s16",
+      "width": 16,
+      "signed": true,
+      "domain": "sat",
+      "counterexample": "unsat"
+    },
+    {
+      "name": "expert_times4_u32",
+      "width": 32,
+      "signed": false,
+      "domain": "sat",
+      "counterexample": "unsat"
+    },
+    {
+      "name": "expert_times4_s32",
+      "width": 32,
+      "signed": true,
+      "domain": "sat",
+      "counterexample": "unsat"
+    }
+  ],
+  "cost": {
+    "cpu_s": 0.040936,
+    "wall_s": 0.4707073
+  },
+  "seal": "cb1128c4aeaf695d0c157f114c3432b03ac8ce88eaca8b0851603a6073272015"
+}

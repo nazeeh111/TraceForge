@@ -1,0 +1,22 @@
+{
+  "plan": {
+    "algorithm": "boost",
+    "seed": 11,
+    "sklearn": "1.9.1",
+    "source": {
+      "data/feedback.jsonl.gz": "23c47a17ef6ddc50ac12cf22663cff329e588c2855a221a80236b0be78daf909",
+      "data/split.json": "129e4b6434e6deb07d3fc83b351bf4558919187ebfe6ffa3a8082465e1d1ba36",
+      "study/grammar.py": "7354083cf12a516818eba93124b23a557516923f5fe30d8d63ef6f9462176d8b",
+      "study/search.py": "522685fb4a5fec3b62767627c3b1c941b12a0c3f1675795a6c8af664c867d714",
+      "study/trees.py": "2af9e298a6b21c506792db2729c23b4c7f9f8cfafc2a6ffb42f4eebdf43786ac"
+    }
+  },
+  "cost": {
+    "cpu_s": 3.821904,
+    "wall_s": 88.3565692
+  },
+  "sha256": "21a7b6b21f9687ff1e7f7d636f71c3d68659c1d0e1dcabdb6928b8593e29b4ed",
+  "max_export_error": 0.0,
+  "nodes": 1840,
+  "examples": 24576
+}

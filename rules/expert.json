@@ -1,0 +1,3860 @@
+[
+  {
+    "name": "expert_cancel_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_cancel_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_cancel_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_cancel_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_cancel_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_cancel_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_undo_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "sub",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_undo_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "sub",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_undo_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "sub",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_undo_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "sub",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_undo_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "sub",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_undo_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "sub",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_cancelxor_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "xor",
+      [
+        "xor",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_cancelxor_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "xor",
+      [
+        "xor",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_cancelxor_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "xor",
+      [
+        "xor",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_cancelxor_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "xor",
+      [
+        "xor",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_cancelxor_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "xor",
+      [
+        "xor",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_cancelxor_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "xor",
+      [
+        "xor",
+        "x",
+        "y"
+      ],
+      "y"
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_double_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      "x",
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_double_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      "x",
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_double_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      "x",
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_double_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      "x",
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_double_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      "x",
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_double_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      "x",
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_invert_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "not",
+      [
+        "not",
+        "x"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_invert_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "not",
+      [
+        "not",
+        "x"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_invert_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "not",
+      [
+        "not",
+        "x"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_invert_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "not",
+      [
+        "not",
+        "x"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_invert_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "not",
+      [
+        "not",
+        "x"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_invert_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "not",
+      [
+        "not",
+        "x"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_invertneg_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "not",
+        "x"
+      ],
+      1
+    ],
+    "rhs": [
+      "neg",
+      "x"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_invertneg_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "not",
+        "x"
+      ],
+      1
+    ],
+    "rhs": [
+      "neg",
+      "x"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_invertneg_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "not",
+        "x"
+      ],
+      1
+    ],
+    "rhs": [
+      "neg",
+      "x"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_invertneg_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "not",
+        "x"
+      ],
+      1
+    ],
+    "rhs": [
+      "neg",
+      "x"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_invertneg_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "not",
+        "x"
+      ],
+      1
+    ],
+    "rhs": [
+      "neg",
+      "x"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_invertneg_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "not",
+        "x"
+      ],
+      1
+    ],
+    "rhs": [
+      "neg",
+      "x"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minussign_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "neg",
+        "x"
+      ],
+      "y"
+    ],
+    "rhs": [
+      "sub",
+      "y",
+      "x"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minussign_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "neg",
+        "x"
+      ],
+      "y"
+    ],
+    "rhs": [
+      "sub",
+      "y",
+      "x"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minussign_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "neg",
+        "x"
+      ],
+      "y"
+    ],
+    "rhs": [
+      "sub",
+      "y",
+      "x"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minussign_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "neg",
+        "x"
+      ],
+      "y"
+    ],
+    "rhs": [
+      "sub",
+      "y",
+      "x"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minussign_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "neg",
+        "x"
+      ],
+      "y"
+    ],
+    "rhs": [
+      "sub",
+      "y",
+      "x"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minussign_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "neg",
+        "x"
+      ],
+      "y"
+    ],
+    "rhs": [
+      "sub",
+      "y",
+      "x"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_subneg_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      [
+        "neg",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_subneg_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      [
+        "neg",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_subneg_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      [
+        "neg",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_subneg_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      [
+        "neg",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_subneg_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      [
+        "neg",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_subneg_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      [
+        "neg",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_union_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_union_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_union_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_union_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_union_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_union_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_fulladder_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "xor",
+        "x",
+        "y"
+      ],
+      [
+        "shl",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        1
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_fulladder_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "xor",
+        "x",
+        "y"
+      ],
+      [
+        "shl",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        1
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_fulladder_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "xor",
+        "x",
+        "y"
+      ],
+      [
+        "shl",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        1
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_fulladder_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "xor",
+        "x",
+        "y"
+      ],
+      [
+        "shl",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        1
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_fulladder_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "xor",
+        "x",
+        "y"
+      ],
+      [
+        "shl",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        1
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_fulladder_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "xor",
+        "x",
+        "y"
+      ],
+      [
+        "shl",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        1
+      ]
+    ],
+    "rhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removeand_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "or",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removeand_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "or",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removeand_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "or",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removeand_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "or",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removeand_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "or",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removeand_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "or",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removeor_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      [
+        "or",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removeor_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      [
+        "or",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removeor_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      [
+        "or",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removeor_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      [
+        "or",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removeor_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      [
+        "or",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removeor_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "add",
+        "x",
+        "y"
+      ],
+      [
+        "or",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removexor_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      [
+        "xor",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removexor_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      [
+        "xor",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removexor_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      [
+        "xor",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removexor_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      [
+        "xor",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removexor_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      [
+        "xor",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_removexor_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      [
+        "xor",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_borrow_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      [
+        "not",
+        "y"
+      ]
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_borrow_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      [
+        "not",
+        "y"
+      ]
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_borrow_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      [
+        "not",
+        "y"
+      ]
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_borrow_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      [
+        "not",
+        "y"
+      ]
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_borrow_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      [
+        "not",
+        "y"
+      ]
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_borrow_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "and",
+      "x",
+      [
+        "not",
+        "y"
+      ]
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_difference_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      "x"
+    ],
+    "rhs": [
+      "and",
+      "y",
+      [
+        "not",
+        "x"
+      ]
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_difference_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      "x"
+    ],
+    "rhs": [
+      "and",
+      "y",
+      [
+        "not",
+        "x"
+      ]
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_difference_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      "x"
+    ],
+    "rhs": [
+      "and",
+      "y",
+      [
+        "not",
+        "x"
+      ]
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_difference_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      "x"
+    ],
+    "rhs": [
+      "and",
+      "y",
+      [
+        "not",
+        "x"
+      ]
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_difference_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      "x"
+    ],
+    "rhs": [
+      "and",
+      "y",
+      [
+        "not",
+        "x"
+      ]
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_difference_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "or",
+        "x",
+        "y"
+      ],
+      "x"
+    ],
+    "rhs": [
+      "and",
+      "y",
+      [
+        "not",
+        "x"
+      ]
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_absorband_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "and",
+      "x",
+      [
+        "or",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_absorband_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "and",
+      "x",
+      [
+        "or",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_absorband_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "and",
+      "x",
+      [
+        "or",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_absorband_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "and",
+      "x",
+      [
+        "or",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_absorband_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "and",
+      "x",
+      [
+        "or",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_absorband_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "and",
+      "x",
+      [
+        "or",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_absorbor_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "or",
+      "x",
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_absorbor_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "or",
+      "x",
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_absorbor_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "or",
+      "x",
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_absorbor_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "or",
+      "x",
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_absorbor_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "or",
+      "x",
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_absorbor_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "or",
+      "x",
+      [
+        "and",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": "x",
+    "when": []
+  },
+  {
+    "name": "expert_disjoint_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "rhs": [
+      "or",
+      "x",
+      "y"
+    ],
+    "when": [
+      [
+        "eq",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "name": "expert_disjoint_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "rhs": [
+      "or",
+      "x",
+      "y"
+    ],
+    "when": [
+      [
+        "eq",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "name": "expert_disjoint_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "rhs": [
+      "or",
+      "x",
+      "y"
+    ],
+    "when": [
+      [
+        "eq",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "name": "expert_disjoint_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "rhs": [
+      "or",
+      "x",
+      "y"
+    ],
+    "when": [
+      [
+        "eq",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "name": "expert_disjoint_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "rhs": [
+      "or",
+      "x",
+      "y"
+    ],
+    "when": [
+      [
+        "eq",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "name": "expert_disjoint_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      "x",
+      "y"
+    ],
+    "rhs": [
+      "or",
+      "x",
+      "y"
+    ],
+    "when": [
+      [
+        "eq",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "name": "expert_subset_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      "y"
+    ],
+    "rhs": [
+      "xor",
+      "x",
+      "y"
+    ],
+    "when": [
+      [
+        "eq",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        "y"
+      ]
+    ]
+  },
+  {
+    "name": "expert_subset_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      "y"
+    ],
+    "rhs": [
+      "xor",
+      "x",
+      "y"
+    ],
+    "when": [
+      [
+        "eq",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        "y"
+      ]
+    ]
+  },
+  {
+    "name": "expert_subset_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      "y"
+    ],
+    "rhs": [
+      "xor",
+      "x",
+      "y"
+    ],
+    "when": [
+      [
+        "eq",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        "y"
+      ]
+    ]
+  },
+  {
+    "name": "expert_subset_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      "y"
+    ],
+    "rhs": [
+      "xor",
+      "x",
+      "y"
+    ],
+    "when": [
+      [
+        "eq",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        "y"
+      ]
+    ]
+  },
+  {
+    "name": "expert_subset_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      "y"
+    ],
+    "rhs": [
+      "xor",
+      "x",
+      "y"
+    ],
+    "when": [
+      [
+        "eq",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        "y"
+      ]
+    ]
+  },
+  {
+    "name": "expert_subset_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      "x",
+      "y"
+    ],
+    "rhs": [
+      "xor",
+      "x",
+      "y"
+    ],
+    "when": [
+      [
+        "eq",
+        [
+          "and",
+          "x",
+          "y"
+        ],
+        "y"
+      ]
+    ]
+  },
+  {
+    "name": "expert_times1_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      2
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times1_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      2
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times1_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      2
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times1_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      2
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times1_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      2
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times1_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      2
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus1_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        1
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus1_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        1
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus1_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        1
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus1_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        1
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus1_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        1
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus1_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        1
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus1_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        3
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus1_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        3
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus1_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        3
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus1_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        3
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus1_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        3
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus1_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        3
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      1
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times2_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      4
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times2_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      4
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times2_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      4
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times2_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      4
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times2_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      4
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times2_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      4
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus2_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        3
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus2_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        3
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus2_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        3
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus2_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        3
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus2_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        3
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus2_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        3
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus2_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        5
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus2_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        5
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus2_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        5
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus2_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        5
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus2_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        5
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus2_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        5
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      2
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times3_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      8
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times3_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      8
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times3_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      8
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times3_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      8
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times3_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      8
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times3_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      8
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus3_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        7
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus3_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        7
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus3_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        7
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus3_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        7
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus3_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        7
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus3_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        7
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus3_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        9
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus3_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        9
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus3_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        9
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus3_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        9
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus3_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        9
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus3_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        9
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      3
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times4_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      16
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times4_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      16
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times4_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      16
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times4_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      16
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times4_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      16
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_times4_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "mul",
+      "x",
+      16
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus4_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        15
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus4_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        15
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus4_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        15
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus4_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        15
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus4_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        15
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_plus4_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "add",
+      [
+        "mul",
+        "x",
+        15
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus4_u8",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        17
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus4_s8",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        17
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus4_u16",
+    "width": 16,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        17
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus4_s16",
+    "width": 16,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        17
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus4_u32",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        17
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  },
+  {
+    "name": "expert_minus4_s32",
+    "width": 32,
+    "signed": true,
+    "overflow": "wrap",
+    "lhs": [
+      "sub",
+      [
+        "mul",
+        "x",
+        17
+      ],
+      "x"
+    ],
+    "rhs": [
+      "shl",
+      "x",
+      4
+    ],
+    "when": []
+  }
+]
