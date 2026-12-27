@@ -1,0 +1,29 @@
+{
+  "oracle": {
+    "cpu_s": 2.676273,
+    "wall_s": 72.9086963
+  },
+  "rows": 2048,
+  "queries": 24576,
+  "successes": 263,
+  "tasks_with_success": 243,
+  "batches": [
+    {
+      "n": 80,
+      "smt2_sha256": "0b56e7a2baa74197a4982ad34086826d6bac0ce39c6112facff0ca26b962ff1f"
+    },
+    {
+      "n": 80,
+      "smt2_sha256": "3f7564c96b89f2171d5cc9845a9705f222af3f93e6eb6f2e863802ae1054259c"
+    },
+    {
+      "n": 80,
+      "smt2_sha256": "a4b01288ffd619febf582c5f15b20ca54268c5b1415a3bb06a83a6f4318b34b3"
+    },
+    {
+      "n": 23,
+      "smt2_sha256": "05a6eae8e3831c9b9d5caaf09bf676c37e27e59c58beeedecf666cfef35dfd85"
+    }
+  ],
+  "feedback_sha256": "23c47a17ef6ddc50ac12cf22663cff329e588c2855a221a80236b0be78daf909"
+}
