@@ -1,0 +1,84 @@
+{
+  "source": {
+    "name": "r4c3f9913f9a565a11_u5",
+    "width": 5,
+    "signed": false,
+    "overflow": "wrap",
+    "lhs": [
+      "or",
+      [
+        "and",
+        "x",
+        "y"
+      ],
+      [
+        "or",
+        "x",
+        "y"
+      ]
+    ],
+    "rhs": [
+      "or",
+      "x",
+      "y"
+    ],
+    "when": []
+  },
+  "smt2_sha256": "937fa27885ace0d578b2057e15bafa7771649b0f0003687710ebefedc73c8626",
+  "obligations": [
+    {
+      "name": "r4c3f9913f9a565a11_u5",
+      "width": 5,
+      "signed": false,
+      "domain": "sat",
+      "counterexample": "unsat"
+    },
+    {
+      "name": "r4c3f9913f9a565a11_u5_u8",
+      "width": 8,
+      "signed": false,
+      "domain": "sat",
+      "counterexample": "unsat"
+    },
+    {
+      "name": "r4c3f9913f9a565a11_u5_s8",
+      "width": 8,
+      "signed": true,
+      "domain": "sat",
+      "counterexample": "unsat"
+    },
+    {
+      "name": "r4c3f9913f9a565a11_u5_u16",
+      "width": 16,
+      "signed": false,
+      "domain": "sat",
+      "counterexample": "unsat"
+    },
+    {
+      "name": "r4c3f9913f9a565a11_u5_s16",
+      "width": 16,
+      "signed": true,
+      "domain": "sat",
+      "counterexample": "unsat"
+    },
+    {
+      "name": "r4c3f9913f9a565a11_u5_u32",
+      "width": 32,
+      "signed": false,
+      "domain": "sat",
+      "counterexample": "unsat"
+    },
+    {
+      "name": "r4c3f9913f9a565a11_u5_s32",
+      "width": 32,
+      "signed": true,
+      "domain": "sat",
+      "counterexample": "unsat"
+    }
+  ],
+  "cost": {
+    "cpu_s": 0.058642,
+    "wall_s": 1.0657987
+  },
+  "seal": "c5b5a2b5d25f450b0291167bfa9ed43c3e430d1e31f69732c3dddd46907b7e17"
+}

@@ -1,0 +1,50 @@
+{
+  "labels": {
+    "source": {
+      "data/feedback.jsonl.gz": "23c47a17ef6ddc50ac12cf22663cff329e588c2855a221a80236b0be78daf909",
+      "data/split.json": "129e4b6434e6deb07d3fc83b351bf4558919187ebfe6ffa3a8082465e1d1ba36",
+      "src/traceforge/semantics.py": "dd52194f87b32110c48a7cd44c35e69882010c814efc973b5704046d9ee9732a",
+      "study/decoder.py": "4c5d52de3a74b41ac28183b3b3a8dbfa4573b362d708e54e5214dc3e8a4b91b5",
+      "study/grammar.py": "7354083cf12a516818eba93124b23a557516923f5fe30d8d63ef6f9462176d8b",
+      "study/oracle.py": "172ec159f0f39db824853250a4916feafc37784281bb4def1d2ea75729c97f7a",
+      "study/start/decoder.safetensors": "345f3fb4adb71d52b0a4ff41325715f4e07b7c64a22ac46d4a753a4c691aa75b",
+      "study/start.py": "0d95e37332e786d32fea4c4464db9b5eb6eddac21a9af0a3abbb2848ac69cef3",
+      "study/train.py": "ca4d4d0afd23c0046360e48e38c594b777a3b020003cd817d3ebe1b520c5d180",
+      "data/bank.json": "5f864e8cd238250b99cfe45b97de2a2463dcecd08a82c90da430b3af73bf9e9d",
+      "data/fit.json": "31cf2ecd39ab5c2cc232cf539a03cf6d22565b7780438c08ddcab5326050ed4e",
+      "followup/PLAN.md": "8b0b84cc569d121d6fc559699fb6c0e49aab6e64c3c747dde7e45eeee172e20b",
+      "followup/refit.py": "4a1fce3047d32917c57754d10e9d6c629b6485df092f5813a07e69cffbbd4b96",
+      "followup/reserved.json": "3d8f98908999155b7df83ea4548d74f865de83b02b07289869c025fbbcb1badc",
+      "results/feedback.json": "3b302eb376b3bffe7d411b72401fcf58801df4264e74a0bf19d7737d6594fdb5",
+      "results/frozen.json": "8c919c346a3f54f64db5750d40bcd1ed88851695acedd1b16a9c720a091b9dd0"
+    },
+    "queries": 24576,
+    "positives": 263,
+    "log": "a5d8e93683bfdc56abcab1641a3c5f9a1a844882fb2f0a5ef7cb8de8b5f4066f",
+    "negatives": {
+      "success": 0,
+      "binary": 24313,
+      "witness": 63548,
+      "random": 64831,
+      "uniform": 64833
+    },
+    "mask_digest": {
+      "success": "6e439b988b2537c653ed3cd00e027cac8a1677ca0ebb1ddd523e684c2c7700e4",
+      "binary": "75d9fb713d988185c8632a3cfbc63e230ece3eea3a8ba08e69f312e1dda0f336",
+      "witness": "d9b855cef4f74da87f74cc9f85c9b4cebe9bdfad59634d17a9f7b4462ae1a7f9",
+      "random": "77b3e98dd36ed0f9e9912b9b75ae04a1d923548fd0f840920d3829e2618cf03a",
+      "uniform": "3d39ccc7084c202d6dc6f7ed6cf749150fbc81c9b5c6241a830a2c13da470ed9"
+    },
+    "all_eliminated": {
+      "success": 0,
+      "binary": 0,
+      "witness": 923,
+      "random": 1467,
+      "uniform": 1469
+    }
+  },
+  "cost": {
+    "cpu_s": 2.943548,
+    "wall_s": 82.1419357
+  }
+}

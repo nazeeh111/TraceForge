@@ -1,0 +1,8 @@
+{
+  "draws": 24313,
+  "wrong_remaining": 1,
+  "mask_sha256": "3d39ccc7084c202d6dc6f7ed6cf749150fbc81c9b5c6241a830a2c13da470ed9",
+  "without_correct_action": 1470,
+  "wrong_only_penalty": 1,
+  "all_eliminated": 1469
+}
