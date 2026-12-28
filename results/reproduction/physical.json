@@ -1,0 +1,32 @@
+{
+  "freeze": "8c919c346a3f54f64db5750d40bcd1ed88851695acedd1b16a9c720a091b9dd0",
+  "designs": 181,
+  "selections": 7602,
+  "identical_proofs": 62,
+  "identical_routes": 322,
+  "status": {
+    "met": 309,
+    "miss": 1,
+    "no_path": 12
+  },
+  "timeout_retries": [
+    {
+      "route": "109e99f58428f4d4c4532396889d9dc64952cd62d6bdb827241ea867232235bb.json",
+      "design": "llvm_mul_mulsub2",
+      "seed": 19,
+      "first_cost": {
+        "cpu_s": 1.471291,
+        "wall_s": 300.38189
+      },
+      "first_serial_retry_cost": {
+        "cpu_s": 1.489139,
+        "wall_s": 300.2395935
+      },
+      "wall_timeout_s": 1800,
+      "repeat_cost": {
+        "cpu_s": 15.546733,
+        "wall_s": 764.3925207
+      }
+    }
+  ]
+}

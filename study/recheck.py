@@ -6,6 +6,7 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
+from traceforge import rtl
 from traceforge.ir import Design, digest, require
 
 from . import evaluate as ev
@@ -85,17 +86,37 @@ def replay_routes(key, rows, out, workers, retry_timeouts):
         old, new = [route_record(base / name) for base in [old_dir, new_dir]]
         if retry_timeouts and new["result"] == {"error": "TimeoutExpired", "kind": "tool"}:
             # Preserve the first failed observation. A named retry is a separate checkpoint.
-            trial = out / "timeout-retry"
+            trial = out / "extended-timeout"
             data, seed = expected[name]
             require(old["key"] == new["key"], "cannot retry a different implementation")
             print("Replaying timed-out job", data["name"], seed, flush=True)
-            measure.measure_one((data, seed, flow, trial))
+            prior = out / "timeout-retry" / name
+            prior_cost = None
+            if prior.exists():
+                # Older study replays used the ordinary timeout for this serial retry.
+                recorded = route_record(prior)
+                require(recorded == new, "unexpected result from previous serial replay")
+                prior_cost = read(prior)["cost"]
+            native = rtl.run
+
+            def extended(*args, **kwargs):
+                return native(*args, **{**kwargs, "seconds": 1800})
+
+            # Only the verification replay gets more wall-clock patience on a shared host.
+            # The optimizer, measured endpoint, tool arguments and original files stay intact.
+            rtl.run = extended
+            try:
+                measure.measure_one((data, seed, flow, trial))
+            finally:
+                rtl.run = native
             retries.append(
                 {
                     "route": name,
                     "design": data["name"],
                     "seed": seed,
                     "first_cost": read(new_dir / name)["cost"],
+                    "first_serial_retry_cost": prior_cost,
+                    "wall_timeout_s": 1800,
                     "repeat_cost": read(trial / name)["cost"],
                 }
             )
@@ -118,7 +139,7 @@ def main():
     ap.add_argument(
         "--retry-timeouts",
         action="store_true",
-        help="retry a timed-out repeat once, serially, keeping its initial failure",
+        help="repeat only timed-out checks serially with a 1,800 second wall-clock limit",
     )
     args = ap.parse_args()
     out = args.work.resolve()

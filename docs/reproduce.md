@@ -50,9 +50,13 @@ python -m study.recheck --only routes --workers 1
 python -m integration.batch --root .work/native-repeat
 ```
 
-The first two commands accept `--work .work/another-run` to start a fresh replay. They regenerate all selection decisions from the frozen rule lists, all 62 distinct step proofs and all 322 physical jobs. Results are checked against the originals, including the routed configuration hashes. Exact route replay requires the recorded builds. Changing hardware or CAD builds is a separate experiment. Physical runs can take hours. Rerun an interrupted command with its existing work path to validate and reuse completed jobs. A new directory forces a fresh run. For a recorded timeout during reproduction, use the same work path with `--retry-timeouts` to retry once serially in a separate folder. The first failure and its cost remain available. Neither a mismatch nor a failure in the published panel is eligible for this retry.
+The first two commands accept `--work .work/another-run` to start a fresh replay. They regenerate all selection decisions from the frozen rule lists, all 62 distinct step proofs and all 322 physical jobs. Results are checked against the originals, including the routed configuration hashes. Exact route replay requires the recorded builds. Changing hardware or CAD builds is a separate experiment. Physical runs can take hours. Rerun an interrupted command with its existing work path to validate and reuse completed jobs. A new directory forces a fresh run. For a recorded timeout during reproduction, use the same work path with `--retry-timeouts` for a serial job in a separate folder with an extended wall-clock allowance of 1,800 seconds. The first failure and its cost remain available. Neither a mismatch nor a failure in the published panel is eligible for this retry.
 
 The last command evaluates the separate four-source [native pilot](../integration/PLAN.md), including all original outputs and three placements. The primary result excludes this pilot. The primary CLI and the pilot perform fresh verification on deployment.
+
+The [reproduction records](../results/reproduction) include the 20 identical decoder refits, 10 identical tree refits, full discovery replay, 62 distinct step proofs and all 322 identical physical outcomes. One multiplier timed out twice on the shared host before the longer allowance reproduced its original 644 cells and 48.78 MHz. It still misses the 50 MHz target. Both failed verification runs are recorded separately from the main costs.
+
+For an additional check of the registered logic behind these measurements, run `python -I scripts/check_mapped.py`. The [mapped-logic audit](mapped.md) describes independent SMT and decision-diagram verification.
 
 ## Regenerate training and discovery
 
