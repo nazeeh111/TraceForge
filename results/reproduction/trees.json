@@ -1,0 +1,85 @@
+{
+  "freeze": "8c919c346a3f54f64db5750d40bcd1ed88851695acedd1b16a9c720a091b9dd0",
+  "runs": [
+    {
+      "policy": "forest-11",
+      "sha256": "fffacb1771361031c714270cbb0dbecc3fe40f2864db3e42c8bd6ef37f35a184",
+      "cost": {
+        "cpu_s": 7.691701,
+        "wall_s": 254.8863608
+      }
+    },
+    {
+      "policy": "boost-11",
+      "sha256": "21a7b6b21f9687ff1e7f7d636f71c3d68659c1d0e1dcabdb6928b8593e29b4ed",
+      "cost": {
+        "cpu_s": 4.171033,
+        "wall_s": 148.3660975
+      }
+    },
+    {
+      "policy": "forest-23",
+      "sha256": "39909b514c272d14573b110001f5fb69333ca1373a610a246f6095a2b00e052a",
+      "cost": {
+        "cpu_s": 8.29742,
+        "wall_s": 261.0016023
+      }
+    },
+    {
+      "policy": "boost-23",
+      "sha256": "809d856ed020e7966904a9c8907a041c8ba4267c249d05cd9a6f20ac8e72de7b",
+      "cost": {
+        "cpu_s": 4.096336,
+        "wall_s": 118.3214615
+      }
+    },
+    {
+      "policy": "forest-37",
+      "sha256": "de2ac1b7f452f9fc63f3573aad8ba702a2ad23790dd73c0432a0abf9b9067c12",
+      "cost": {
+        "cpu_s": 8.453194,
+        "wall_s": 253.815274
+      }
+    },
+    {
+      "policy": "boost-37",
+      "sha256": "5fc46efcbea4d7bb32eac2e9735ae4b171d172703c32ed8ad5505535ae412d09",
+      "cost": {
+        "cpu_s": 4.075624,
+        "wall_s": 120.6486073
+      }
+    },
+    {
+      "policy": "forest-53",
+      "sha256": "0430a4bfef2bdc5f0fc2cc675f999e2d3339411edf1a441fd25b2b251e240150",
+      "cost": {
+        "cpu_s": 7.638273,
+        "wall_s": 217.0053897
+      }
+    },
+    {
+      "policy": "boost-53",
+      "sha256": "0ee27b218080365de5ebea5b5235d51dc7566005d42aafba35251e1c272d4fb8",
+      "cost": {
+        "cpu_s": 4.105444,
+        "wall_s": 120.0027953
+      }
+    },
+    {
+      "policy": "forest-71",
+      "sha256": "60751f5194153d0fdbfcc2910ac69c4b0477b0e32f16249813f78666965467ae",
+      "cost": {
+        "cpu_s": 7.97245,
+        "wall_s": 263.724419
+      }
+    },
+    {
+      "policy": "boost-71",
+      "sha256": "f4418dd4a944e7a5c391108c905144a6dd12ad6248ace7d47aa6ee6f9b177a64",
+      "cost": {
+        "cpu_s": 4.284161,
+        "wall_s": 125.2404941
+      }
+    }
+  ]
+}

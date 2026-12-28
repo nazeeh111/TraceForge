@@ -1,0 +1,573 @@
+{
+  "repo": "llvm/llvm-project",
+  "revision": "b2a99071d764f2f65aa5b4e0bac0e7fae0b8ba47",
+  "license": "Apache-2.0 WITH LLVM-exception",
+  "trees": {
+    "InstCombine": "8bdbabb981f5dd716f81ea16fbd4891cf64afb7e",
+    "InstSimplify": "5fc518a6c5e10fdd0026f11edd46b614dda93b95"
+  },
+  "files": {
+    "llvm/test/Transforms/InstCombine/add-mask-neg.ll": {
+      "blob": "291b27b957f2fd9820709e7746b02c5f74741b32",
+      "bytes": 11558
+    },
+    "llvm/test/Transforms/InstCombine/add-mask.ll": {
+      "blob": "6cbb3442d34e092deb96649853eff52d36a9088b",
+      "bytes": 2850
+    },
+    "llvm/test/Transforms/InstCombine/add-min-max.ll": {
+      "blob": "2117a55e2a490cd480e43d35a8eea5d43ad8a6d5",
+      "bytes": 2431
+    },
+    "llvm/test/Transforms/InstCombine/add-sext-icmp.ll": {
+      "blob": "52fe9a2edd5ff8e46f141d4a25c1a289bdd0c4bf",
+      "bytes": 5542
+    },
+    "llvm/test/Transforms/InstCombine/add-shift.ll": {
+      "blob": "9b7e5846a932606c017f91b923d96936a25ff2c5",
+      "bytes": 3155
+    },
+    "llvm/test/Transforms/InstCombine/add-shl-mul-umax.ll": {
+      "blob": "385bab52a8f3224a137acc8c5d53a4792c5bbe83",
+      "bytes": 11562
+    },
+    "llvm/test/Transforms/InstCombine/add-shl-sdiv-to-srem.ll": {
+      "blob": "d4edf12eba6acf321668db7308fd6c345a3e7af8",
+      "bytes": 8049
+    },
+    "llvm/test/Transforms/InstCombine/add-sitofp.ll": {
+      "blob": "e1d39fdb8b871ffa3219d98b766bd1a1a49a2314",
+      "bytes": 5468
+    },
+    "llvm/test/Transforms/InstCombine/add2.ll": {
+      "blob": "565718f9665b2e143877dd6cba838343198aa90a",
+      "bytes": 16877
+    },
+    "llvm/test/Transforms/InstCombine/add3.ll": {
+      "blob": "87e1208870394650547e9320551d44270386a760",
+      "bytes": 1296
+    },
+    "llvm/test/Transforms/InstCombine/add4.ll": {
+      "blob": "8fdb11e0b7547eee90027a5c47b90f3154069857",
+      "bytes": 13771
+    },
+    "llvm/test/Transforms/InstCombine/add_or_sub.ll": {
+      "blob": "7d005d3cb16f1468528a07ff0bccc9cd338b473d",
+      "bytes": 6849
+    },
+    "llvm/test/Transforms/InstCombine/addnegneg.ll": {
+      "blob": "29a11e06285583803299ef6c5320a7a69fa847ff",
+      "bytes": 693
+    },
+    "llvm/test/Transforms/InstCombine/addsub-constant-folding.ll": {
+      "blob": "b38466f6cf0ec2ee2bc224ec59cbee795373c02c",
+      "bytes": 24168
+    },
+    "llvm/test/Transforms/InstCombine/and-add-shl.ll": {
+      "blob": "92b3a8144d62ccdbb1892adad5c397fe34ae1d9b",
+      "bytes": 2024
+    },
+    "llvm/test/Transforms/InstCombine/and-compare.ll": {
+      "blob": "ae5be9dc47ec687edb3170609bf7c9a8cfa25060",
+      "bytes": 8658
+    },
+    "llvm/test/Transforms/InstCombine/and-fcmp.ll": {
+      "blob": "c6f1e635ce5ce7efe48e99bd1abdfde196c1a978",
+      "bytes": 149885
+    },
+    "llvm/test/Transforms/InstCombine/and-narrow.ll": {
+      "blob": "c8c720f5fbc55346a9fb6480364bd6a026a648ec",
+      "bytes": 6490
+    },
+    "llvm/test/Transforms/InstCombine/and-or-and.ll": {
+      "blob": "80e788a6b78426cca45c7daf5841a97d0b79d772",
+      "bytes": 2044
+    },
+    "llvm/test/Transforms/InstCombine/and-or-icmp-const-icmp.ll": {
+      "blob": "ee76e0eb10510902b06ad301206c941802453127",
+      "bytes": 10134
+    },
+    "llvm/test/Transforms/InstCombine/and-or-icmp-min-max.ll": {
+      "blob": "cc55c4a39a267852920bc2ac16e73560cad8aa6c",
+      "bytes": 56631
+    },
+    "llvm/test/Transforms/InstCombine/and-or-icmp-nullptr.ll": {
+      "blob": "8650b89c3b9ef3dbc584981c48c5387047f5f8b3",
+      "bytes": 20487
+    },
+    "llvm/test/Transforms/InstCombine/and-or-icmps.ll": {
+      "blob": "ff5213cf5470e36c521f502e9917b381ff825c88",
+      "bytes": 125460
+    },
+    "llvm/test/Transforms/InstCombine/and-or-implied-cond-not.ll": {
+      "blob": "89b3164018ac9abbf9af69eec54514b9a59f58de",
+      "bytes": 2255
+    },
+    "llvm/test/Transforms/InstCombine/and-or-not.ll": {
+      "blob": "e06e1b1f7255fc5e285ed8e981bf255569e1d9be",
+      "bytes": 23874
+    },
+    "llvm/test/Transforms/InstCombine/and-or-shr-sub-umin.ll": {
+      "blob": "2fbbaba8f5c9f1642356a3ebae2c98ae04462ca4",
+      "bytes": 10611
+    },
+    "llvm/test/Transforms/InstCombine/and-or.ll": {
+      "blob": "2f3e0c2e26ca82e394ef36bd8964a5a655f00d30",
+      "bytes": 24874
+    },
+    "llvm/test/Transforms/InstCombine/and-sub-combine.ll": {
+      "blob": "8b2f91b50beef594e4acb3a2a76f17500b65f1f1",
+      "bytes": 2355
+    },
+    "llvm/test/Transforms/InstCombine/and-xor-merge.ll": {
+      "blob": "a306fdb4698c6958ed785df9a4c72e696dd0fdd6",
+      "bytes": 6152
+    },
+    "llvm/test/Transforms/InstCombine/and-xor-or.ll": {
+      "blob": "47d1448dda77d3b5534eef0974934bb3cd825438",
+      "bytes": 184970
+    },
+    "llvm/test/Transforms/InstCombine/and2.ll": {
+      "blob": "0bc998591f69e5c878e2ab0b1a7bd9206096996a",
+      "bytes": 9097
+    },
+    "llvm/test/Transforms/InstCombine/ashr-demand.ll": {
+      "blob": "43593612320f643e4e47a2d1c7d68ac27f3e0ec0",
+      "bytes": 3079
+    },
+    "llvm/test/Transforms/InstCombine/ashr-icmp-minmax-idiom-break.ll": {
+      "blob": "c6d6e916b2c7867b3c8aa188a79b1ce5d9c56c1e",
+      "bytes": 997
+    },
+    "llvm/test/Transforms/InstCombine/ashr-lshr.ll": {
+      "blob": "db0ecbfed1e8e28e3c04a2a001a997afb2aab6e4",
+      "bytes": 36386
+    },
+    "llvm/test/Transforms/InstCombine/ashr-or-mul-abs.ll": {
+      "blob": "46a7f2f1189e245f63845e4ce856872f5aac8813",
+      "bytes": 3485
+    },
+    "llvm/test/Transforms/InstCombine/demorgan-sink-not-into-xor.ll": {
+      "blob": "b89cbefb0a703400afa2efbd9db9845a981bdcd0",
+      "bytes": 4381
+    },
+    "llvm/test/Transforms/InstCombine/demorgan.ll": {
+      "blob": "fa44694b278fa7ee7b32ae845a820ee4e9fa451a",
+      "bytes": 15351
+    },
+    "llvm/test/Transforms/InstCombine/distribute.ll": {
+      "blob": "b659828eeb28b753e11d140a514a6b83fcbed53c",
+      "bytes": 1790
+    },
+    "llvm/test/Transforms/InstCombine/lshr-and-negC-icmpeq-zero.ll": {
+      "blob": "31bf6231f7d6b14336c38c9d929395124eb1b06b",
+      "bytes": 8924
+    },
+    "llvm/test/Transforms/InstCombine/lshr-and-signbit-icmpeq-zero.ll": {
+      "blob": "da3ed49c83d4ffdcb54435f816540196bed6db58",
+      "bytes": 7567
+    },
+    "llvm/test/Transforms/InstCombine/lshr-ashr-of-uscmp.ll": {
+      "blob": "93082de93f97a4c24238ef10dc0900277c690cf9",
+      "bytes": 3588
+    },
+    "llvm/test/Transforms/InstCombine/lshr-phi.ll": {
+      "blob": "d1c2b1e98083ff323e3267792c8d1231c26ca1e4",
+      "bytes": 2250
+    },
+    "llvm/test/Transforms/InstCombine/lshr-trunc-sext-to-ashr-sext.ll": {
+      "blob": "7f951c2234631a6f25cb9aece96f4f711438c8be",
+      "bytes": 10702
+    },
+    "llvm/test/Transforms/InstCombine/mul-inseltpoison.ll": {
+      "blob": "8baf6a70fdd5d168dfa464e3638cbd1dbf27d361",
+      "bytes": 34109
+    },
+    "llvm/test/Transforms/InstCombine/mul-masked-bits.ll": {
+      "blob": "48d44c05f39dffdc7fb03313f40f38b6528e8ff2",
+      "bytes": 7622
+    },
+    "llvm/test/Transforms/InstCombine/mul-min-max.ll": {
+      "blob": "fce6b9576dc3f82b5fa5295ea9cf2ec2b6ef498d",
+      "bytes": 2431
+    },
+    "llvm/test/Transforms/InstCombine/mul-pow2.ll": {
+      "blob": "bc172f0152fe5a104bcb487ce8c1eb682e3cd8ea",
+      "bytes": 4281
+    },
+    "llvm/test/Transforms/InstCombine/mul_fold.ll": {
+      "blob": "ced30b6efa2046869947fdbec641b6b588c08cf6",
+      "bytes": 25540
+    },
+    "llvm/test/Transforms/InstCombine/mul_full_32.ll": {
+      "blob": "23d35115dbd1dbd0548c3ceda6115d8e5cc49b80",
+      "bytes": 4201
+    },
+    "llvm/test/Transforms/InstCombine/mul_full_64.ll": {
+      "blob": "1bec5bb9276041b27d0da2e01140d752c4c6a593",
+      "bytes": 25807
+    },
+    "llvm/test/Transforms/InstCombine/neg-alloca.ll": {
+      "blob": "96d41d7febfa9fcca018931f0b863bc41c5a16d0",
+      "bytes": 650
+    },
+    "llvm/test/Transforms/InstCombine/not-add.ll": {
+      "blob": "ecbd11dbdc620b6c863840471511fb5206724802",
+      "bytes": 5548
+    },
+    "llvm/test/Transforms/InstCombine/not.ll": {
+      "blob": "4b39f4f7de1f3f1f37e41881d72a31783eab3d21",
+      "bytes": 38866
+    },
+    "llvm/test/Transforms/InstCombine/or-bitmask.ll": {
+      "blob": "5fd78827d5f30916b7a0d9a9965e6c43f42a6347",
+      "bytes": 34869
+    },
+    "llvm/test/Transforms/InstCombine/or-concat.ll": {
+      "blob": "deeaea33af9f128643ffc989be78e8003acc80a4",
+      "bytes": 8595
+    },
+    "llvm/test/Transforms/InstCombine/or-fcmp.ll": {
+      "blob": "99f8b687fd60388c44d213345b72b7162332fc0d",
+      "bytes": 133162
+    },
+    "llvm/test/Transforms/InstCombine/or-or-combine.ll": {
+      "blob": "9123a85ec03a8384bd5fc783abc81198e8d91f11",
+      "bytes": 2186
+    },
+    "llvm/test/Transforms/InstCombine/or-packed-int-vecs.ll": {
+      "blob": "9391fb5ddae97b982ea22a0018a860131d855bfe",
+      "bytes": 37098
+    },
+    "llvm/test/Transforms/InstCombine/or-select-zero-icmp.ll": {
+      "blob": "ba92d101d64c574e47c5ba2ab506c36309e24d75",
+      "bytes": 5441
+    },
+    "llvm/test/Transforms/InstCombine/or-shifted-masks.ll": {
+      "blob": "3d7ca9c1fb1239175733a3b73e11c9c9cd22e946",
+      "bytes": 9176
+    },
+    "llvm/test/Transforms/InstCombine/or-xor-xor.ll": {
+      "blob": "c3f1aedb1879a093a4edc01601c56a6b9e4155ab",
+      "bytes": 3681
+    },
+    "llvm/test/Transforms/InstCombine/or-xor.ll": {
+      "blob": "b05ff15b8b3c84e29c02f980e8e35cc9bdcd3e5f",
+      "bytes": 42435
+    },
+    "llvm/test/Transforms/InstCombine/reassociate-nuw.ll": {
+      "blob": "99f07c0a8e0ad185af5a4834e679637082b34a1d",
+      "bytes": 5250
+    },
+    "llvm/test/Transforms/InstCombine/rem-mul-shl.ll": {
+      "blob": "6bb46cbf2022e69a29555eb4238cc5c67b7ae06f",
+      "bytes": 30480
+    },
+    "llvm/test/Transforms/InstCombine/shift-add-inseltpoison.ll": {
+      "blob": "b26fbad7f973a07dcfa25f208909fe3d21920ea9",
+      "bytes": 4758
+    },
+    "llvm/test/Transforms/InstCombine/shift-add.ll": {
+      "blob": "c8ed48ed0ad2f42f7e2bec295222f18102951063",
+      "bytes": 31341
+    },
+    "llvm/test/Transforms/InstCombine/shift-amount-reassociation-in-bittest-with-truncation-lshr.ll": {
+      "blob": "006b06cfc7669db3253ed98d2283fb3bd6050fc8",
+      "bytes": 17750
+    },
+    "llvm/test/Transforms/InstCombine/shift-amount-reassociation-in-bittest-with-truncation-shl.ll": {
+      "blob": "2c508c0c474720cbd4cd10937e76650f935a42fb",
+      "bytes": 17355
+    },
+    "llvm/test/Transforms/InstCombine/shift-amount-reassociation-in-bittest.ll": {
+      "blob": "64ef1936fc2c1db3ac4661d88a2942c98ca2aa85",
+      "bytes": 24808
+    },
+    "llvm/test/Transforms/InstCombine/shift-amount-reassociation-with-truncation-ashr.ll": {
+      "blob": "78ac4cbabde7d928569ff6fd5d828876b0dffae5",
+      "bytes": 6498
+    },
+    "llvm/test/Transforms/InstCombine/shift-amount-reassociation-with-truncation-lshr.ll": {
+      "blob": "937345b00c033902a6aeb38f7575dbb2f1321d6f",
+      "bytes": 6538
+    },
+    "llvm/test/Transforms/InstCombine/shift-amount-reassociation-with-truncation-shl.ll": {
+      "blob": "0491ce1def8488d510c00a6e4b1a117d9e77774d",
+      "bytes": 8711
+    },
+    "llvm/test/Transforms/InstCombine/shift-amount-reassociation.ll": {
+      "blob": "abae2c6b9ab8ecadc47c22c44fc0577d96c7fb2f",
+      "bytes": 10476
+    },
+    "llvm/test/Transforms/InstCombine/shift-by-signext.ll": {
+      "blob": "f57d7f605c5630aa9c2fa2e0dbb6cc2e58c2a941",
+      "bytes": 5947
+    },
+    "llvm/test/Transforms/InstCombine/shift-cttz-ctlz.ll": {
+      "blob": "23b3d4b948211453542453f0f7f148b06a57d4a9",
+      "bytes": 4312
+    },
+    "llvm/test/Transforms/InstCombine/shift-direction-in-bit-test.ll": {
+      "blob": "5d63545b08e9ac796baf469947625a0b2897bd33",
+      "bytes": 9123
+    },
+    "llvm/test/Transforms/InstCombine/shift-flags.ll": {
+      "blob": "287b8cbc78cea0647a11e762bf90031d33b5be6c",
+      "bytes": 5345
+    },
+    "llvm/test/Transforms/InstCombine/shift-logic.ll": {
+      "blob": "ab8d98a9523ba890fc68b1bffcc5c87bbdda1591",
+      "bytes": 18546
+    },
+    "llvm/test/Transforms/InstCombine/shift-shift.ll": {
+      "blob": "fa58de3528d37b3011bf8de4e4a0319a37f31943",
+      "bytes": 22420
+    },
+    "llvm/test/Transforms/InstCombine/shift-sra.ll": {
+      "blob": "d631da0d444adbcd5d7d9c64d6f22c6c757c8c6e",
+      "bytes": 5959
+    },
+    "llvm/test/Transforms/InstCombine/shift-sub.ll": {
+      "blob": "12d5469e365040bdef75c3ccc7222fde8a513aa4",
+      "bytes": 14067
+    },
+    "llvm/test/Transforms/InstCombine/shift-uminmax.ll": {
+      "blob": "21f8ac9f34674262c284b9ef09938e02f3f3e407",
+      "bytes": 16385
+    },
+    "llvm/test/Transforms/InstCombine/shift.ll": {
+      "blob": "06df073f512dd12d8f7d2893cd9a8bbf83a0d39c",
+      "bytes": 69493
+    },
+    "llvm/test/Transforms/InstCombine/shl-and-negC-icmpeq-zero.ll": {
+      "blob": "197b9c80658e606ef744d0f733ebe24fb182674a",
+      "bytes": 7548
+    },
+    "llvm/test/Transforms/InstCombine/shl-and-signbit-icmpeq-zero.ll": {
+      "blob": "27542dad2fe37c983d535b699d0e4c7bf00221bf",
+      "bytes": 7558
+    },
+    "llvm/test/Transforms/InstCombine/shl-bo.ll": {
+      "blob": "5ee8716d5d1190bee167dcdf607416f165f767ee",
+      "bytes": 23160
+    },
+    "llvm/test/Transforms/InstCombine/shl-demand.ll": {
+      "blob": "00b681a9b4254e47c0a64a23cd011f005fc09c47",
+      "bytes": 8708
+    },
+    "llvm/test/Transforms/InstCombine/shl-factor.ll": {
+      "blob": "996b15f27f6d3457cec003620fa717ee0afe58ff",
+      "bytes": 9308
+    },
+    "llvm/test/Transforms/InstCombine/shl-sub.ll": {
+      "blob": "6cf60a76da9fb168f8b8ffc94ba86379a63e9a8c",
+      "bytes": 6074
+    },
+    "llvm/test/Transforms/InstCombine/shl-twice-constant.ll": {
+      "blob": "151db29fe3e5f7a26028186941179751f7e1d87c",
+      "bytes": 1341
+    },
+    "llvm/test/Transforms/InstCombine/shl-unsigned-cmp-const.ll": {
+      "blob": "6d6bcb3c46c465dd177ce6fee1d832546a7d2a00",
+      "bytes": 7837
+    },
+    "llvm/test/Transforms/InstCombine/sub-after-sle-is-non-negative.ll": {
+      "blob": "8395895b1af6549860f15496a6ab343201001799",
+      "bytes": 4691
+    },
+    "llvm/test/Transforms/InstCombine/sub-and-or-neg-xor.ll": {
+      "blob": "89c31def160da5c834d9c8f69f85570c8e5b255c",
+      "bytes": 3385
+    },
+    "llvm/test/Transforms/InstCombine/sub-ashr-and-to-icmp-select.ll": {
+      "blob": "84f6294c3500f89a8ea01902a4d9b9f3f5bdc144",
+      "bytes": 6862
+    },
+    "llvm/test/Transforms/InstCombine/sub-ashr-or-to-icmp-select.ll": {
+      "blob": "fffad1de08601c1590df93d6669ddaf1b3278b10",
+      "bytes": 10822
+    },
+    "llvm/test/Transforms/InstCombine/sub-from-sub.ll": {
+      "blob": "7b9e2fe4e6cdf2d562d5367b6efb64a723992831",
+      "bytes": 7574
+    },
+    "llvm/test/Transforms/InstCombine/sub-gep.ll": {
+      "blob": "a0d90da2e0d49a66a30c292429bfdbe6ebe75434",
+      "bytes": 48106
+    },
+    "llvm/test/Transforms/InstCombine/sub-lshr-or-to-icmp-select.ll": {
+      "blob": "1010aab7cbb0b0a68d1a247607b8780aedd5b565",
+      "bytes": 2945
+    },
+    "llvm/test/Transforms/InstCombine/sub-minmax.ll": {
+      "blob": "c5af57449bf7194013121cffe5455bb6bfe0a43c",
+      "bytes": 38653
+    },
+    "llvm/test/Transforms/InstCombine/sub-not.ll": {
+      "blob": "9fa55a6896126a60db941470cf96979e724f0505",
+      "bytes": 3924
+    },
+    "llvm/test/Transforms/InstCombine/sub-nuw-mask-zext.ll": {
+      "blob": "1cfaab2b3a4a0919560a324c74584ab6e22b7bee",
+      "bytes": 8608
+    },
+    "llvm/test/Transforms/InstCombine/sub-of-negatible-inseltpoison.ll": {
+      "blob": "537497110cd8a23cb5bb3d92af8c7b9b70a03c09",
+      "bytes": 49421
+    },
+    "llvm/test/Transforms/InstCombine/sub-of-negatible.ll": {
+      "blob": "338ef6ba9495bd51608af545e35410d5308b5b90",
+      "bytes": 54536
+    },
+    "llvm/test/Transforms/InstCombine/sub-or-and-xor.ll": {
+      "blob": "985825514ae735078c29140a2b63a279f6c7ca37",
+      "bytes": 2857
+    },
+    "llvm/test/Transforms/InstCombine/sub-sext-add.ll": {
+      "blob": "71e91f954420fe71059b4f4077cb255848684e03",
+      "bytes": 12397
+    },
+    "llvm/test/Transforms/InstCombine/sub-xor-cmp.ll": {
+      "blob": "6223e974e412cadba960947bcad9b9a52ac360a7",
+      "bytes": 6544
+    },
+    "llvm/test/Transforms/InstCombine/sub-xor-or-neg-and.ll": {
+      "blob": "f3a565c7452b3904578d4e3dfa69ed402ab797c3",
+      "bytes": 3385
+    },
+    "llvm/test/Transforms/InstCombine/sub-xor.ll": {
+      "blob": "b3c35d90e64b39fb7dc92fb5debf2caa334d4c6e",
+      "bytes": 8285
+    },
+    "llvm/test/Transforms/InstCombine/xor-and-or.ll": {
+      "blob": "099c67a05188b334a77ee0974f94d4ad5a0d3ee4",
+      "bytes": 9855
+    },
+    "llvm/test/Transforms/InstCombine/xor-ashr.ll": {
+      "blob": "e6170647f02b0096048bc1d27b354c2e435180a5",
+      "bytes": 5219
+    },
+    "llvm/test/Transforms/InstCombine/xor-icmps.ll": {
+      "blob": "55af2116aacd18e10db9435b0d10ddd42c7fad93",
+      "bytes": 15400
+    },
+    "llvm/test/Transforms/InstCombine/xor-of-icmps-with-extra-uses.ll": {
+      "blob": "63ec09bc473d93b11558644951d4d3ce67178b59",
+      "bytes": 6166
+    },
+    "llvm/test/Transforms/InstCombine/xor-of-or.ll": {
+      "blob": "1be3bc33af85b06c9646dc396fef3a23624ec29a",
+      "bytes": 4983
+    },
+    "llvm/test/Transforms/InstCombine/xor-undef.ll": {
+      "blob": "a27286f883156f6fb0fd8ba8e306ef71ca982544",
+      "bytes": 151
+    },
+    "llvm/test/Transforms/InstCombine/xor2.ll": {
+      "blob": "641f32c6529e6273e9a17a06aea2e7a45e7cb610",
+      "bytes": 22431
+    },
+    "llvm/test/Transforms/InstSimplify/AndOrXor.ll": {
+      "blob": "814439a7b4534884c026153b19e9569221c6959f",
+      "bytes": 31976
+    },
+    "llvm/test/Transforms/InstSimplify/add-mask.ll": {
+      "blob": "e4df3ac7351db711d2bb6cbcb83353a6e2975cd6",
+      "bytes": 3350
+    },
+    "llvm/test/Transforms/InstSimplify/add.ll": {
+      "blob": "8cf88b4f1efd2cda1b4b19d0fc59dc277dda3f8f",
+      "bytes": 1308
+    },
+    "llvm/test/Transforms/InstSimplify/add_vp.ll": {
+      "blob": "2b9c19a4e7f5c3a065c5aaa3bdb93eebb14b18ea",
+      "bytes": 3292
+    },
+    "llvm/test/Transforms/InstSimplify/addsub.ll": {
+      "blob": "aa13b3194c464c748ea39430fc448cd675666e35",
+      "bytes": 1616
+    },
+    "llvm/test/Transforms/InstSimplify/and-icmps-same-ops.ll": {
+      "blob": "ee3af49cf9aad869e1b95d8dc9d78abbf7e53bdd",
+      "bytes": 31193
+    },
+    "llvm/test/Transforms/InstSimplify/and-or-icmp-ctpop.ll": {
+      "blob": "6fe8d29bd10bf5fa5d35d2ad485d81683a149fc3",
+      "bytes": 2715
+    },
+    "llvm/test/Transforms/InstSimplify/and-or-icmp-min-max.ll": {
+      "blob": "4e3832f31e5a4c626ed7d38ccb813bfa6453845e",
+      "bytes": 60144
+    },
+    "llvm/test/Transforms/InstSimplify/and-or-icmp-nullptr.ll": {
+      "blob": "ae8e38759d571397a6aea706bad2ce8fdce4e7d4",
+      "bytes": 10077
+    },
+    "llvm/test/Transforms/InstSimplify/and-or-icmp-zero.ll": {
+      "blob": "d4e0d776391aebc273133da598e203a66f36e352",
+      "bytes": 11030
+    },
+    "llvm/test/Transforms/InstSimplify/and-or-implied-cond.ll": {
+      "blob": "440499d1bfd301b795f0b5a99a10202f6908f5aa",
+      "bytes": 11279
+    },
+    "llvm/test/Transforms/InstSimplify/and.ll": {
+      "blob": "f92aeee5d09df2d2c21358f217c34d14db39b428",
+      "bytes": 6435
+    },
+    "llvm/test/Transforms/InstSimplify/distribute.ll": {
+      "blob": "b7eead7c92a1717c95d4155fc3fb63de47942644",
+      "bytes": 857
+    },
+    "llvm/test/Transforms/InstSimplify/mul.ll": {
+      "blob": "a1b03a30fe4f42e833c5be72345994b91d6b3151",
+      "bytes": 2058
+    },
+    "llvm/test/Transforms/InstSimplify/negate.ll": {
+      "blob": "95d8f46ac5d249a42cac85f49d2238dd315ba35d",
+      "bytes": 2074
+    },
+    "llvm/test/Transforms/InstSimplify/or-icmps-same-ops.ll": {
+      "blob": "440bc7497e0963cb6d4c66eb46bebcea6d6a6885",
+      "bytes": 30991
+    },
+    "llvm/test/Transforms/InstSimplify/or.ll": {
+      "blob": "9f702e9a3be2cab5a61abb0fac1acf74a6fd70d1",
+      "bytes": 34426
+    },
+    "llvm/test/Transforms/InstSimplify/reassociate.ll": {
+      "blob": "89c54600c734c72465f83d886d287d896825d278",
+      "bytes": 5553
+    },
+    "llvm/test/Transforms/InstSimplify/rem.ll": {
+      "blob": "4fb1d9167ab7b343bcb3fdeaebac5e1fbb3efb24",
+      "bytes": 14515
+    },
+    "llvm/test/Transforms/InstSimplify/shift-128-kb.ll": {
+      "blob": "06bf841e69f6713013dce81461438944ea0e3f2f",
+      "bytes": 1131
+    },
+    "llvm/test/Transforms/InstSimplify/shift-knownbits.ll": {
+      "blob": "940a41bf6483fe463981917e5f1bc426822a9ad1",
+      "bytes": 20170
+    },
+    "llvm/test/Transforms/InstSimplify/shift.ll": {
+      "blob": "a6de24e24f63c43a07d3f63452388c2c157787a9",
+      "bytes": 10309
+    },
+    "llvm/test/Transforms/InstSimplify/sub.ll": {
+      "blob": "fd88fc15716c8cb24ffe8ee722182925b6121e2e",
+      "bytes": 1389
+    },
+    "llvm/test/Transforms/InstSimplify/subnuw-with-xor.ll": {
+      "blob": "a990e2f2ae394e87c7e61581fc8520a89678b750",
+      "bytes": 3551
+    },
+    "llvm/test/Transforms/InstSimplify/xor.ll": {
+      "blob": "eaa016b6614e1311f8eb4f8d1fcdbd68b9d31931",
+      "bytes": 8054
+    }
+  },
+  "primary": "8c919c346a3f54f64db5750d40bcd1ed88851695acedd1b16a9c720a091b9dd0",
+  "confirmation": "553942c36d8d0efec9f883d9020f57c25e87c370d32c39dd1e6ce54985a7d8ac"
+}

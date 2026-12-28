@@ -1,0 +1,70 @@
+{
+  "fit": {
+    "tasks": {
+      "distinct_points_summed_over_parents": 5366,
+      "programs": 2048,
+      "has_correct_action": 578,
+      "no_correct_action": 1470,
+      "positive_seen": 243,
+      "correct_actions": 702,
+      "first_point_x_zero": 20606,
+      "first_point_both_zero": 8037
+    },
+    "signals": {
+      "success": {
+        "negatives": 0,
+        "all_eliminated": 0,
+        "complete_negative_set": 0,
+        "surviving_wrong_actions": 64834,
+        "no_preference": 1805,
+        "wrong_only_penalty": 0,
+        "some_correct_preference_possible": 243
+      },
+      "binary": {
+        "negatives": 24313,
+        "all_eliminated": 0,
+        "complete_negative_set": 0,
+        "surviving_wrong_actions": 40521,
+        "no_preference": 0,
+        "wrong_only_penalty": 1470,
+        "some_correct_preference_possible": 578
+      },
+      "witness": {
+        "negatives": 63548,
+        "all_eliminated": 923,
+        "complete_negative_set": 1240,
+        "surviving_wrong_actions": 1286,
+        "no_preference": 923,
+        "wrong_only_penalty": 547,
+        "some_correct_preference_possible": 578
+      },
+      "random": {
+        "negatives": 64831,
+        "all_eliminated": 1467,
+        "complete_negative_set": 2045,
+        "surviving_wrong_actions": 3,
+        "no_preference": 1467,
+        "wrong_only_penalty": 3,
+        "some_correct_preference_possible": 578
+      }
+    },
+    "expected_surviving_wrong_actions": {
+      "uniform_legal": 2.005173617,
+      "uniform_disagreement": 1.865011272
+    }
+  },
+  "discovery": {
+    "tasks": {
+      "programs": 396,
+      "has_correct_action": 106,
+      "with_cheaper_correct_action": 98,
+      "correct_actions": 111
+    },
+    "proposals": {
+      "refuted": 51323,
+      "selected": 1570,
+      "equivalent": 1599,
+      "no_cost_drop": 142
+    }
+  }
+}

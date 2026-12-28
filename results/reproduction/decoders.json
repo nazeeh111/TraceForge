@@ -1,0 +1,188 @@
+{
+  "commit": "5530874528ccd858f325f7e8307dbaf9094e7956",
+  "resumed": "witness-11",
+  "from_step": 96,
+  "runs": [
+    {
+      "policy": "binary-11",
+      "sha256": "ecc1b6bbd82513211f7ccf66612ef95ebd541e6f7a94f02ae4a8d2d876041cc5",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 7.458206,
+        "wall_s": 129.3517288
+      }
+    },
+    {
+      "policy": "binary-23",
+      "sha256": "27242bcdfdc1e0b0896fbe2e0eb09782a86b6809749013558ab3ed733ee7ccdb",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 10.745295,
+        "wall_s": 268.8084078
+      }
+    },
+    {
+      "policy": "binary-37",
+      "sha256": "036e46699b7682f987c98e83d7bfa845f21db9ecb5e1af2eff21209425e9e7fc",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 10.824904,
+        "wall_s": 319.4497492
+      }
+    },
+    {
+      "policy": "binary-53",
+      "sha256": "1c610d53955f4de352e0f8b9b6e7b35b9e92bac2de1cfb8b68a16a24d65f6a72",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 10.927577,
+        "wall_s": 364.861038
+      }
+    },
+    {
+      "policy": "binary-71",
+      "sha256": "0335ba8d9ca59c4d2024df38bff32d10fdfcd34ebe8dd1f0e33f4b7a855e029a",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 9.93416,
+        "wall_s": 301.3954531
+      }
+    },
+    {
+      "policy": "random-11",
+      "sha256": "e2c64dff2e9e79245a856ab7cc05b1aefd4f3771a60257271a75f010f499cd07",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 9.315948,
+        "wall_s": 228.1260311
+      }
+    },
+    {
+      "policy": "random-23",
+      "sha256": "aeca8845653d4c1693997ba3c33fb2e1bb1e01a81693fcdc0dccb58d8db4f144",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 9.124567,
+        "wall_s": 214.9321538
+      }
+    },
+    {
+      "policy": "random-37",
+      "sha256": "58f5604468fc6038f735f6822ec74e26463a14417fa4cca18beb1c5fcc6f06e5",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 10.808267,
+        "wall_s": 308.9683382
+      }
+    },
+    {
+      "policy": "random-53",
+      "sha256": "51af053d4f83b5253e0b9291139fb5515d2ef7baac59de0a177bfbc64dcbeeff",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 11.050244,
+        "wall_s": 335.2832774
+      }
+    },
+    {
+      "policy": "random-71",
+      "sha256": "54d331f887ac1a53112807befe8284c62f63f5ad3ce019a7271dd06fa8110b53",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 10.495952,
+        "wall_s": 318.9703946
+      }
+    },
+    {
+      "policy": "success-11",
+      "sha256": "224ef9f9f35322b1571957351c58462e7d8abdff18d1713c2706ab2901dfdbfb",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 9.704985,
+        "wall_s": 250.4034252
+      }
+    },
+    {
+      "policy": "success-23",
+      "sha256": "9c7c7ee5ce6101d88f48ce2131c68bcdb599d05df144e5bcb3e81d2e23d212a2",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 11.211524,
+        "wall_s": 304.0970373
+      }
+    },
+    {
+      "policy": "success-37",
+      "sha256": "be1340fd3db39e931c24b96b1de02fc6683e267bb90af00a02986a3b69d2e058",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 10.72682,
+        "wall_s": 304.0402806
+      }
+    },
+    {
+      "policy": "success-53",
+      "sha256": "a6582ae0cbfff1dad5718a7cc103c33cab814104b9677ec4c7bdf3ebba0138a6",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 10.889963,
+        "wall_s": 392.6020824
+      }
+    },
+    {
+      "policy": "success-71",
+      "sha256": "26c6be73395f13cd5c02216d79654a94bc41ac2d71dc62aada2a8e70670c3a32",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 10.65472,
+        "wall_s": 385.8528351
+      }
+    },
+    {
+      "policy": "witness-11",
+      "sha256": "ea8637f875dc0f503c50bdce0f1ab9708507e15a462bba5cc552ee1adcd29d10",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 6.60612,
+        "wall_s": 98.0018481
+      }
+    },
+    {
+      "policy": "witness-23",
+      "sha256": "0c03b2e359cf79e83bab74d6a3ca9f47f33d73155b832555c89f378b8886abc9",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 11.645562,
+        "wall_s": 211.0280608
+      }
+    },
+    {
+      "policy": "witness-37",
+      "sha256": "d96b2c966032f6ff4e0bdd0810a800058c1c39b5ad3c018c6f60f279d2786267",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 10.789722,
+        "wall_s": 286.2394729
+      }
+    },
+    {
+      "policy": "witness-53",
+      "sha256": "4c7d43163e506339cf98eb992c74524bb1d65804da774d116db05a3fe4b3638b",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 10.598075,
+        "wall_s": 387.6573494
+      }
+    },
+    {
+      "policy": "witness-71",
+      "sha256": "a1a2b8926cca4933fc20b10fb59f31611ac6b0752bc883a0ca5d3983e0d4a781",
+      "losses_equal": 384,
+      "cost": {
+        "cpu_s": 10.131582,
+        "wall_s": 305.7028747
+      }
+    }
+  ],
+  "freeze": "8c919c346a3f54f64db5750d40bcd1ed88851695acedd1b16a9c720a091b9dd0"
+}
