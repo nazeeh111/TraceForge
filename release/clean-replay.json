@@ -1,0 +1,152 @@
+{
+  "commit": "bf91ea4631cf1f2bc92a8533f409e67aedb43be1",
+  "python": "3.13.2",
+  "wheel_sha256": "9df0f59fdb28a94ca9a24bb6d2a410c35caf6351be19ede00a7765c3227164ab",
+  "wheel_name": "traceforge-0.1.0-py3-none-any.whl",
+  "no_model_dependencies": true,
+  "proof": {
+    "result_sha256": "a7d15eb8b7f52d5c81155206834f1e283a6b946eea67c223cf18009d7a43ff3f",
+    "pairs": 65536,
+    "ports": [
+      "a",
+      "b",
+      "out"
+    ],
+    "yosys": "unsat",
+    "yices": "unsat",
+    "cnf_sha256": "ea13f1f8d2a787c9dd7caf9a1c8ea650a9ec12605f7f3dfd16541844b50c55fc"
+  },
+  "rules": {
+    "count": 910,
+    "obligations_sha256": "0473df7beb627f97930d2eaaee23a7bd1b76a92937c9c6d90d90fae841dd529a",
+    "version": "This is cvc5 version 1.0.1-dev.2.77d0bec48 [git 77d0bec48 on branch main with local modifications]"
+  },
+  "mapped": {
+    "graphs_sha256": "61a2658fa620429a591000e06c617faee828105c2ae8719f464d940ae34ef937",
+    "obligations_sha256": "c0741c903cece21488767e32e53ae671400ef7cd4e062ebb8ebd245d0f9ee0b0",
+    "solver": "yices-smt2",
+    "proved": 230,
+    "smt": 224,
+    "diagram_nodes": {
+      "3ed31a45f17452f9b08a03bcd819c3c8a2a10bc2b974903c2a68904cdde8b7b1": 498623,
+      "58a7e87974d6ba7930eb92760d658fefa8d12f3e81437c3ccf3db3ecac7f7e78": 394562,
+      "7d8c219e153a739fda6dacb2bb7f56204913449afa65d613cee80e79a9456e72": 394562,
+      "97c7b1917346c01ad9b26755ef31b585e59e0f6f1ebfc48b2d18e489a925d7c5": 484230,
+      "b5e79d91415cf916f6e9840a2a8443aa8d97a266335a6d45be492482de4b0d6b": 503905,
+      "c5396576c9a1ee57773e6602688b2d5f0705017c9a074f27303dbb8316d36af0": 444680
+    },
+    "primitives": {
+      "SB_CARRY": 1976,
+      "SB_DFF": 11677,
+      "SB_LUT4": 8109
+    }
+  },
+  "supplement": {
+    "freeze": "40fa8cea768f60550f60c862ccf2718a70c5dfc5649ae21884f6efa63c97499a",
+    "designs": 128,
+    "families": 128,
+    "policies": 52,
+    "routes": 194,
+    "steps": 17,
+    "originals_reconstructed": 0,
+    "decisions": 9152,
+    "result": "pass"
+  },
+  "git_status": "clean",
+  "original": {
+    "cells": 33,
+    "fmax_mhz": 272.1088562011719,
+    "meets": true,
+    "seed": 19,
+    "mhz": 50,
+    "harness_sha256": "3f8828c1de0eddc340297df7b1d0ea8ee79c4c8f035fd090bfb68e38c261faf6",
+    "asc_sha256": "52a067b72a04ec61397e7e1cde5445ed8cf3e92488b742964f3e867dd10287b9"
+  },
+  "candidate": {
+    "cells": 26,
+    "fmax_mhz": 655.3079833984375,
+    "meets": true,
+    "seed": 19,
+    "mhz": 50,
+    "harness_sha256": "5c6e557bac2aa4db217b7447951b74d85dbf1f3dab9d69ed5cfae1566f972204",
+    "asc_sha256": "c1d73a7f284a0af5b554d5acd3914b1039dc8b192d9de6c2f510074a65988074"
+  },
+  "step_audit": {
+    "primary": {
+      "decisions": 9618,
+      "steps": 62,
+      "guarded": 26,
+      "multi_output": 12,
+      "queries_sha256": "fc838755f56ac0750e3552c8337f69c6d5746420bbaa4e14dd162edfbca8b9aa"
+    },
+    "followup": {
+      "decisions": 9152,
+      "steps": 17,
+      "guarded": 8,
+      "multi_output": 0,
+      "queries_sha256": "2d73b4ecc2d171a9ffc539594fe58c1adac1aa92ae0575a5af949372d5755b41"
+    }
+  },
+  "cost_audit": {
+    "primary": {
+      "fits": 20,
+      "profitable_policies": 12,
+      "profitable_design_uses": 26,
+      "blocks": 84,
+      "reacquisitions": 2184
+    },
+    "followup": {
+      "fits": 25,
+      "profitable_policies": 0,
+      "profitable_design_uses": 0,
+      "blocks": 0,
+      "reacquisitions": 0
+    }
+  },
+  "one_step_bounds": {
+    "typed_candidates": 612,
+    "primary": {
+      "designs": 181,
+      "inapplicable": 411,
+      "proved": 36,
+      "possible_wins": 8,
+      "mean_upper_pct": 0.47407571052627867
+    },
+    "followup": {
+      "designs": 128,
+      "inapplicable": 166,
+      "proved": 16,
+      "possible_wins": 0,
+      "mean_upper_pct": 0.0
+    }
+  },
+  "primary": {
+    "freeze": "8c919c346a3f54f64db5750d40bcd1ed88851695acedd1b16a9c720a091b9dd0",
+    "designs": 181,
+    "methods": 42,
+    "decisions": 9618,
+    "routes": 322,
+    "steps": 62,
+    "repeats": 24,
+    "result": "pass"
+  },
+  "tests_passed": 30,
+  "verified_pages": 13,
+  "bundled_source_rebuild": {
+    "source_sha256": "e6fc14908db03450e5bac5d037af9a428fc2f0db885bd2bc94caf8def9d4c27a",
+    "tex_sha256": "9ed3db0d5caf975dbad96f33f8616800aca3475c454fde76f85c36cd8f7de455",
+    "pdf_sha256": "4a0a20bdeda3ec54309e9b37e538a460c1de2def684226fc9ad435c62ea4ccc6",
+    "engine": "tectonic",
+    "compiled_from": [
+      "main.tex"
+    ],
+    "pages": 13
+  },
+  "replay_zip_sha256": "f4d94f187836f9b2856cfb163746f482ddd2380b27fe82a0e130a719b3ffd843",
+  "reports": {
+    "decisions": 18770,
+    "operand_cases": 131072,
+    "dom": "passed",
+    "browser_image": "unavailable"
+  }
+}
