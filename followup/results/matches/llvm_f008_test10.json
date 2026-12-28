@@ -1,0 +1,475 @@
+{
+  "freeze": "1ddb58b4efb089e30f542602181555abb5068e78f0392238f2ea82f7f76fd341",
+  "design": "fb1f03b726c547c599dffbc1aca0f4e34849091dacdab5b316a486734e6068c1",
+  "records": {
+    "empty": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 3.7e-05,
+        "wall_s": 4.85e-05
+      }
+    },
+    "expert": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000892,
+        "wall_s": 0.0037885
+      }
+    },
+    "cheap": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000459,
+        "wall_s": 0.0004627
+      }
+    },
+    "full": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.002588,
+        "wall_s": 0.0040857
+      }
+    },
+    "simulate": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.001823,
+        "wall_s": 0.0020538
+      }
+    },
+    "cegis": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.001252,
+        "wall_s": 0.0020813
+      }
+    },
+    "unfitted": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.00044,
+        "wall_s": 0.0011827
+      }
+    },
+    "success-11": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.00084,
+        "wall_s": 0.0008566
+      }
+    },
+    "binary-11": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000678,
+        "wall_s": 0.0006945
+      }
+    },
+    "witness-11": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000743,
+        "wall_s": 0.0007509
+      }
+    },
+    "random-11": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000948,
+        "wall_s": 0.0065536
+      }
+    },
+    "forest-11": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000564,
+        "wall_s": 0.0005702
+      }
+    },
+    "boost-11": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.003151,
+        "wall_s": 0.0064167
+      }
+    },
+    "success-23": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000641,
+        "wall_s": 0.0010333
+      }
+    },
+    "binary-23": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.00059,
+        "wall_s": 0.0031336
+      }
+    },
+    "witness-23": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.002091,
+        "wall_s": 0.6887121
+      }
+    },
+    "random-23": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.001843,
+        "wall_s": 0.2214095
+      }
+    },
+    "forest-23": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.001343,
+        "wall_s": 0.0537985
+      }
+    },
+    "boost-23": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.003734,
+        "wall_s": 0.2055172
+      }
+    },
+    "success-37": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.00137,
+        "wall_s": 0.2004881
+      }
+    },
+    "binary-37": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000913,
+        "wall_s": 0.0011854
+      }
+    },
+    "witness-37": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000713,
+        "wall_s": 0.0012871
+      }
+    },
+    "random-37": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000925,
+        "wall_s": 0.0009449
+      }
+    },
+    "forest-37": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000915,
+        "wall_s": 0.0021515
+      }
+    },
+    "boost-37": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.002573,
+        "wall_s": 0.0052958
+      }
+    },
+    "success-53": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000724,
+        "wall_s": 0.0007322
+      }
+    },
+    "binary-53": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000751,
+        "wall_s": 0.0011077
+      }
+    },
+    "witness-53": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000911,
+        "wall_s": 0.0011859
+      }
+    },
+    "random-53": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000734,
+        "wall_s": 0.0008902
+      }
+    },
+    "forest-53": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000623,
+        "wall_s": 0.000627
+      }
+    },
+    "boost-53": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.002218,
+        "wall_s": 0.0038347
+      }
+    },
+    "success-71": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000564,
+        "wall_s": 0.0019229
+      }
+    },
+    "binary-71": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.00124,
+        "wall_s": 0.00235
+      }
+    },
+    "witness-71": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000423,
+        "wall_s": 0.0007697
+      }
+    },
+    "random-71": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000716,
+        "wall_s": 0.0009865
+      }
+    },
+    "forest-71": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.00075,
+        "wall_s": 0.0007591
+      }
+    },
+    "boost-71": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.002357,
+        "wall_s": 0.0058376
+      }
+    },
+    "expert+witness-11": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.001382,
+        "wall_s": 0.0124364
+      }
+    },
+    "expert+witness-23": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.002525,
+        "wall_s": 0.4787851
+      }
+    },
+    "expert+witness-37": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.002444,
+        "wall_s": 0.3114421
+      }
+    },
+    "expert+witness-53": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.002189,
+        "wall_s": 0.0658424
+      }
+    },
+    "expert+witness-71": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.001729,
+        "wall_s": 0.0321957
+      }
+    },
+    "uniform-11": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.001199,
+        "wall_s": 0.1719749
+      }
+    },
+    "uniform-23": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000778,
+        "wall_s": 0.0414907
+      }
+    },
+    "uniform-37": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000689,
+        "wall_s": 0.0007042
+      }
+    },
+    "uniform-53": {
+      "matches": 0,
+      "inapplicable": 0,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.000512,
+        "wall_s": 0.0005153
+      }
+    },
+    "uniform-71": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.001305,
+        "wall_s": 0.0749915
+      }
+    },
+    "expert+uniform-11": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.001568,
+        "wall_s": 0.0015937
+      }
+    },
+    "expert+uniform-23": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.001345,
+        "wall_s": 0.0013639
+      }
+    },
+    "expert+uniform-37": {
+      "matches": 8,
+      "inapplicable": 8,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.001569,
+        "wall_s": 0.0016032
+      }
+    },
+    "expert+uniform-53": {
+      "matches": 4,
+      "inapplicable": 4,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.001872,
+        "wall_s": 0.0505941
+      }
+    },
+    "expert+uniform-71": {
+      "matches": 8,
+      "inapplicable": 8,
+      "status": "unchanged",
+      "cpu_and_wall": {
+        "cpu_s": 0.001953,
+        "wall_s": 0.0217954
+      }
+    }
+  },
+  "seal": "e63432ff954fb47c760e9940686d712eb5e231bacc053db44ed203cd75e59537"
+}

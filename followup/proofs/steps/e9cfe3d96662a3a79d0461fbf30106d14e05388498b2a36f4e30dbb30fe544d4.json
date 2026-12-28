@@ -1,0 +1,204 @@
+{
+  "freeze": "1ddb58b4efb089e30f542602181555abb5068e78f0392238f2ea82f7f76fd341",
+  "original": {
+    "name": "llvm_f114_test12",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a",
+      "b"
+    ],
+    "outputs": {
+      "out": [
+        "xor",
+        [
+          "and",
+          "a",
+          [
+            "xor",
+            "b",
+            4294967295
+          ]
+        ],
+        [
+          "xor",
+          "a",
+          4294967295
+        ]
+      ]
+    },
+    "legal": []
+  },
+  "proposal": {
+    "rule": {
+      "name": "rf2d2854741aeb1a16_u5_u32",
+      "width": 32,
+      "signed": false,
+      "overflow": "wrap",
+      "lhs": [
+        "xor",
+        [
+          "not",
+          "x"
+        ],
+        [
+          "and",
+          "x",
+          "y"
+        ]
+      ],
+      "rhs": [
+        "or",
+        "y",
+        [
+          "not",
+          "x"
+        ]
+      ],
+      "when": []
+    },
+    "port": "out",
+    "path": [],
+    "bindings": {
+      "x": "a",
+      "y": [
+        "not",
+        "b"
+      ]
+    },
+    "replacement": [
+      "or",
+      [
+        "not",
+        "b"
+      ],
+      [
+        "not",
+        "a"
+      ]
+    ],
+    "priority": 1
+  },
+  "cost": {
+    "cpu_s": 0.309542,
+    "wall_s": 10.038941
+  },
+  "status": "proved",
+  "changed": {
+    "name": "llvm_f114_test12",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a",
+      "b"
+    ],
+    "outputs": {
+      "out": [
+        "or",
+        [
+          "not",
+          "b"
+        ],
+        [
+          "not",
+          "a"
+        ]
+      ]
+    },
+    "legal": []
+  },
+  "proof": {
+    "site": {
+      "rule": {
+        "name": "rf2d2854741aeb1a16_u5_u32",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "lhs": [
+          "xor",
+          [
+            "not",
+            "x"
+          ],
+          [
+            "and",
+            "x",
+            "y"
+          ]
+        ],
+        "rhs": [
+          "or",
+          "y",
+          [
+            "not",
+            "x"
+          ]
+        ],
+        "when": []
+      },
+      "port": "out",
+      "path": [],
+      "bindings": {
+        "x": "a",
+        "y": [
+          "not",
+          "b"
+        ]
+      },
+      "replacement": [
+        "or",
+        [
+          "not",
+          "b"
+        ],
+        [
+          "not",
+          "a"
+        ]
+      ],
+      "priority": 1
+    },
+    "local": {
+      "inhabited": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and true ))\n(check-sat)\n",
+        "result": "sat"
+      },
+      "counterexample": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and (and true ) (distinct (bvxor (bvnot v0) (bvand v0 v1)) (bvor v1 (bvnot v0)))))\n(check-sat)\n",
+        "result": "unsat"
+      }
+    },
+    "applicability": {
+      "legal": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and true ))\n(check-sat)\n",
+        "result": "sat"
+      },
+      "violation": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and (and true ) (not (and true ))))\n(check-sat)\n",
+        "result": "unsat"
+      }
+    },
+    "whole": {
+      "legal": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and true ))\n(check-sat)\n",
+        "result": "sat"
+      },
+      "counterexample": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and (and true ) (not (and true (= (bvxor (bvand v0 (bvxor v1 (_ bv4294967295 32))) (bvxor v0 (_ bv4294967295 32))) (bvor (bvnot v1) (bvnot v0)))))))\n(check-sat)\n",
+        "result": "unsat"
+      }
+    },
+    "rtl": {
+      "engine": "yosys-sat",
+      "status": "proved",
+      "sha256": {
+        "tf_gold.v": "83784eff02259e969b6a013f75b7a191a0e16b8f5c165ccc4ebdec8f1bf525b2",
+        "tf_gate.v": "af20feb05209f4012babe9ed81098d8cc7bb1c06fce5d0ebdf7835a81cb8e6e4",
+        "check.ys": "3e83d30e28615223f2cf77df3697fc57fd05644f51236f52f2a74832f2d978f5"
+      }
+    }
+  },
+  "seal": "f0c0c43b0f37f386192f60e1fe0fe969e4503c468a91aed4019545c7a0a87f77"
+}

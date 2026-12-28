@@ -1,0 +1,6307 @@
+{
+  "frozen": "40fa8cea768f60550f60c862ccf2718a70c5dfc5649ae21884f6efa63c97499a",
+  "revision": "b2a99071d764f2f65aa5b4e0bac0e7fae0b8ba47",
+  "files": {
+    "llvm/test/Transforms/InstCombine/add-mask-neg.ll": {
+      "blob": "291b27b957f2fd9820709e7746b02c5f74741b32",
+      "sha256": "2267c76ded35099bb0c42bda793a87a25e62e7d055982b6108cdf55bc6daf940",
+      "definitions": 26,
+      "parsed": 9,
+      "earlier_family": [],
+      "duplicate": [
+        "dec_commute_mask_neg_i32",
+        "align_up_commuted",
+        "align_up_commuted_and"
+      ],
+      "over_limit": [
+        "align_up_via_or",
+        "dec_mask_neg_i32"
+      ],
+      "kept": [
+        "align_up",
+        "align_up_not_lowbitmask",
+        "align_up_via_or_not_lowbitmask",
+        "align_up_wrong_value"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/add-mask.ll": {
+      "blob": "6cbb3442d34e092deb96649853eff52d36a9088b",
+      "sha256": "36e725465ce3d29e92988186edc9058f2a8897dda0f04b024302f14373e2f5b6",
+      "definitions": 7,
+      "parsed": 5,
+      "earlier_family": [],
+      "duplicate": [
+        "add_mask_sign_commute_i32"
+      ],
+      "over_limit": [
+        "add_mask_ashr28_i32",
+        "add_mask_sign_i32"
+      ],
+      "kept": [
+        "add_mask_ashr28_non_pow2_i32",
+        "add_mask_ashr27_i32"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/add-min-max.ll": {
+      "blob": "2117a55e2a490cd480e43d35a8eea5d43ad8a6d5",
+      "sha256": "a9236087160d52004b7765da2ae8598da65d95a779d67d12d42040dd3e5ac291",
+      "definitions": 6,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/add-sext-icmp.ll": {
+      "blob": "52fe9a2edd5ff8e46f141d4a25c1a289bdd0c4bf",
+      "sha256": "444e7528647bc9133cf91c1f7de77135b01c68c3c321cda0159972693340e996",
+      "definitions": 10,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/add-shift.ll": {
+      "blob": "9b7e5846a932606c017f91b923d96936a25ff2c5",
+      "sha256": "81b4cf76011f0119486974f080f87d671554cc727a53076d2403bb0096aa33c1",
+      "definitions": 5,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/add-shl-mul-umax.ll": {
+      "blob": "385bab52a8f3224a137acc8c5d53a4792c5bbe83",
+      "sha256": "c8a73693dc44ff96d7efb92d18737db3cd74ec5359b6c38d9da875b22649a107",
+      "definitions": 23,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/add-shl-sdiv-to-srem.ll": {
+      "blob": "d4edf12eba6acf321668db7308fd6c345a3e7af8",
+      "sha256": "8c403edf4bf9e8211d36ba9f7dc6c5856ef628d2538eda22049e4cb7c53cc190",
+      "definitions": 21,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/add-sitofp.ll": {
+      "blob": "e1d39fdb8b871ffa3219d98b766bd1a1a49a2314",
+      "sha256": "0b57c9f42650869113a2e5735cc6065e81c6ed01f10c197b6ade87ede18d5d27",
+      "definitions": 8,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/add2.ll": {
+      "blob": "565718f9665b2e143877dd6cba838343198aa90a",
+      "sha256": "7e5155008771850cacc4ce4c482d4754802f3b3cfc06f97c95626ba5e6d17cac",
+      "definitions": 47,
+      "parsed": 12,
+      "earlier_family": [
+        "add_or_and",
+        "add_and_or"
+      ],
+      "duplicate": [],
+      "over_limit": [
+        "test2",
+        "rhs_undemanded_low_bits_negative_unknown_lhs",
+        "test11"
+      ],
+      "kept": [
+        "test10",
+        "test9",
+        "test3",
+        "sub_undemanded_low_bits",
+        "add_undemanded_low_bits",
+        "test13",
+        "test15"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/add3.ll": {
+      "blob": "87e1208870394650547e9320551d44270386a760",
+      "sha256": "9b6d9387a396a3096336504401af710ca5cf80cb593eb19aa651916b5c8439d4",
+      "definitions": 1,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/add4.ll": {
+      "blob": "8fdb11e0b7547eee90027a5c47b90f3154069857",
+      "sha256": "8c34126f8cd87c63fb76a583b3ae531f0c89a8719afcbf5c3fac31c3aaaf4223",
+      "definitions": 29,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/add_or_sub.ll": {
+      "blob": "7d005d3cb16f1468528a07ff0bccc9cd338b473d",
+      "sha256": "a125afbade7cb16f39f815f14ec50f9b9b8ff5638c7336d5249bf94b9acf9e84",
+      "definitions": 14,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/addnegneg.ll": {
+      "blob": "29a11e06285583803299ef6c5320a7a69fa847ff",
+      "sha256": "2d231f32030a52485883377e71094f64c2ca1f012032d63426acac63f505ac48",
+      "definitions": 1,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/addsub-constant-folding.ll": {
+      "blob": "b38466f6cf0ec2ee2bc224ec59cbee795373c02c",
+      "sha256": "6ef1893ba5143c827d9ad76437caa5588f70041b777539deccf28632a077b64e",
+      "definitions": 64,
+      "parsed": 9,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [
+        "const_sub_add_const",
+        "add_const_add_const"
+      ],
+      "kept": [
+        "sub_const_const_sub",
+        "add_const_const_sub",
+        "sub_const_sub_const",
+        "const_sub_sub_const",
+        "add_const_sub_const",
+        "sub_const_add_const",
+        "const_sub_const_sub"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/and-add-shl.ll": {
+      "blob": "92b3a8144d62ccdbb1892adad5c397fe34ae1d9b",
+      "sha256": "8dbc2cb33a385c71fffc78122dce3b874f06746c3dfd1590025c8514188b1b9c",
+      "definitions": 3,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/and-compare.ll": {
+      "blob": "ae5be9dc47ec687edb3170609bf7c9a8cfa25060",
+      "sha256": "8004cae904d6d1d3c6ee4441b18b349d70a32d581fe736538b0204f13484847d",
+      "definitions": 21,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/and-fcmp.ll": {
+      "blob": "c6f1e635ce5ce7efe48e99bd1abdfde196c1a978",
+      "sha256": "567c45a92f4c836abc97d9fd40c7545d220e7d09f42f044556d64a50f2d97cea",
+      "definitions": 467,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/and-narrow.ll": {
+      "blob": "c8c720f5fbc55346a9fb6480364bd6a026a648ec",
+      "sha256": "3cd62496cbc75337cf70188eba52a35718ef243a4b4a3902132bcda003f7699c",
+      "definitions": 16,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/and-or-and.ll": {
+      "blob": "80e788a6b78426cca45c7daf5841a97d0b79d772",
+      "sha256": "2d59d7a05852d642d6f701d1b2f5f662af11a282719407ea7754c6b093f6f47a",
+      "definitions": 6,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/and-or-icmp-const-icmp.ll": {
+      "blob": "ee76e0eb10510902b06ad301206c941802453127",
+      "sha256": "44c0c586ca854eea627168bddbff4c22d87c2539a2e31b7227170cc1d032fc68",
+      "definitions": 18,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/and-or-icmp-min-max.ll": {
+      "blob": "cc55c4a39a267852920bc2ac16e73560cad8aa6c",
+      "sha256": "be990228b0b148a040d55a7564fb23542be13c479864b3209b116feaf59e346e",
+      "definitions": 192,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/and-or-icmp-nullptr.ll": {
+      "blob": "8650b89c3b9ef3dbc584981c48c5387047f5f8b3",
+      "sha256": "891b1cdb1baa29b2c2cde8fcab98cdaa8e2300b4fff5d10657522af836d2fb43",
+      "definitions": 61,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/and-or-icmps.ll": {
+      "blob": "ff5213cf5470e36c521f502e9917b381ff825c88",
+      "sha256": "fd95893769045a94e0cb6049de280d82bc498889fd9ada31181bcfa6cbbd5f2a",
+      "definitions": 249,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/and-or-implied-cond-not.ll": {
+      "blob": "89b3164018ac9abbf9af69eec54514b9a59f58de",
+      "sha256": "df1e25c3083d820973a65c276b5ca5ee1a36ab78c324faabca0198ee81b41508",
+      "definitions": 3,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/and-or-not.ll": {
+      "blob": "e06e1b1f7255fc5e285ed8e981bf255569e1d9be",
+      "sha256": "88a84d126bb4fbadeb113138b3b059be56f45247a55f62133f07f10fea6e5290",
+      "definitions": 51,
+      "parsed": 12,
+      "earlier_family": [
+        "xor_to_xor1",
+        "xor_to_xor2",
+        "xor_to_xor3",
+        "xor_to_xor4"
+      ],
+      "duplicate": [
+        "and_to_xor2",
+        "and_to_xor3",
+        "and_to_xor4",
+        "or_to_nxor2",
+        "or_to_nxor3",
+        "or_to_nxor4"
+      ],
+      "over_limit": [
+        "or_to_nxor1"
+      ],
+      "kept": [
+        "and_to_xor1"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/and-or-shr-sub-umin.ll": {
+      "blob": "2fbbaba8f5c9f1642356a3ebae2c98ae04462ca4",
+      "sha256": "6f433f6cf7c781b961d9829e6455b8470b27524b0c8b1965101d30c18038fc31",
+      "definitions": 19,
+      "parsed": 1,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": [
+        "neg_unbounded"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/and-or.ll": {
+      "blob": "2f3e0c2e26ca82e394ef36bd8964a5a655f00d30",
+      "sha256": "5786d3663d28e2a26fa6f95742ac9789720696c2532acf309f9c248a0dfc9d24",
+      "definitions": 40,
+      "parsed": 5,
+      "earlier_family": [],
+      "duplicate": [
+        "or_and_not_constant_commute1",
+        "or_and_not_constant_commute2",
+        "or_and_not_constant_commute3"
+      ],
+      "over_limit": [],
+      "kept": [
+        "or_and_not_constant_commute0",
+        "and_or_hoist_mask"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/and-sub-combine.ll": {
+      "blob": "8b2f91b50beef594e4acb3a2a76f17500b65f1f1",
+      "sha256": "fcd8a4b0eba3cd0f9e66793e1b6502140f420c420e091955cf6d411a1c723e38",
+      "definitions": 6,
+      "parsed": 2,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": [
+        "and_sub",
+        "and_sub_negtive"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/and-xor-merge.ll": {
+      "blob": "a306fdb4698c6958ed785df9a4c72e696dd0fdd6",
+      "sha256": "fa4e290b2a98d7c60a7bdd2a0fc5c3d57b07ef1808e99c0ccf0c6ea8a6ef9b97",
+      "definitions": 17,
+      "parsed": 14,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [
+        "add_and_xor_not_low_mask4",
+        "PR38781",
+        "add_and_xor_basic",
+        "neg_add_and_xor_mask_mismatch",
+        "PR75692_1"
+      ],
+      "kept": [
+        "PR75692_3",
+        "add_and_xor_overflow_addc",
+        "add_and_xor_sub_op",
+        "add_and_xor_not_low_mask3",
+        "PR75692_2",
+        "add_and_xor_negative_addc",
+        "test1",
+        "add_and_xor_not_low_mask2",
+        "add_and_xor_not_low_mask"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/and-xor-or.ll": {
+      "blob": "47d1448dda77d3b5534eef0974934bb3cd825438",
+      "sha256": "e6b5555274a8935086ffaa6ddec4ffece8308e69051dba1c4abe7842140b159e",
+      "definitions": 296,
+      "parsed": 4,
+      "earlier_family": [
+        "and_xor_not_common_op"
+      ],
+      "duplicate": [],
+      "over_limit": [
+        "not_and_and_not_commute1"
+      ],
+      "kept": [
+        "and_not_xor_common_op",
+        "not_or_or_not_commute1"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/and2.ll": {
+      "blob": "0bc998591f69e5c878e2ab0b1a7bd9206096996a",
+      "sha256": "b487c1d31fcc55632132c1f328dec6b17789e218ccc3d25e591cb087bfe1c2f8",
+      "definitions": 23,
+      "parsed": 1,
+      "earlier_family": [
+        "test3"
+      ],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/ashr-demand.ll": {
+      "blob": "43593612320f643e4e47a2d1c7d68ac27f3e0ec0",
+      "sha256": "001fbfdf5697160bf6696c648678692aa3725ececfcf5c64204ed72a6cf1d4cf",
+      "definitions": 6,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/ashr-icmp-minmax-idiom-break.ll": {
+      "blob": "c6d6e916b2c7867b3c8aa188a79b1ce5d9c56c1e",
+      "sha256": "1fb12a1989900fcd6140f4d671704165d50400dcccd56e66c43f1997e3e7b646",
+      "definitions": 1,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/ashr-lshr.ll": {
+      "blob": "db0ecbfed1e8e28e3c04a2a001a997afb2aab6e4",
+      "sha256": "aff7f26a816ba3bc1956df2f29caab7cef2fd8d58f402a0a19658280b4b968c1",
+      "definitions": 93,
+      "parsed": 6,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [
+        "lshr_mul_times_3_div_2_no_flags",
+        "ashr_mul_times_3_div_2_no_flags",
+        "lshr_sub"
+      ],
+      "kept": [
+        "ashr_sub",
+        "lshr_mul_times_5_div_4_no_flags",
+        "ashr_mul_times_5_div_4_no_flags"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/ashr-or-mul-abs.ll": {
+      "blob": "46a7f2f1189e245f63845e4ce856872f5aac8813",
+      "sha256": "6dbd726849ff12ad0d9690a3b000ce00c1df7252ae63524a136e2b04a160541f",
+      "definitions": 9,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/demorgan-sink-not-into-xor.ll": {
+      "blob": "b89cbefb0a703400afa2efbd9db9845a981bdcd0",
+      "sha256": "170d2eb8220c70b9933a668f780b303cdcacd7f7dbb6d5ba5db7f7804aecffd8",
+      "definitions": 7,
+      "parsed": 1,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": [
+        "negative"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/demorgan.ll": {
+      "blob": "fa44694b278fa7ee7b32ae845a820ee4e9fa451a",
+      "sha256": "892e0041b99d060bcb3c09b1a6a21d25fa9cf4aa60f5d51bdfd0ecc56747f3f3",
+      "definitions": 34,
+      "parsed": 9,
+      "earlier_family": [
+        "PR45984"
+      ],
+      "duplicate": [],
+      "over_limit": [
+        "demorganize_constant2",
+        "demorgan_nor",
+        "demorganize_constant1"
+      ],
+      "kept": [
+        "test3",
+        "demorgan_nand",
+        "test4",
+        "demorgan_plus_and_to_xor",
+        "test5"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/distribute.ll": {
+      "blob": "b659828eeb28b753e11d140a514a6b83fcbed53c",
+      "sha256": "b77f4c524c68672207cbf6c6962709fce1ed6b25423094fb276044ed74d13d89",
+      "definitions": 6,
+      "parsed": 3,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": [
+        "expand",
+        "factorize3",
+        "factorize2"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/lshr-and-negC-icmpeq-zero.ll": {
+      "blob": "31bf6231f7d6b14336c38c9d929395124eb1b06b",
+      "sha256": "0e95681f1ece78c74d495b2573e5acec0387883bb8d7532d17155915c2d217b9",
+      "definitions": 19,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/lshr-and-signbit-icmpeq-zero.ll": {
+      "blob": "da3ed49c83d4ffdcb54435f816540196bed6db58",
+      "sha256": "21ea49eec9896e431262bf5e8e959814560d7aafe050aed0e0ec0ce84a069295",
+      "definitions": 16,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/lshr-ashr-of-uscmp.ll": {
+      "blob": "93082de93f97a4c24238ef10dc0900277c690cf9",
+      "sha256": "1d3aceff8a5c1bb0c7297159a02a3dfea0a54fd35a6732c869abe8e4648c67ba",
+      "definitions": 8,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/lshr-phi.ll": {
+      "blob": "d1c2b1e98083ff323e3267792c8d1231c26ca1e4",
+      "sha256": "ba7c08e2aa1107a616524a9eed6200e943b1d196ad1aa69d35f664781a0d2d10",
+      "definitions": 1,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/lshr-trunc-sext-to-ashr-sext.ll": {
+      "blob": "7f951c2234631a6f25cb9aece96f4f711438c8be",
+      "sha256": "87b95608e6a5bc0aef99787077d8ebbf6575c7c8c194f7488744402423cebdb9",
+      "definitions": 22,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/mul-inseltpoison.ll": {
+      "blob": "8baf6a70fdd5d168dfa464e3638cbd1dbf27d361",
+      "sha256": "e3c65d5ea5002fc8488eb11b80f4d72fe9d3ec462e5b916d51391104ade67d15",
+      "definitions": 96,
+      "parsed": 6,
+      "earlier_family": [
+        "combine_shl",
+        "neg_mul_constant",
+        "mulsub1",
+        "mulsub2",
+        "muladd2",
+        "mulnot"
+      ],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/mul-masked-bits.ll": {
+      "blob": "48d44c05f39dffdc7fb03313f40f38b6528e8ff2",
+      "sha256": "3c5704ba6b5445a5adf4cf7836a1c498dbf4d859e559e8e08922d59984dbc3b5",
+      "definitions": 20,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/mul-min-max.ll": {
+      "blob": "fce6b9576dc3f82b5fa5295ea9cf2ec2b6ef498d",
+      "sha256": "22bc22cbc55afcec23244e2014dcab5666c6190913371f71ac68d5cdb7b61eee",
+      "definitions": 6,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/mul-pow2.ll": {
+      "blob": "bc172f0152fe5a104bcb487ce8c1eb682e3cd8ea",
+      "sha256": "9a119fe753725c4e206e928c6c1b09ec26ed6ee25e3b71fbf903885b66929510",
+      "definitions": 11,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/mul_fold.ll": {
+      "blob": "ced30b6efa2046869947fdbec641b6b588c08cf6",
+      "sha256": "25ca512a9c03312428130e43e1a1edb152c939e96420a9791b531fb2933ad8f0",
+      "definitions": 31,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/mul_full_32.ll": {
+      "blob": "23d35115dbd1dbd0548c3ceda6115d8e5cc49b80",
+      "sha256": "5ca2ad158c4e588bc15ee6c7f03c49376f2bdf6eb202843245dc45a004e3e9fb",
+      "definitions": 2,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/mul_full_64.ll": {
+      "blob": "1bec5bb9276041b27d0da2e01140d752c4c6a593",
+      "sha256": "fd68ca4bf734afb7f91e169f68b20ada55779d8795d1db34ff90217317aebb54",
+      "definitions": 14,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/neg-alloca.ll": {
+      "blob": "96d41d7febfa9fcca018931f0b863bc41c5a16d0",
+      "sha256": "ec697005612f7ce6e72251e75bc7c0a95e55661e7b6ec205f6e1cd5f23682a89",
+      "definitions": 1,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/not-add.ll": {
+      "blob": "ecbd11dbdc620b6c863840471511fb5206724802",
+      "sha256": "54d53e7e2265721f34eaab2f7a16063c28d932c3734e5c0b6dbe12baa4993f24",
+      "definitions": 13,
+      "parsed": 2,
+      "earlier_family": [],
+      "duplicate": [
+        "basic_com_add"
+      ],
+      "over_limit": [
+        "basic"
+      ],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/not.ll": {
+      "blob": "4b39f4f7de1f3f1f37e41881d72a31783eab3d21",
+      "sha256": "efd4915ed75a0067257d715e8cccd6d7616f1677d8b75e52a526f4130c23c0dd",
+      "definitions": 81,
+      "parsed": 3,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [
+        "not_sub"
+      ],
+      "kept": [
+        "test1",
+        "not_add"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/or-bitmask.ll": {
+      "blob": "5fd78827d5f30916b7a0d9a9965e6c43f42a6347",
+      "sha256": "66ae8b221f9755951bd91a34401e1d2d3d6a758a4d87bc65eb23149b613e5680",
+      "definitions": 49,
+      "parsed": 1,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": [
+        "and_mul_non_disjoint"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/or-concat.ll": {
+      "blob": "deeaea33af9f128643ffc989be78e8003acc80a4",
+      "sha256": "05566665974c03d8be703b1a6376fa5bd1fd330342d036be518fd1a30826da4f",
+      "definitions": 12,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/or-fcmp.ll": {
+      "blob": "99f8b687fd60388c44d213345b72b7162332fc0d",
+      "sha256": "6f5991d2fa7e280c831fbbbdbaaa9de24309c7a0276c833419fa9a9fd623db0f",
+      "definitions": 431,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/or-or-combine.ll": {
+      "blob": "9123a85ec03a8384bd5fc783abc81198e8d91f11",
+      "sha256": "5c90db32300c8b98dcd95229f2d19484405c5ba82e1cadeeb35c350c7c17f84f",
+      "definitions": 6,
+      "parsed": 2,
+      "earlier_family": [],
+      "duplicate": [
+        "test4_commuted"
+      ],
+      "over_limit": [
+        "test4"
+      ],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/or-packed-int-vecs.ll": {
+      "blob": "9391fb5ddae97b982ea22a0018a860131d855bfe",
+      "sha256": "566092b22e111e0b8e0ccfa68d33e622a29d7281f9b90039392d3c7b5b52f442",
+      "definitions": 23,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/or-select-zero-icmp.ll": {
+      "blob": "ba92d101d64c574e47c5ba2ab506c36309e24d75",
+      "sha256": "e4bbdc94f53a2fbf37420c06eb8921ecfa25f03546fb8b5cdbd1330ec83d9b0d",
+      "definitions": 11,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/or-shifted-masks.ll": {
+      "blob": "3d7ca9c1fb1239175733a3b73e11c9c9cd22e946",
+      "sha256": "cfd9beecd3b726e989e0e9e2b50dcc87bd9fe39edf8dffe4479c5f7b06602090",
+      "definitions": 14,
+      "parsed": 7,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [
+        "or_and_shift_shift_and",
+        "shl_mask_wrong_shl_const",
+        "shl_mul_mask",
+        "or_and_shifts2"
+      ],
+      "kept": [
+        "shl_mask",
+        "or_and_shifts1",
+        "shl_mul_mask_wrong_mul_const"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/or-xor-xor.ll": {
+      "blob": "c3f1aedb1879a093a4edc01601c56a6b9e4155ab",
+      "sha256": "9b500b882e332a0631d2ad161d966cbd8a83da52df36a6e9b3c9c939a57711c0",
+      "definitions": 9,
+      "parsed": 2,
+      "earlier_family": [],
+      "duplicate": [
+        "or_xor_xor_normal_variant3"
+      ],
+      "over_limit": [],
+      "kept": [
+        "or_xor_xor_normal_variant2"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/or-xor.ll": {
+      "blob": "b05ff15b8b3c84e29c02f980e8e35cc9bdcd3e5f",
+      "sha256": "8293e025cd877a2cbf81c0cbe144692f78529e42d2d9598bfb5ed044e8f63ae4",
+      "definitions": 98,
+      "parsed": 42,
+      "earlier_family": [
+        "test5",
+        "xor_common_op_commute0",
+        "test8",
+        "test9",
+        "test13",
+        "PR45977_f1",
+        "or_xor_not"
+      ],
+      "duplicate": [
+        "test2",
+        "test4",
+        "test10_commuted",
+        "test12",
+        "test12_commuted",
+        "test14_commuted",
+        "test15_commuted",
+        "test20",
+        "test21",
+        "test22",
+        "or_xor_common_op_commute5",
+        "or_xor_common_op_commute6",
+        "or_xor_common_op_commute7"
+      ],
+      "over_limit": [
+        "PR75692_1",
+        "test3",
+        "not_or",
+        "test10",
+        "test14",
+        "or_not_xor_common_op_commute5",
+        "PR45977_f2",
+        "xor_or2",
+        "or_and_xor_not_constant_commute0"
+      ],
+      "kept": [
+        "test1",
+        "not_or_xor",
+        "or_xor_or",
+        "xor_or_xor",
+        "PR75692_2",
+        "test19",
+        "xor_or",
+        "test23",
+        "test11",
+        "or_xor_common_op_commute0",
+        "test15",
+        "test10_canonical",
+        "PR75692_3"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/reassociate-nuw.ll": {
+      "blob": "99f07c0a8e0ad185af5a4834e679637082b34a1d",
+      "sha256": "9299fa33afadd495cc4e940d9580f6053514502309162e9028b53a817aac318e",
+      "definitions": 16,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/rem-mul-shl.ll": {
+      "blob": "6bb46cbf2022e69a29555eb4238cc5c67b7ae06f",
+      "sha256": "d1146361e66d7f35427ef5caed4f398742aeb7a8eb0cd3981d473f98283a315a",
+      "definitions": 77,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift-add-inseltpoison.ll": {
+      "blob": "b26fbad7f973a07dcfa25f208909fe3d21920ea9",
+      "sha256": "e24eeca2999a709ecde10a2f40a9c0bca538344b844aba177fa9973753e68fcf",
+      "definitions": 9,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift-add.ll": {
+      "blob": "c8ed48ed0ad2f42f7e2bec295222f18102951063",
+      "sha256": "3961ce9756693c37421ec5cb799e5a55a19db78c45067e3536646e2c3351a1e8",
+      "definitions": 68,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift-amount-reassociation-in-bittest-with-truncation-lshr.ll": {
+      "blob": "006b06cfc7669db3253ed98d2283fb3bd6050fc8",
+      "sha256": "33f23729392d12790f6e934752d8cf77cb1ece9a6eb0989a649959d4682c0c57",
+      "definitions": 22,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift-amount-reassociation-in-bittest-with-truncation-shl.ll": {
+      "blob": "2c508c0c474720cbd4cd10937e76650f935a42fb",
+      "sha256": "d5c96231f8995a6e3bc0edd0e2cc4528e73263c35e2d0c5911b1cf4b790b2e82",
+      "definitions": 16,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift-amount-reassociation-in-bittest.ll": {
+      "blob": "64ef1936fc2c1db3ac4661d88a2942c98ca2aa85",
+      "sha256": "01cec94b6562dbf9b0e189c9e6c3b7c2b35e94176d3f3954c284181654328c1c",
+      "definitions": 41,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift-amount-reassociation-with-truncation-ashr.ll": {
+      "blob": "78ac4cbabde7d928569ff6fd5d828876b0dffae5",
+      "sha256": "6b0ee60f5ca0b22455f8d49f4338d45bb98d6727d647ed63d2e7322798e6e629",
+      "definitions": 10,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift-amount-reassociation-with-truncation-lshr.ll": {
+      "blob": "937345b00c033902a6aeb38f7575dbb2f1321d6f",
+      "sha256": "e0839fe221699739792fbf64b550ff7f223f8959dfd3a750b8275e2b8aee3ae7",
+      "definitions": 10,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift-amount-reassociation-with-truncation-shl.ll": {
+      "blob": "0491ce1def8488d510c00a6e4b1a117d9e77774d",
+      "sha256": "8d7df895c8e14621a896f2e9c020b014789690ae7680baf2bf9b05c1a5a05799",
+      "definitions": 14,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift-amount-reassociation.ll": {
+      "blob": "abae2c6b9ab8ecadc47c22c44fc0577d96c7fb2f",
+      "sha256": "4477a9fac439e38818bdefddddccf888006f0ec9014b38582f60b8eba008493d",
+      "definitions": 24,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift-by-signext.ll": {
+      "blob": "f57d7f605c5630aa9c2fa2e0dbb6cc2e58c2a941",
+      "sha256": "17221e631658c07191fb8a5d5f2f60e8a93e339066cc1d26132d5d278f52cac9",
+      "definitions": 13,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift-cttz-ctlz.ll": {
+      "blob": "23b3d4b948211453542453f0f7f148b06a57d4a9",
+      "sha256": "490eb3de254882fd840bfedeaea6b07f82de866979fc001a759d2accf9d3488b",
+      "definitions": 9,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift-direction-in-bit-test.ll": {
+      "blob": "5d63545b08e9ac796baf469947625a0b2897bd33",
+      "sha256": "85fbe196feda7dd664f9ad57547c39fe7b2586361a910cf21e1e3ad0e5687aae",
+      "definitions": 17,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift-flags.ll": {
+      "blob": "287b8cbc78cea0647a11e762bf90031d33b5be6c",
+      "sha256": "66828c3b84e1d3ced2955159bb31985e1d89837992a41f1fdc6f6bf25a08b540",
+      "definitions": 11,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift-logic.ll": {
+      "blob": "ab8d98a9523ba890fc68b1bffcc5c87bbdda1591",
+      "sha256": "fd807f718b2636680f23f7c3dc2a208c356d366c9cd8f09715566ee43181e494",
+      "definitions": 40,
+      "parsed": 9,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [
+        "lshr_add",
+        "shl_and",
+        "lshr_sub"
+      ],
+      "kept": [
+        "ashr_overshift_xor",
+        "shl_add",
+        "shl_sub_no_commute",
+        "shl_sub",
+        "shl_xor",
+        "shr_mismatch_xor"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/shift-shift.ll": {
+      "blob": "fa58de3528d37b3011bf8de4e4a0319a37f31943",
+      "sha256": "3e2ea2ee0df84eb07c77d5b735c64a272bead113bfc698a8e1f1f51e3c8a7f81",
+      "definitions": 54,
+      "parsed": 1,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": [
+        "shl_shl"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/shift-sra.ll": {
+      "blob": "d631da0d444adbcd5d7d9c64d6f22c6c757c8c6e",
+      "sha256": "eaf2fd7f48a8a4d05b3b7854fdef35482a8df145c69f3c374976001ea5e29b68",
+      "definitions": 13,
+      "parsed": 2,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [
+        "ashr_ashr",
+        "ashr_overshift"
+      ],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift-sub.ll": {
+      "blob": "12d5469e365040bdef75c3ccc7222fde8a513aa4",
+      "sha256": "a9579621b617ce6d4183f4623590573356bbf8edca5c02a339567d3a0c625745",
+      "definitions": 44,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift-uminmax.ll": {
+      "blob": "21f8ac9f34674262c284b9ef09938e02f3f3e407",
+      "sha256": "4e19f522fd30087d73286c47abcb8035f06e2399bdab0fc2111e420dbf1fd436",
+      "definitions": 29,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shift.ll": {
+      "blob": "06df073f512dd12d8f7d2893cd9a8bbf83a0d39c",
+      "sha256": "a1fe43aa800784f7f19309795079d287181cfd170e0fd5d0be376fff0c2fc83d",
+      "definitions": 187,
+      "parsed": 17,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [
+        "lshr_mul_negpow2_4",
+        "test14a",
+        "test24",
+        "test12",
+        "test53_no_nuw"
+      ],
+      "kept": [
+        "test56",
+        "test57",
+        "test11",
+        "test8",
+        "test54",
+        "test13",
+        "test58",
+        "test59",
+        "test10",
+        "test14",
+        "test9",
+        "test55"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/shl-and-negC-icmpeq-zero.ll": {
+      "blob": "197b9c80658e606ef744d0f733ebe24fb182674a",
+      "sha256": "4c09c10bba3b82e68f731167ae88da53b18a5aaad217c1e4f958d96744e9f186",
+      "definitions": 16,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shl-and-signbit-icmpeq-zero.ll": {
+      "blob": "27542dad2fe37c983d535b699d0e4c7bf00221bf",
+      "sha256": "d3de5fee14cf17c16c59a1debdfc452df616a79e421d9513dcf01f00082bccae",
+      "definitions": 16,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shl-bo.ll": {
+      "blob": "5ee8716d5d1190bee167dcdf607416f165f767ee",
+      "sha256": "973ec08b5a648b8c7e3173cd458b5de16a6173f78402916701f327fcdd5670b6",
+      "definitions": 44,
+      "parsed": 1,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": [
+        "shl_add_and_lshr"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/shl-demand.ll": {
+      "blob": "00b681a9b4254e47c0a64a23cd011f005fc09c47",
+      "sha256": "32a11ee7de205dfcf226380c1647f6420f213ca8d7771752ee6e3ede07be2508",
+      "definitions": 17,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shl-factor.ll": {
+      "blob": "996b15f27f6d3457cec003620fa717ee0afe58ff",
+      "sha256": "f68e21e9fa8215fa0c6a8fb4a9ee7076bcafae243b702f34bb377fab0fdc943c",
+      "definitions": 22,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shl-sub.ll": {
+      "blob": "6cf60a76da9fb168f8b8ffc94ba86379a63e9a8c",
+      "sha256": "937c5ca0a70ef64a6e22da204d04aa73184b00824018fa4809946e18f178b001",
+      "definitions": 19,
+      "parsed": 1,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [
+        "shl_const_op1_sub_const_op0"
+      ],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shl-twice-constant.ll": {
+      "blob": "151db29fe3e5f7a26028186941179751f7e1d87c",
+      "sha256": "a3c613348d5642653d88417348b3ee719d284593af3320cef6d7a06c45aed514",
+      "definitions": 2,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/shl-unsigned-cmp-const.ll": {
+      "blob": "6d6bcb3c46c465dd177ce6fee1d832546a7d2a00",
+      "sha256": "9e396b840f698bce205ddc02f28272f40722e09ef0b5a8aab8a89eb65d17ebca",
+      "definitions": 19,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/sub-after-sle-is-non-negative.ll": {
+      "blob": "8395895b1af6549860f15496a6ab343201001799",
+      "sha256": "4af56ec72d82cf01d6147983dc2dc82daf2c775619f5f082025246f91ff2315a",
+      "definitions": 6,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/sub-and-or-neg-xor.ll": {
+      "blob": "89c31def160da5c834d9c8f69f85570c8e5b255c",
+      "sha256": "2e10bc5955869c06bb051df46f9695cd3cbf9b2b5baba7c0de19eeddc490ef03",
+      "definitions": 8,
+      "parsed": 3,
+      "earlier_family": [
+        "sub_to_xor",
+        "sub_to_xor_or_commuted",
+        "sub_to_xor_and_commuted"
+      ],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/sub-ashr-and-to-icmp-select.ll": {
+      "blob": "84f6294c3500f89a8ea01902a4d9b9f3f5bdc144",
+      "sha256": "e98d397e2084d0c0ce67eb63d125e15b26cdf344570ff0fa2e8ec8d9e17b85b1",
+      "definitions": 15,
+      "parsed": 1,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": [
+        "sub_ashr_and_i32_no_nuw_nsw"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/sub-ashr-or-to-icmp-select.ll": {
+      "blob": "fffad1de08601c1590df93d6669ddaf1b3278b10",
+      "sha256": "67b93cc5ae799d62eaea64ec7857d490abdc2dbb57956cc0119615fdeb1573e6",
+      "definitions": 23,
+      "parsed": 2,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": [
+        "neg_or_ashr_i32",
+        "sub_ashr_or_i32_no_nsw_nuw"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/sub-from-sub.ll": {
+      "blob": "7b9e2fe4e6cdf2d562d5367b6efb64a723992831",
+      "sha256": "8acb83fddbe09041674935844347e7f52875ab317de4ee0b5ec234e8a6fcce5a",
+      "definitions": 23,
+      "parsed": 4,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [
+        "t0",
+        "t3_c0",
+        "t5_c2"
+      ],
+      "kept": [
+        "t4_c1"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/sub-gep.ll": {
+      "blob": "a0d90da2e0d49a66a30c292429bfdbe6ebe75434",
+      "sha256": "3cf0cce58192a912a1dfc23d8b13f346b168f8e2ca5172e9071cc23cc900e0d3",
+      "definitions": 79,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/sub-lshr-or-to-icmp-select.ll": {
+      "blob": "1010aab7cbb0b0a68d1a247607b8780aedd5b565",
+      "sha256": "efba65d6baf1b6f1a17f8a582e5140f08f6c5672c3783c9ee99c777a29bcff1f",
+      "definitions": 6,
+      "parsed": 1,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [
+        "neg_or_lshr_i32"
+      ],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/sub-minmax.ll": {
+      "blob": "c5af57449bf7194013121cffe5455bb6bfe0a43c",
+      "sha256": "5cfcd8f7adde55f65f8c4207e43b446ca718c8054fc217661dca589700583ce6",
+      "definitions": 73,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/sub-not.ll": {
+      "blob": "9fa55a6896126a60db941470cf96979e724f0505",
+      "sha256": "74853548814eb9932f6fcf8127540ff52cc37b2a906e371e3814dd3e0b1a4bf1",
+      "definitions": 12,
+      "parsed": 4,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [
+        "sub_not"
+      ],
+      "kept": [
+        "sub_inc",
+        "dec_sub",
+        "sub_dec"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/sub-nuw-mask-zext.ll": {
+      "blob": "1cfaab2b3a4a0919560a324c74584ab6e22b7bee",
+      "sha256": "9c91a8ad008cf08c45d83fa49bf5c99baf8fbb85f186c9fe2a06003bd1163056",
+      "definitions": 17,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/sub-of-negatible-inseltpoison.ll": {
+      "blob": "537497110cd8a23cb5bb3d92af8c7b9b70a03c09",
+      "sha256": "674937f420e9696405828a79e7e55887feeab7fd211d598c0f0e0f2331a4e76c",
+      "definitions": 95,
+      "parsed": 14,
+      "earlier_family": [],
+      "duplicate": [
+        "negate_add_with_single_negatible_operand_non_negation"
+      ],
+      "over_limit": [
+        "sub_from_variable_of_add_with_constant",
+        "negate_lshr_wrongshift",
+        "t9",
+        "negate_ashr"
+      ],
+      "kept": [
+        "neg_of_add_with_constant",
+        "sub_from_variable_of_sub_from_constant",
+        "negate_lshr",
+        "negation_of_increment_via_or_common_bits_set",
+        "negation_of_increment_via_or_with_no_common_bits_set",
+        "neg_of_sub_from_constant",
+        "negate_ashr_wrongshift",
+        "sub_from_constant_of_add_with_constant",
+        "sub_from_constant_of_sub_from_constant"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/sub-of-negatible.ll": {
+      "blob": "338ef6ba9495bd51608af545e35410d5308b5b90",
+      "sha256": "72000d6934e4995a02b450441c08bc508aedcb999f98c82c320de20a2864d2db",
+      "definitions": 104,
+      "parsed": 14,
+      "earlier_family": [],
+      "duplicate": [
+        "t9",
+        "neg_of_sub_from_constant",
+        "sub_from_constant_of_sub_from_constant",
+        "sub_from_variable_of_sub_from_constant",
+        "neg_of_add_with_constant",
+        "sub_from_constant_of_add_with_constant",
+        "sub_from_variable_of_add_with_constant",
+        "negate_ashr",
+        "negate_lshr",
+        "negate_ashr_wrongshift",
+        "negate_lshr_wrongshift",
+        "negation_of_increment_via_or_with_no_common_bits_set",
+        "negation_of_increment_via_or_common_bits_set",
+        "negate_add_with_single_negatible_operand_non_negation"
+      ],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/sub-or-and-xor.ll": {
+      "blob": "985825514ae735078c29140a2b63a279f6c7ca37",
+      "sha256": "7f80d8aa4d45889958db51c04c1db3a6fcc7cb93d88db66b43067ca488bf3d4b",
+      "definitions": 8,
+      "parsed": 4,
+      "earlier_family": [
+        "sub_to_xor",
+        "sub_to_xor_or_commuted",
+        "sub_to_xor_and_commuted"
+      ],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": [
+        "sub_to_xor_wrong_arg"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/sub-sext-add.ll": {
+      "blob": "71e91f954420fe71059b4f4077cb255848684e03",
+      "sha256": "0ca61390f17450c909c8b6b72b37cfa723c7304ff4f8ef5999f00db68e77cd2d",
+      "definitions": 21,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/sub-xor-cmp.ll": {
+      "blob": "6223e974e412cadba960947bcad9b9a52ac360a7",
+      "sha256": "0ceec26844ef64c037c5c2ae0fdb6e55e7851667a26adaf2e76b016d1e9331db",
+      "definitions": 13,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/sub-xor-or-neg-and.ll": {
+      "blob": "f3a565c7452b3904578d4e3dfa69ed402ab797c3",
+      "sha256": "d774ea172b853365c35e39a774454353104312cf1ec99f3966a7744f9b497e4e",
+      "definitions": 8,
+      "parsed": 3,
+      "earlier_family": [
+        "sub_to_and",
+        "sub_to_and_or_commuted",
+        "sub_to_and_and_commuted"
+      ],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/sub-xor.ll": {
+      "blob": "b3c35d90e64b39fb7dc92fb5debf2caa334d4c6e",
+      "sha256": "0a2ad6b2875b5da66a7c8152a5fb2bd8d6e334ea48afa0f2f58ed06746a4f285",
+      "definitions": 20,
+      "parsed": 4,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [
+        "xor_add",
+        "xor_notmask_add"
+      ],
+      "kept": [
+        "xor_notmask_add_negative",
+        "low_mask_nsw_nuw"
+      ]
+    },
+    "llvm/test/Transforms/InstCombine/xor-and-or.ll": {
+      "blob": "099c67a05188b334a77ee0974f94d4ad5a0d3ee4",
+      "sha256": "5020a9d728b0940f20895619d21d88979a64824e9a2d350fdbdeb0bec89d6445",
+      "definitions": 20,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/xor-ashr.ll": {
+      "blob": "e6170647f02b0096048bc1d27b354c2e435180a5",
+      "sha256": "2cc218e361ff2e2eab9da13f38646ac7ec00db551ffef1f134de7ec47865b84e",
+      "definitions": 11,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/xor-icmps.ll": {
+      "blob": "55af2116aacd18e10db9435b0d10ddd42c7fad93",
+      "sha256": "ce2f29a0ddc20b2b7931f51c54a1a8a04d17b450cc3ae87919e1481f24c8fa2d",
+      "definitions": 36,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/xor-of-icmps-with-extra-uses.ll": {
+      "blob": "63ec09bc473d93b11558644951d4d3ce67178b59",
+      "sha256": "7333f1534a81e55d0d17061ee58b96440d9327aaf09f78f76bca8f815e7f1b7e",
+      "definitions": 8,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/xor-of-or.ll": {
+      "blob": "1be3bc33af85b06c9646dc396fef3a23624ec29a",
+      "sha256": "f0b0c4e7aa72db28732aa8714c262e95ddca9163e3a9465535908a26ee7410cc",
+      "definitions": 14,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/xor-undef.ll": {
+      "blob": "a27286f883156f6fb0fd8ba8e306ef71ca982544",
+      "sha256": "9a89637a37c4ea11140610e1cecc1c8621a1cef93e4018261a7f2200bf08d754",
+      "definitions": 1,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstCombine/xor2.ll": {
+      "blob": "641f32c6529e6273e9a17a06aea2e7a45e7cb610",
+      "sha256": "7c39c6b2260ff18fa9558aeed1d0b61958a25834b8ec2176a2d4f9ac0ed2fca0",
+      "definitions": 50,
+      "parsed": 26,
+      "earlier_family": [
+        "test7",
+        "test8",
+        "test9",
+        "test9b",
+        "test10",
+        "test10b"
+      ],
+      "duplicate": [
+        "test11b",
+        "test11c",
+        "test11d",
+        "test12commuted",
+        "test13",
+        "test13commuted",
+        "xor_or_xor_common_op_commute2",
+        "xor_or_xor_common_op_commute3",
+        "xor_or_xor_common_op_commute4",
+        "xor_or_xor_common_op_commute5",
+        "xor_or_xor_common_op_commute6",
+        "xor_or_xor_common_op_commute7",
+        "xor_or_xor_common_op_commute8"
+      ],
+      "over_limit": [
+        "test5",
+        "xor_or_xor_common_op_commute1"
+      ],
+      "kept": [
+        "test11",
+        "test3",
+        "test6",
+        "test2",
+        "test12"
+      ]
+    },
+    "llvm/test/Transforms/InstSimplify/AndOrXor.ll": {
+      "blob": "814439a7b4534884c026153b19e9569221c6959f",
+      "sha256": "3fc0a2dee26666ccbb83a1b349baa872ad6e6582bea6519ef67de18bbd492bc5",
+      "definitions": 94,
+      "parsed": 21,
+      "earlier_family": [],
+      "duplicate": [
+        "or_xor_andn_commute3",
+        "or_xor_andn_commute4",
+        "or_xor_andn_commute5",
+        "or_xor_andn_commute6",
+        "or_xor_andn_commute7",
+        "or_xorn_and_commute3",
+        "or_xorn_and_commute4",
+        "or_xorn_and_commute5",
+        "or_xorn_and_commute6",
+        "or_xorn_and_commute7"
+      ],
+      "over_limit": [
+        "or_xor_andn_commute1",
+        "xor_add_sub_wrong_op",
+        "and_add_sub_wrong_const",
+        "noop_and_t0",
+        "or_add_sub_wrong_var",
+        "noop_and_t1"
+      ],
+      "kept": [
+        "xor_sub_add",
+        "reversed_not",
+        "and_add_sub",
+        "or_xorn_and_commute0",
+        "noop_and_t2"
+      ]
+    },
+    "llvm/test/Transforms/InstSimplify/add-mask.ll": {
+      "blob": "e4df3ac7351db711d2bb6cbcb83353a6e2975cd6",
+      "sha256": "fe523274fd1f1b8539430f480dafd54df0cf97e619e6567b39ed025c76fc2bac",
+      "definitions": 11,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/add.ll": {
+      "blob": "8cf88b4f1efd2cda1b4b19d0fc59dc277dda3f8f",
+      "sha256": "19e91dc11e17085247afdde5cc6ca62cf775807bece4db58f5416297f50c14f2",
+      "definitions": 6,
+      "parsed": 3,
+      "earlier_family": [
+        "common_sub_operand"
+      ],
+      "duplicate": [],
+      "over_limit": [
+        "negated_operand",
+        "knownnegation"
+      ],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/add_vp.ll": {
+      "blob": "2b9c19a4e7f5c3a065c5aaa3bdb93eebb14b18ea",
+      "sha256": "b55d5717c30a35e63de5a9728ebbdaaa77de4a2dad5aa3ec30f4aa7a975e091a",
+      "definitions": 6,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/addsub.ll": {
+      "blob": "aa13b3194c464c748ea39430fc448cd675666e35",
+      "sha256": "257b3e38d8c128bf1dd0bb0f2675b9f4b599d5ee9f1f23600ee8465f9d66b703",
+      "definitions": 8,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/and-icmps-same-ops.ll": {
+      "blob": "ee3af49cf9aad869e1b95d8dc9d78abbf7e53bdd",
+      "sha256": "f1c8df6e3890ce56b81ef420c8ea8552719ca45c96409f716f23b0e56c56321a",
+      "definitions": 104,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/and-or-icmp-ctpop.ll": {
+      "blob": "6fe8d29bd10bf5fa5d35d2ad485d81683a149fc3",
+      "sha256": "80b943221aa3d4e5c307f6e99453ca49373d3acd3af7e2558dfeb510f3a52026",
+      "definitions": 6,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/and-or-icmp-min-max.ll": {
+      "blob": "4e3832f31e5a4c626ed7d38ccb813bfa6453845e",
+      "sha256": "0f6b9d4fa35757063e693fea44f943148e99e4306c72e69a0bbefe5bd92b7a5e",
+      "definitions": 192,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/and-or-icmp-nullptr.ll": {
+      "blob": "ae8e38759d571397a6aea706bad2ce8fdce4e7d4",
+      "sha256": "64bd15d08cbbe98e3d15f34c77098761a5399753e2aa6ef7a3f28a692caf5374",
+      "definitions": 30,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/and-or-icmp-zero.ll": {
+      "blob": "d4e0d776391aebc273133da598e203a66f36e352",
+      "sha256": "9504d66e5a317e6649633b085070c67203099e357a9694f305accfeb0d09d7b4",
+      "definitions": 16,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/and-or-implied-cond.ll": {
+      "blob": "440499d1bfd301b795f0b5a99a10202f6908f5aa",
+      "sha256": "a5af27df8a014c4ded783b8f82b70e2df5012c609fb2358901de0bb250c86671",
+      "definitions": 30,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/and.ll": {
+      "blob": "f92aeee5d09df2d2c21358f217c34d14db39b428",
+      "sha256": "467adf0e136368324f47075a1e929616da08b207a25a80c90dc724b4308316d8",
+      "definitions": 21,
+      "parsed": 15,
+      "earlier_family": [],
+      "duplicate": [
+        "or_or_not_commute3",
+        "or_or_not_commute4",
+        "or_or_not_commute5",
+        "or_or_not_commute6",
+        "or_or_not_commute7",
+        "or_xor_commute1",
+        "or_xor_commute4",
+        "or_xor_commute5",
+        "or_xor_commute6",
+        "or_xor_commute7",
+        "or_xor_limitation"
+      ],
+      "over_limit": [
+        "or_or_not_no_common_op",
+        "or_xor_not",
+        "or_or_not_commute0"
+      ],
+      "kept": [
+        "or_xor"
+      ]
+    },
+    "llvm/test/Transforms/InstSimplify/distribute.ll": {
+      "blob": "b7eead7c92a1717c95d4155fc3fb63de47942644",
+      "sha256": "976a5dc8a766e1f21792f7b8a16fab48194144ce1c1c2a7b8d22b1336cb339a8",
+      "definitions": 2,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/mul.ll": {
+      "blob": "a1b03a30fe4f42e833c5be72345994b91d6b3151",
+      "sha256": "d19f65593372b1e8be1d41b75829d99bcdd9ff5d5c030033dad4bf4f8e5d2a0d",
+      "definitions": 12,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/negate.ll": {
+      "blob": "95d8f46ac5d249a42cac85f49d2238dd315ba35d",
+      "sha256": "f4c260020d924fa6c76fa14df3c31f7ad3f0dbe8b2720af3db6ac462e46d2bb0",
+      "definitions": 8,
+      "parsed": 1,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": [
+        "negate_zero_or_minsigned"
+      ]
+    },
+    "llvm/test/Transforms/InstSimplify/or-icmps-same-ops.ll": {
+      "blob": "440bc7497e0963cb6d4c66eb46bebcea6d6a6885",
+      "sha256": "8b685e257d682cab7d5a618195a75510e7001a6f4b69ec06c19b648168339dae",
+      "definitions": 105,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/or.ll": {
+      "blob": "9f702e9a3be2cab5a61abb0fac1acf74a6fd70d1",
+      "sha256": "9d368588739c601252c718acd07fd8df0bbb48c7d209da51b58148b89a258220",
+      "definitions": 96,
+      "parsed": 12,
+      "earlier_family": [
+        "or_and_common_op_commute0",
+        "or_and_common_op_commute2",
+        "and_or_not_or_commute2",
+        "and_or_not_or_commute6",
+        "or_or_xor_inner_or_commuted"
+      ],
+      "duplicate": [
+        "or_not",
+        "test11",
+        "or_xor_not_op_or_wrong_val"
+      ],
+      "over_limit": [],
+      "kept": [
+        "or_with_not_op_commute2",
+        "test8",
+        "test9",
+        "test10"
+      ]
+    },
+    "llvm/test/Transforms/InstSimplify/reassociate.ll": {
+      "blob": "89c54600c734c72465f83d886d287d896825d278",
+      "sha256": "3df43478ced9557f3272c12dea2ed176ff59f337c39feac0754289f82af49f72",
+      "definitions": 25,
+      "parsed": 10,
+      "earlier_family": [
+        "and1",
+        "and2",
+        "or1",
+        "or2",
+        "xor1",
+        "xor2",
+        "sub1"
+      ],
+      "duplicate": [],
+      "over_limit": [
+        "sub3",
+        "add1"
+      ],
+      "kept": [
+        "sub2"
+      ]
+    },
+    "llvm/test/Transforms/InstSimplify/rem.ll": {
+      "blob": "4fb1d9167ab7b343bcb3fdeaebac5e1fbb3efb24",
+      "sha256": "ff151785abc2a5522bf603756000acb7a9151de0a0c756eb4e9696319ffb78f9",
+      "definitions": 53,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/shift-128-kb.ll": {
+      "blob": "06bf841e69f6713013dce81461438944ea0e3f2f",
+      "sha256": "0a2d433b19f992ec16cee47e56e0eb6a57f82a4cfe32ea06581af869a026dcfb",
+      "definitions": 1,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/shift-knownbits.ll": {
+      "blob": "940a41bf6483fe463981917e5f1bc426822a9ad1",
+      "sha256": "52579446a676384bc2a2691cf4cc697ae29f8d16c9ebd701d1ac48683e672ec7",
+      "definitions": 41,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/shift.ll": {
+      "blob": "a6de24e24f63c43a07d3f63452388c2c157787a9",
+      "sha256": "76febec8c74268bea80a17751ed211998915a725cfca01dde584e37d777dbdbb",
+      "definitions": 43,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/sub.ll": {
+      "blob": "fd88fc15716c8cb24ffe8ee722182925b6121e2e",
+      "sha256": "c1e186ec4c76246b5629aa93510be90a724c0c98868879a3bf1110aeeecca91d",
+      "definitions": 8,
+      "parsed": 1,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": [
+        "neg_neg"
+      ]
+    },
+    "llvm/test/Transforms/InstSimplify/subnuw-with-xor.ll": {
+      "blob": "a990e2f2ae394e87c7e61581fc8520a89678b750",
+      "sha256": "8350fbb690d89c311db2ce3f99f858ce6eb99cdf676d071c6341c91694b0b1fa",
+      "definitions": 10,
+      "parsed": 0,
+      "earlier_family": [],
+      "duplicate": [],
+      "over_limit": [],
+      "kept": []
+    },
+    "llvm/test/Transforms/InstSimplify/xor.ll": {
+      "blob": "eaa016b6614e1311f8eb4f8d1fcdbd68b9d31931",
+      "sha256": "4a0cfda40fcce0047a180d2afc3308cd463887798ca3f869102d60febb042002",
+      "definitions": 24,
+      "parsed": 8,
+      "earlier_family": [],
+      "duplicate": [
+        "xor_and_or_not_commute5",
+        "xor_and_or_not_commute6",
+        "xor_and_or_not_commute7",
+        "xor_or_and_not_commute5",
+        "xor_or_and_not_commute6",
+        "xor_or_and_not_commute7"
+      ],
+      "over_limit": [],
+      "kept": [
+        "xor_and_or_not_commute4",
+        "xor_or_and_not_commute4"
+      ]
+    }
+  },
+  "counts": {
+    "definitions": 5402,
+    "parsed": 340,
+    "earlier_family": 50,
+    "duplicate": 87,
+    "over_limit": 75,
+    "kept": 128
+  },
+  "rows": [
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift.ll",
+      "function": "test56",
+      "design": {
+        "name": "llvm_f082_test56",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "shl",
+              [
+                "shr",
+                "a",
+                1
+              ],
+              4
+            ],
+            7
+          ]
+        },
+        "legal": []
+      },
+      "line": 1062,
+      "family": "[\"or\",[\"shl\",[\"shr\",\"a\",1],4],7]",
+      "rank": "0202c302d01411e0ea3b0ebf829dad859e57ad793f4ea2ed76336cd73c32d7b6"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/ashr-lshr.ll",
+      "function": "ashr_sub",
+      "design": {
+        "name": "llvm_f033_ashr_sub",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "sar",
+            [
+              "sub",
+              "a",
+              "b"
+            ],
+            31
+          ]
+        },
+        "legal": []
+      },
+      "line": 550,
+      "family": "[\"sar\",[\"sub\",\"a\",\"b\"],31]",
+      "rank": "046899aa6b26b2e6f613f69ff2a8d2affe05c89fc32a516ab8a61656d99a1a3a"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-xor.ll",
+      "function": "test1",
+      "design": {
+        "name": "llvm_f061_test1",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            "a",
+            [
+              "xor",
+              [
+                "or",
+                "a",
+                "b"
+              ],
+              4294967295
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 8,
+      "family": "[\"or\",[\"not\",[\"or\",\"a\",\"b\"]],\"a\"]",
+      "rank": "04afe74634d861b7088ba0229e020454921c21dce7f4cff901345cacefa46f29"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-or-shr-sub-umin.ll",
+      "function": "neg_unbounded",
+      "design": {
+        "name": "llvm_f025_neg_unbounded",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "and",
+            [
+              "or",
+              [
+                "shr",
+                [
+                  "sub",
+                  255,
+                  "a"
+                ],
+                23
+              ],
+              "a"
+            ],
+            255
+          ]
+        },
+        "legal": []
+      },
+      "line": 159,
+      "family": "[\"and\",[\"or\",[\"shr\",[\"sub\",255,\"a\"],23],\"a\"],255]",
+      "rank": "05603b2165849798d94f68f57bdab7c3e2884c262d24309de79ff8a62333c661"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/xor2.ll",
+      "function": "test11",
+      "design": {
+        "name": "llvm_f114_test11",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "and",
+            [
+              "xor",
+              "b",
+              "a"
+            ],
+            [
+              "xor",
+              [
+                "xor",
+                "a",
+                4294967295
+              ],
+              "b"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 172,
+      "family": "[\"and\",[\"xor\",\"a\",\"b\"],[\"xor\",[\"not\",\"a\"],\"b\"]]",
+      "rank": "06ce4cbfff713a7e7f15124c9cc071dabe80629429fab1c1260b921ed6e4c709"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-of-negatible-inseltpoison.ll",
+      "function": "neg_of_add_with_constant",
+      "design": {
+        "name": "llvm_f101_neg_of_add_with_constant",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            0,
+            [
+              "add",
+              "a",
+              42
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 335,
+      "family": "[\"neg\",[\"add\",42,\"a\"]]",
+      "rank": "079ab7a20a445b39223bcf5a0512b2cc5a0d55b5a6dcce27f6dfc530126cc0bc"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-xor.ll",
+      "function": "not_or_xor",
+      "design": {
+        "name": "llvm_f061_not_or_xor",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "or",
+              [
+                "xor",
+                "a",
+                255
+              ],
+              7
+            ],
+            12
+          ]
+        },
+        "legal": []
+      },
+      "line": 475,
+      "family": "[\"xor\",[\"or\",[\"not\",\"a\"],7],12]",
+      "rank": "09a3477d2548b6ee39280d924f4ea98c665ee3e78df429d9baf5fd30566250cb"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-of-negatible-inseltpoison.ll",
+      "function": "sub_from_variable_of_sub_from_constant",
+      "design": {
+        "name": "llvm_f101_sub_from_variable_of_sub_from_constant",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            "b",
+            [
+              "sub",
+              42,
+              "a"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 250,
+      "family": "[\"sub\",\"a\",[\"sub\",42,\"b\"]]",
+      "rank": "09ef4bbab3c397d22d980918d3283fbcf480fa42c392052c8d20a6c1e0af2c18"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/add2.ll",
+      "function": "test10",
+      "design": {
+        "name": "llvm_f008_test10",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "add",
+            [
+              "add",
+              "b",
+              1
+            ],
+            [
+              "xor",
+              [
+                "or",
+                [
+                  "sar",
+                  "a",
+                  3
+                ],
+                2863311530
+              ],
+              1431655765
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 91,
+      "family": "[\"add\",[\"add\",1,\"a\"],[\"xor\",[\"or\",[\"sar\",\"b\",3],2863311530],1431655765]]",
+      "rank": "0c5e1f88979d591382f9d91bb33ca21c94078135d513e0a0bc2edb007fff3fcd"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-xor.ll",
+      "function": "or_xor_or",
+      "design": {
+        "name": "llvm_f061_or_xor_or",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "xor",
+              [
+                "or",
+                "a",
+                33
+              ],
+              12
+            ],
+            7
+          ]
+        },
+        "legal": []
+      },
+      "line": 521,
+      "family": "[\"or\",[\"xor\",[\"or\",33,\"a\"],12],7]",
+      "rank": "111b2e1357ae024b4a3c2dd5c6fc3f09f46469e841b732a64fbbc53a8aa1998f"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstSimplify/AndOrXor.ll",
+      "function": "xor_sub_add",
+      "design": {
+        "name": "llvm_f115_xor_sub_add",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "sub",
+              222,
+              "a"
+            ],
+            [
+              "add",
+              "a",
+              33
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 1081,
+      "family": "[\"xor\",[\"add\",33,\"a\"],[\"sub\",222,\"a\"]]",
+      "rank": "130295863071f6a93fd1a9885e1adb7076f245765d46364ac3ab7c987fd17dd8"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-or.ll",
+      "function": "or_and_not_constant_commute0",
+      "design": {
+        "name": "llvm_f026_or_and_not_constant_commute0",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "and",
+              [
+                "or",
+                "b",
+                "a"
+              ],
+              1
+            ],
+            [
+              "and",
+              "b",
+              4294967294
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 9,
+      "family": "[\"or\",[\"and\",[\"or\",\"a\",\"b\"],1],[\"and\",4294967294,\"a\"]]",
+      "rank": "13f055c3c99fe1b4a3ab7a0b6086d2f2239c8b4b5f5c1a8cd2c252fe2a7c2308"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift.ll",
+      "function": "test57",
+      "design": {
+        "name": "llvm_f082_test57",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "shl",
+              [
+                "sar",
+                "a",
+                1
+              ],
+              4
+            ],
+            7
+          ]
+        },
+        "legal": []
+      },
+      "line": 1075,
+      "family": "[\"or\",[\"shl\",[\"sar\",\"a\",1],4],7]",
+      "rank": "143b10a32864d89343275bb171b3f641e87f64a01ce0753cd2365ce76344c213"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/not.ll",
+      "function": "test1",
+      "design": {
+        "name": "llvm_f052_test1",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "xor",
+              "a",
+              4294967295
+            ],
+            4294967295
+          ]
+        },
+        "legal": []
+      },
+      "line": 9,
+      "family": "[\"not\",[\"not\",\"a\"]]",
+      "rank": "149b96e603dd9c6dd9365cac97940e3e79052ca7fffc30a193264f62433dd385"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-xor-merge.ll",
+      "function": "PR75692_3",
+      "design": {
+        "name": "llvm_f028_PR75692_3",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "and",
+            [
+              "xor",
+              "a",
+              4
+            ],
+            [
+              "xor",
+              "b",
+              4294967291
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 70,
+      "family": "[\"and\",[\"xor\",4,\"a\"],[\"xor\",4294967291,\"b\"]]",
+      "rank": "15cfa984b04ea9ca170657d41ab508da05ac71aa82fc8f116d65c7bced384a9d"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/xor2.ll",
+      "function": "test3",
+      "design": {
+        "name": "llvm_f114_test3",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "and",
+              [
+                "or",
+                "a",
+                145
+              ],
+              177
+            ],
+            153
+          ]
+        },
+        "legal": []
+      },
+      "line": 48,
+      "family": "[\"xor\",[\"and\",[\"or\",145,\"a\"],177],153]",
+      "rank": "16e21c8cc035bf783d1c0ae7b40c4fb0fd9a8aab2356caaf4f7b0b3574ca413a"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/addsub-constant-folding.ll",
+      "function": "sub_const_const_sub",
+      "design": {
+        "name": "llvm_f013_sub_const_const_sub",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            2,
+            [
+              "sub",
+              "a",
+              8
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 412,
+      "family": "[\"sub\",2,[\"sub\",\"a\",8]]",
+      "rank": "178fe7144942eabc034371bb90803349c2ddc93cca8e8d2e772ae8c922ac30ec"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-sub-combine.ll",
+      "function": "and_sub",
+      "design": {
+        "name": "llvm_f027_and_sub",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            [
+              "and",
+              "a",
+              15
+            ],
+            [
+              "and",
+              "a",
+              3
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 4,
+      "family": "[\"sub\",[\"and\",15,\"a\"],[\"and\",3,\"a\"]]",
+      "rank": "1bb59283f7ca94af7dad621419d7fbc94fefb3af3dbe3d8fe01a9e6a9151503a"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/xor2.ll",
+      "function": "test6",
+      "design": {
+        "name": "llvm_f114_test6",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "add",
+            [
+              "shr",
+              [
+                "xor",
+                "a",
+                1234
+              ],
+              16
+            ],
+            [
+              "xor",
+              "a",
+              1234
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 84,
+      "family": "[\"add\",[\"shr\",[\"xor\",1234,\"a\"],16],[\"xor\",1234,\"a\"]]",
+      "rank": "1bea8db9e56525a903ca27271c327bd3f44038db861af071385f666bd2853dd5"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-xor-merge.ll",
+      "function": "add_and_xor_overflow_addc",
+      "design": {
+        "name": "llvm_f028_add_and_xor_overflow_addc",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "and",
+              [
+                "add",
+                "a",
+                100
+              ],
+              31
+            ],
+            31
+          ]
+        },
+        "legal": []
+      },
+      "line": 108,
+      "family": "[\"xor\",[\"and\",[\"add\",100,\"a\"],31],31]",
+      "rank": "1d6c34bf9d10d39851d07ca06dedebeb5023e50a4f236d835f0f2fd16980a269"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-from-sub.ll",
+      "function": "t4_c1",
+      "design": {
+        "name": "llvm_f095_t4_c1",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            [
+              "sub",
+              "a",
+              42
+            ],
+            "b"
+          ]
+        },
+        "legal": []
+      },
+      "line": 127,
+      "family": "[\"sub\",[\"sub\",\"a\",42],\"b\"]",
+      "rank": "1dd6084b0bbde7c2590ab5a20113f1337db5cb0252ab512562c9ebeb5fa81e30"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/distribute.ll",
+      "function": "expand",
+      "design": {
+        "name": "llvm_f037_expand",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "and",
+            [
+              "or",
+              [
+                "and",
+                "a",
+                1
+              ],
+              2
+            ],
+            1
+          ]
+        },
+        "legal": []
+      },
+      "line": 65,
+      "family": "[\"and\",[\"or\",[\"and\",1,\"a\"],2],1]",
+      "rank": "1fff17bc91a3a8c097c11bfa7b3de4fd9269436629552fda487733dac500bf66"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift.ll",
+      "function": "test11",
+      "design": {
+        "name": "llvm_f082_test11",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "shl",
+            [
+              "shr",
+              [
+                "mul",
+                "a",
+                3
+              ],
+              3
+            ],
+            4
+          ]
+        },
+        "legal": []
+      },
+      "line": 93,
+      "family": "[\"shl\",[\"shr\",[\"mul\",3,\"a\"],3],4]",
+      "rank": "20aced02665a5212ab37a65dbf9b105f2da4e229785b975378d2573770b23a6f"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift.ll",
+      "function": "test8",
+      "design": {
+        "name": "llvm_f082_test8",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "shl",
+            [
+              "shl",
+              "a",
+              5
+            ],
+            3
+          ]
+        },
+        "legal": []
+      },
+      "line": 50,
+      "family": "[\"shl\",[\"shl\",\"a\",5],3]",
+      "rank": "25640c8f5b59b88e91112e751f7a5998a148650015b21cd43f10e8122f250782"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstSimplify/sub.ll",
+      "function": "neg_neg",
+      "design": {
+        "name": "llvm_f137_neg_neg",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            0,
+            [
+              "sub",
+              0,
+              "a"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 36,
+      "family": "[\"neg\",[\"neg\",\"a\"]]",
+      "rank": "264bfd560c127c4d957e87afb9bde47e72049d8d73dd09316e1977417e7e2fc2"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-xor-merge.ll",
+      "function": "add_and_xor_sub_op",
+      "design": {
+        "name": "llvm_f028_add_and_xor_sub_op",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "and",
+              [
+                "sub",
+                "a",
+                5
+              ],
+              15
+            ],
+            15
+          ]
+        },
+        "legal": []
+      },
+      "line": 181,
+      "family": "[\"xor\",[\"and\",[\"sub\",\"a\",5],15],15]",
+      "rank": "26963a146d5cd684567540604d8577a12c5ded85db6085a33c02756e7a49e1d6"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/add2.ll",
+      "function": "test9",
+      "design": {
+        "name": "llvm_f008_test9",
+        "width": 16,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "add",
+            [
+              "mul",
+              "a",
+              2
+            ],
+            [
+              "mul",
+              "a",
+              32767
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 79,
+      "family": "[\"add\",[\"mul\",2,\"a\"],[\"mul\",32767,\"a\"]]",
+      "rank": "2699f2b750e9d4bda16e1f9cd808ba8462d094cf355d3828d36013b8d03aa9d1"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/add-mask.ll",
+      "function": "add_mask_ashr28_non_pow2_i32",
+      "design": {
+        "name": "llvm_f001_add_mask_ashr28_non_pow2_i32",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "add",
+            [
+              "and",
+              [
+                "sar",
+                "a",
+                28
+              ],
+              9
+            ],
+            [
+              "sar",
+              "a",
+              28
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 70,
+      "family": "[\"add\",[\"and\",[\"sar\",\"a\",28],9],[\"sar\",\"a\",28]]",
+      "rank": "277ab6b5b73bdcbc5fc840b8047c326bf68213cd2d589d4b1c174e0782cf8fa7"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-xor.ll",
+      "function": "xor_or_xor",
+      "design": {
+        "name": "llvm_f061_xor_or_xor",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "or",
+              [
+                "xor",
+                "a",
+                33
+              ],
+              7
+            ],
+            12
+          ]
+        },
+        "legal": []
+      },
+      "line": 509,
+      "family": "[\"xor\",[\"or\",[\"xor\",33,\"a\"],7],12]",
+      "rank": "287af851d9150a36955a2f87d5adbe0ed9c24e719e4c5d31f6e11c18f7c177b0"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift-logic.ll",
+      "function": "ashr_overshift_xor",
+      "design": {
+        "name": "llvm_f077_ashr_overshift_xor",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "sar",
+            [
+              "xor",
+              "b",
+              [
+                "sar",
+                "a",
+                15
+              ]
+            ],
+            17
+          ]
+        },
+        "legal": []
+      },
+      "line": 202,
+      "family": "[\"sar\",[\"xor\",[\"sar\",\"a\",15],\"b\"],17]",
+      "rank": "28b02ae209f6455f582383028b44734c1b7271d4792dcb104e6e495dc3725ad1"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/addsub-constant-folding.ll",
+      "function": "add_const_const_sub",
+      "design": {
+        "name": "llvm_f013_add_const_const_sub",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            2,
+            [
+              "add",
+              "a",
+              8
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 125,
+      "family": "[\"sub\",2,[\"add\",8,\"a\"]]",
+      "rank": "28b358c180803dfbb33f440579d66aae6c61172f1e48df06ac12a16b98953259"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift-logic.ll",
+      "function": "shl_add",
+      "design": {
+        "name": "llvm_f077_shl_add",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "shl",
+            [
+              "add",
+              [
+                "shl",
+                "a",
+                3
+              ],
+              "b"
+            ],
+            2
+          ]
+        },
+        "legal": []
+      },
+      "line": 338,
+      "family": "[\"shl\",[\"add\",[\"shl\",\"a\",3],\"b\"],2]",
+      "rank": "2a029ed520a4f8aa7dd5b48200c237144e1058b0016002eb38e0fcc061559a53"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-xor.ll",
+      "function": "xor_notmask_add_negative",
+      "design": {
+        "name": "llvm_f107_xor_notmask_add_negative",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "add",
+            [
+              "xor",
+              [
+                "and",
+                "a",
+                28
+              ],
+              23
+            ],
+            10
+          ]
+        },
+        "legal": []
+      },
+      "line": 226,
+      "family": "[\"add\",[\"xor\",[\"and\",28,\"a\"],23],10]",
+      "rank": "2aa80cb9f315eddaafa4e8a8b2cf5801aff313d28daa176b461587124899e69c"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift.ll",
+      "function": "test54",
+      "design": {
+        "name": "llvm_f082_test54",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "and",
+            [
+              "shl",
+              [
+                "shr",
+                "a",
+                1
+              ],
+              4
+            ],
+            16
+          ]
+        },
+        "legal": []
+      },
+      "line": 1026,
+      "family": "[\"and\",[\"shl\",[\"shr\",\"a\",1],4],16]",
+      "rank": "2b9a8bc18fd33a9ee2b5e71cd9f49e309d030894a03a6766c2438482c0b4b779"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-xor.ll",
+      "function": "PR75692_2",
+      "design": {
+        "name": "llvm_f061_PR75692_2",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "xor",
+              "a",
+              4
+            ],
+            [
+              "xor",
+              "a",
+              4294967292
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 1071,
+      "family": "[\"or\",[\"xor\",4,\"a\"],[\"xor\",4294967292,\"a\"]]",
+      "rank": "2d8ffde82f9aa099f9755d02fe2ef143ab7b344d63eedf2edef920f09cd3cf08"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-or-not.ll",
+      "function": "and_to_xor1",
+      "design": {
+        "name": "llvm_f024_and_to_xor1",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "and",
+            [
+              "or",
+              "a",
+              "b"
+            ],
+            [
+              "xor",
+              [
+                "and",
+                "a",
+                "b"
+              ],
+              4294967295
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 10,
+      "family": "[\"and\",[\"not\",[\"and\",\"a\",\"b\"]],[\"or\",\"a\",\"b\"]]",
+      "rank": "307ffc8bbac26a9d8f5b49e3a88c2593bb3ab37db2a78b61aa98d4568ed4373c"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/add-mask.ll",
+      "function": "add_mask_ashr27_i32",
+      "design": {
+        "name": "llvm_f001_add_mask_ashr27_i32",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "add",
+            [
+              "and",
+              [
+                "sar",
+                "a",
+                27
+              ],
+              8
+            ],
+            [
+              "sar",
+              "a",
+              27
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 84,
+      "family": "[\"add\",[\"and\",[\"sar\",\"a\",27],8],[\"sar\",\"a\",27]]",
+      "rank": "30c53b6e4821475c8cac83a305a95ac59c22c821680277ae8ab1a0860ce94658"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-xor.ll",
+      "function": "test19",
+      "design": {
+        "name": "llvm_f061_test19",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "or",
+              "a",
+              "b"
+            ],
+            [
+              "or",
+              [
+                "xor",
+                "a",
+                4294967295
+              ],
+              [
+                "xor",
+                "b",
+                4294967295
+              ]
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 568,
+      "family": "[\"xor\",[\"or\",\"a\",\"b\"],[\"or\",[\"not\",\"a\"],[\"not\",\"b\"]]]",
+      "rank": "31525b5c37090b7ba572cd39e37561ebd67e3018d660bacceaad266ba2d516bb"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstSimplify/xor.ll",
+      "function": "xor_and_or_not_commute4",
+      "design": {
+        "name": "llvm_f139_xor_and_or_not_commute4",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "and",
+              "a",
+              "b"
+            ],
+            [
+              "or",
+              "b",
+              [
+                "xor",
+                "a",
+                255
+              ]
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 60,
+      "family": "[\"xor\",[\"and\",\"a\",\"b\"],[\"or\",[\"not\",\"a\"],\"b\"]]",
+      "rank": "330d0361147a27ee69e3137ef3eaccac02fa9a6097963eeb06a1ab0892a2351c"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-xor-or.ll",
+      "function": "and_not_xor_common_op",
+      "design": {
+        "name": "llvm_f029_and_not_xor_common_op",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "and",
+            [
+              "xor",
+              [
+                "xor",
+                "b",
+                "a"
+              ],
+              4294967295
+            ],
+            "a"
+          ]
+        },
+        "legal": []
+      },
+      "line": 130,
+      "family": "[\"and\",[\"not\",[\"xor\",\"a\",\"b\"]],\"a\"]",
+      "rank": "3607716371073fc784e7de5915073718b0a88bd913d7198a53e6096166768492"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/add2.ll",
+      "function": "test3",
+      "design": {
+        "name": "llvm_f008_test3",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "add",
+            [
+              "and",
+              "a",
+              128
+            ],
+            [
+              "shr",
+              "a",
+              30
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 27,
+      "family": "[\"add\",[\"and\",128,\"a\"],[\"shr\",\"a\",30]]",
+      "rank": "3674d755b410ad7431436f2f1c659aeec3d0ec2e8d10dcd7a3ffd6ac6f30723b"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/addsub-constant-folding.ll",
+      "function": "sub_const_sub_const",
+      "design": {
+        "name": "llvm_f013_sub_const_sub_const",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            [
+              "sub",
+              "a",
+              8
+            ],
+            2
+          ]
+        },
+        "legal": []
+      },
+      "line": 354,
+      "family": "[\"sub\",[\"sub\",\"a\",8],2]",
+      "rank": "3740fcf4921cd70421c69065cd0341aa74742c1cf7f55536d94980e76aaf362b"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-of-negatible-inseltpoison.ll",
+      "function": "negate_lshr",
+      "design": {
+        "name": "llvm_f101_negate_lshr",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            "a",
+            [
+              "shr",
+              "b",
+              7
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 733,
+      "family": "[\"sub\",\"a\",[\"shr\",\"b\",7]]",
+      "rank": "374187ec029c819e69923874973508117903aa1c344205eb3168415d520869f4"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/addsub-constant-folding.ll",
+      "function": "const_sub_sub_const",
+      "design": {
+        "name": "llvm_f013_const_sub_sub_const",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            [
+              "sub",
+              8,
+              "a"
+            ],
+            2
+          ]
+        },
+        "legal": []
+      },
+      "line": 528,
+      "family": "[\"sub\",[\"sub\",8,\"a\"],2]",
+      "rank": "37ff307a494c959abe09e367b3818b6b29dfa5d8df823319e4c38ac346641a56"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstSimplify/or.ll",
+      "function": "or_with_not_op_commute2",
+      "design": {
+        "name": "llvm_f131_or_with_not_op_commute2",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            "a",
+            [
+              "xor",
+              [
+                "and",
+                "b",
+                "a"
+              ],
+              255
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 309,
+      "family": "[\"or\",[\"not\",[\"and\",\"a\",\"b\"]],\"a\"]",
+      "rank": "390a6fadcb24d7f919e18925a6de698cb2275f7a909dc38d9f8328b38d7b7989"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-of-negatible-inseltpoison.ll",
+      "function": "negation_of_increment_via_or_common_bits_set",
+      "design": {
+        "name": "llvm_f101_negation_of_increment_via_or_common_bits_set",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            "a",
+            [
+              "or",
+              [
+                "shl",
+                "b",
+                1
+              ],
+              3
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 1104,
+      "family": "[\"sub\",\"a\",[\"or\",[\"shl\",\"b\",1],3]]",
+      "rank": "3c5e0491a3b345465fcb3e4b841d2c46fb7347a02e66270fe1f2ed986d6fed0c"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift.ll",
+      "function": "test13",
+      "design": {
+        "name": "llvm_f082_test13",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "shl",
+            [
+              "sar",
+              [
+                "mul",
+                "a",
+                3
+              ],
+              3
+            ],
+            4
+          ]
+        },
+        "legal": []
+      },
+      "line": 145,
+      "family": "[\"shl\",[\"sar\",[\"mul\",3,\"a\"],3],4]",
+      "rank": "3d382b95840adcd01a4e91fd37ccac1562e69d2a8695077dfecf9c31a9e583e6"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstSimplify/AndOrXor.ll",
+      "function": "reversed_not",
+      "design": {
+        "name": "llvm_f115_reversed_not",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            "a",
+            [
+              "xor",
+              4294967295,
+              "a"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 853,
+      "family": "[\"or\",[\"not\",\"a\"],\"a\"]",
+      "rank": "3d708b38940a52d2b196c77e529222e3815674c08842673fb33ac3fb54329d8f"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/add-mask-neg.ll",
+      "function": "align_up",
+      "design": {
+        "name": "llvm_f000_align_up",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "add",
+            "a",
+            [
+              "and",
+              [
+                "sub",
+                0,
+                "a"
+              ],
+              15
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 125,
+      "family": "[\"add\",[\"and\",[\"neg\",\"a\"],15],\"a\"]",
+      "rank": "3f3377d39ff305c8d1ca38a257370413ff5101f4d1d1dc43a603128385fbab89"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-xor-merge.ll",
+      "function": "add_and_xor_not_low_mask3",
+      "design": {
+        "name": "llvm_f028_add_and_xor_not_low_mask3",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "and",
+              [
+                "add",
+                "a",
+                254
+              ],
+              165
+            ],
+            165
+          ]
+        },
+        "legal": []
+      },
+      "line": 156,
+      "family": "[\"xor\",[\"and\",[\"add\",254,\"a\"],165],165]",
+      "rank": "412a0961c7a473237fcdaab934fb5ea0f7da614cb80b9c664f4bcc412f96c105"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/demorgan.ll",
+      "function": "test3",
+      "design": {
+        "name": "llvm_f036_test3",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "and",
+              [
+                "xor",
+                "a",
+                4294967295
+              ],
+              [
+                "xor",
+                "b",
+                4294967295
+              ]
+            ],
+            4294967295
+          ]
+        },
+        "legal": []
+      },
+      "line": 105,
+      "family": "[\"not\",[\"and\",[\"not\",\"a\"],[\"not\",\"b\"]]]",
+      "rank": "4254bddb6d8e284f9079028682f78f12a743200892207c98f103c2412ba30e62"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-xor-merge.ll",
+      "function": "PR75692_2",
+      "design": {
+        "name": "llvm_f028_PR75692_2",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "and",
+            [
+              "xor",
+              "a",
+              4
+            ],
+            [
+              "xor",
+              "a",
+              4294967292
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 56,
+      "family": "[\"and\",[\"xor\",4,\"a\"],[\"xor\",4294967292,\"a\"]]",
+      "rank": "43a0de9621409653732d17efadf020555fa82d1a4b298cdd2bfec77bb06736fd"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/demorgan.ll",
+      "function": "demorgan_nand",
+      "design": {
+        "name": "llvm_f036_demorgan_nand",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "and",
+              [
+                "xor",
+                "a",
+                255
+              ],
+              "b"
+            ],
+            255
+          ]
+        },
+        "legal": []
+      },
+      "line": 191,
+      "family": "[\"not\",[\"and\",[\"not\",\"a\"],\"b\"]]",
+      "rank": "4424641ec2394d5096bb8dff70ac835774e0a2616c400f5ed21b70ac75348dc5"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstSimplify/xor.ll",
+      "function": "xor_or_and_not_commute4",
+      "design": {
+        "name": "llvm_f139_xor_or_and_not_commute4",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "and",
+              [
+                "xor",
+                "a",
+                255
+              ],
+              "b"
+            ],
+            [
+              "or",
+              "b",
+              "a"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 217,
+      "family": "[\"xor\",[\"and\",[\"not\",\"a\"],\"b\"],[\"or\",\"a\",\"b\"]]",
+      "rank": "44ce6bf93a686e184322aeddded54e6835f4eb0d648517edeb930be42379eaca"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift-logic.ll",
+      "function": "shl_sub_no_commute",
+      "design": {
+        "name": "llvm_f077_shl_sub_no_commute",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "shl",
+            [
+              "sub",
+              "a",
+              [
+                "shl",
+                "b",
+                3
+              ]
+            ],
+            2
+          ]
+        },
+        "legal": []
+      },
+      "line": 466,
+      "family": "[\"shl\",[\"sub\",\"a\",[\"shl\",\"b\",3]],2]",
+      "rank": "4518b20cfbd7c5f3d8552a236d76e52cf2400c81c2be69179301e7d96bfad549"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift.ll",
+      "function": "test58",
+      "design": {
+        "name": "llvm_f082_test58",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "shl",
+              [
+                "sar",
+                "a",
+                4
+              ],
+              1
+            ],
+            1
+          ]
+        },
+        "legal": []
+      },
+      "line": 1088,
+      "family": "[\"or\",[\"shl\",[\"sar\",\"a\",4],1],1]",
+      "rank": "4601854b9864f549e45f84dbbed3ad81e26a42e50b8cb7ea63a85311265dcf0a"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-sub-combine.ll",
+      "function": "and_sub_negtive",
+      "design": {
+        "name": "llvm_f027_and_sub_negtive",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            [
+              "and",
+              "a",
+              10
+            ],
+            [
+              "and",
+              "a",
+              9
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 71,
+      "family": "[\"sub\",[\"and\",10,\"a\"],[\"and\",9,\"a\"]]",
+      "rank": "472a3cdcc7f1f95e0a1698cddde47531cf2156bae4ef345d0343319669761430"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/add2.ll",
+      "function": "sub_undemanded_low_bits",
+      "design": {
+        "name": "llvm_f008_sub_undemanded_low_bits",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "shr",
+            [
+              "sub",
+              [
+                "or",
+                "a",
+                15
+              ],
+              1616
+            ],
+            4
+          ]
+        },
+        "legal": []
+      },
+      "line": 502,
+      "family": "[\"shr\",[\"sub\",[\"or\",15,\"a\"],1616],4]",
+      "rank": "47bb315df6eb3436c7149dc46ba409c111c147f53b6d73614616dd3e20b585c2"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/addsub-constant-folding.ll",
+      "function": "add_const_sub_const",
+      "design": {
+        "name": "llvm_f013_add_const_sub_const",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            [
+              "add",
+              "a",
+              8
+            ],
+            2
+          ]
+        },
+        "legal": []
+      },
+      "line": 67,
+      "family": "[\"sub\",[\"add\",8,\"a\"],2]",
+      "rank": "488a571f04aa921bdcfc8a647e8fcc8314d63eecb782e3f0c94da1688c9c3637"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-shifted-masks.ll",
+      "function": "shl_mask",
+      "design": {
+        "name": "llvm_f059_shl_mask",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "and",
+              "a",
+              255
+            ],
+            [
+              "shl",
+              [
+                "and",
+                "a",
+                255
+              ],
+              8
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 222,
+      "family": "[\"or\",[\"and\",255,\"a\"],[\"shl\",[\"and\",255,\"a\"],8]]",
+      "rank": "48a9971903f2c3d845d5dcf5431af67e5f958011ebf86752230be0c9243c4d27"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-xor-or.ll",
+      "function": "not_or_or_not_commute1",
+      "design": {
+        "name": "llvm_f029_not_or_or_not_commute1",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b",
+          "c"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "or",
+              [
+                "xor",
+                "b",
+                4294967295
+              ],
+              "a"
+            ],
+            [
+              "xor",
+              "c",
+              4294967295
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 898,
+      "family": "[\"or\",[\"not\",\"a\"],[\"or\",[\"not\",\"b\"],\"c\"]]",
+      "rank": "49080fd0436f428a8b7717c61400d3d09fae200a44770b05ca45c9a4e96f70d5"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-xor.ll",
+      "function": "xor_or",
+      "design": {
+        "name": "llvm_f061_xor_or",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "xor",
+              "a",
+              32
+            ],
+            7
+          ]
+        },
+        "legal": []
+      },
+      "line": 487,
+      "family": "[\"or\",[\"xor\",32,\"a\"],7]",
+      "rank": "4a57dd16dee9ae98d53c1758c494f8bd4b349c556ac65abd48650bf4a2584055"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-or-and-xor.ll",
+      "function": "sub_to_xor_wrong_arg",
+      "design": {
+        "name": "llvm_f103_sub_to_xor_wrong_arg",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b",
+          "c"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            [
+              "and",
+              "a",
+              "c"
+            ],
+            [
+              "or",
+              "a",
+              "b"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 93,
+      "family": "[\"sub\",[\"and\",\"a\",\"b\"],[\"or\",\"a\",\"c\"]]",
+      "rank": "4adfc14b073dabfa56fa580e3b206c58641e87436228b76ef41deffa147945bb"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/add-mask-neg.ll",
+      "function": "align_up_not_lowbitmask",
+      "design": {
+        "name": "llvm_f000_align_up_not_lowbitmask",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "add",
+            "a",
+            [
+              "and",
+              [
+                "sub",
+                0,
+                "a"
+              ],
+              13
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 175,
+      "family": "[\"add\",[\"and\",[\"neg\",\"a\"],13],\"a\"]",
+      "rank": "4c7de680436e52c84bc576be7b95b13eeec3fb635afb82766de1b1f0f41a4add"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-xor.ll",
+      "function": "test23",
+      "design": {
+        "name": "llvm_f061_test23",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "or",
+              [
+                "xor",
+                [
+                  "or",
+                  "a",
+                  254
+                ],
+                13
+              ],
+              1
+            ],
+            12
+          ]
+        },
+        "legal": []
+      },
+      "line": 628,
+      "family": "[\"xor\",[\"or\",[\"xor\",[\"or\",254,\"a\"],13],1],12]",
+      "rank": "4cfc86d127e3f170b3f5a4aa20809290bb1df2decd53b9f4afdbb1b407f623d5"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-of-negatible-inseltpoison.ll",
+      "function": "negation_of_increment_via_or_with_no_common_bits_set",
+      "design": {
+        "name": "llvm_f101_negation_of_increment_via_or_with_no_common_bits_set",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            "a",
+            [
+              "or",
+              [
+                "shl",
+                "b",
+                1
+              ],
+              1
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 1076,
+      "family": "[\"sub\",\"a\",[\"or\",[\"shl\",\"b\",1],1]]",
+      "rank": "4d1a90808560e2cc8b2c0471da2900202d6938d8cc61e2488333904872dfb44e"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/demorgan.ll",
+      "function": "test4",
+      "design": {
+        "name": "llvm_f036_test4",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "and",
+              [
+                "xor",
+                "a",
+                4294967295
+              ],
+              5
+            ],
+            4294967295
+          ]
+        },
+        "legal": []
+      },
+      "line": 120,
+      "family": "[\"not\",[\"and\",[\"not\",\"a\"],5]]",
+      "rank": "4de4f5a00e4337de5b23c5693163e9135f254da2820dacb1315c98ac7a9eec55"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/not.ll",
+      "function": "not_add",
+      "design": {
+        "name": "llvm_f052_not_add",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "add",
+              "a",
+              123
+            ],
+            4294967295
+          ]
+        },
+        "legal": []
+      },
+      "line": 229,
+      "family": "[\"not\",[\"add\",123,\"a\"]]",
+      "rank": "4f2198aee4a4bba47caa8c97c5bab35489724331d562d0c7b6399e534bc1434c"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-of-negatible-inseltpoison.ll",
+      "function": "neg_of_sub_from_constant",
+      "design": {
+        "name": "llvm_f101_neg_of_sub_from_constant",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            0,
+            [
+              "sub",
+              42,
+              "a"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 200,
+      "family": "[\"neg\",[\"sub\",42,\"a\"]]",
+      "rank": "51485ebec645003b7eaedd8a2f9d0d6b8bd2bcfa3f396410ba62fcebcf68241f"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift-shift.ll",
+      "function": "shl_shl",
+      "design": {
+        "name": "llvm_f078_shl_shl",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "shl",
+            [
+              "shl",
+              "a",
+              6
+            ],
+            28
+          ]
+        },
+        "legal": []
+      },
+      "line": 82,
+      "family": "[\"shl\",[\"shl\",\"a\",6],28]",
+      "rank": "53072c87727e950048d4bb10c4df6370781ac3293637a74f0df5819a14beff37"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/add-mask-neg.ll",
+      "function": "align_up_via_or_not_lowbitmask",
+      "design": {
+        "name": "llvm_f000_align_up_via_or_not_lowbitmask",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "add",
+            [
+              "or",
+              [
+                "add",
+                "a",
+                4294967295
+              ],
+              13
+            ],
+            1
+          ]
+        },
+        "legal": []
+      },
+      "line": 321,
+      "family": "[\"add\",[\"or\",[\"add\",4294967295,\"a\"],13],1]",
+      "rank": "5492616f00acb2cf063014a2f3e904f98573027687631791dd1506256b9be6db"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift.ll",
+      "function": "test59",
+      "design": {
+        "name": "llvm_f082_test59",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "shl",
+              [
+                "sar",
+                "a",
+                4
+              ],
+              1
+            ],
+            2
+          ]
+        },
+        "legal": []
+      },
+      "line": 1112,
+      "family": "[\"or\",[\"shl\",[\"sar\",\"a\",4],1],2]",
+      "rank": "5730a3eccbbe9d9b3d6e10e3db1e787942157756959fc1e87ef9be0fbe85eef8"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shl-bo.ll",
+      "function": "shl_add_and_lshr",
+      "design": {
+        "name": "llvm_f085_shl_add_and_lshr",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "shl",
+            [
+              "add",
+              [
+                "and",
+                [
+                  "shr",
+                  "a",
+                  4
+                ],
+                8
+              ],
+              "b"
+            ],
+            4
+          ]
+        },
+        "legal": []
+      },
+      "line": 570,
+      "family": "[\"shl\",[\"add\",[\"and\",[\"shr\",\"a\",4],8],\"b\"],4]",
+      "rank": "580dd1c83e9a7e053f82cb85b62336d94b37314633d18a43e12a240c9eaca7c4"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstSimplify/or.ll",
+      "function": "test8",
+      "design": {
+        "name": "llvm_f131_test8",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "or",
+              "a",
+              254
+            ],
+            1
+          ]
+        },
+        "legal": []
+      },
+      "line": 80,
+      "family": "[\"or\",[\"or\",254,\"a\"],1]",
+      "rank": "58e9a9e971a82b760c0df237051f4ee739530978aa372c4f63da7a9de38c192d"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-xor-merge.ll",
+      "function": "add_and_xor_negative_addc",
+      "design": {
+        "name": "llvm_f028_add_and_xor_negative_addc",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "and",
+              [
+                "add",
+                "a",
+                4294967294
+              ],
+              255
+            ],
+            255
+          ]
+        },
+        "legal": []
+      },
+      "line": 120,
+      "family": "[\"xor\",[\"and\",[\"add\",4294967294,\"a\"],255],255]",
+      "rank": "5923409e8a721db1886f8f6b72d0b65b7390ae499f6b4f8bfb412a1ef7d923b1"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/add2.ll",
+      "function": "add_undemanded_low_bits",
+      "design": {
+        "name": "llvm_f008_add_undemanded_low_bits",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "shr",
+            [
+              "add",
+              [
+                "or",
+                "a",
+                15
+              ],
+              1616
+            ],
+            4
+          ]
+        },
+        "legal": []
+      },
+      "line": 490,
+      "family": "[\"shr\",[\"add\",[\"or\",15,\"a\"],1616],4]",
+      "rank": "5ba403f95c34861dd372907b3806f3807e2c1df32e0bb15803e1ef02139d3ae3"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-ashr-and-to-icmp-select.ll",
+      "function": "sub_ashr_and_i32_no_nuw_nsw",
+      "design": {
+        "name": "llvm_f093_sub_ashr_and_i32_no_nuw_nsw",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "and",
+            [
+              "sar",
+              [
+                "sub",
+                "b",
+                "a"
+              ],
+              7
+            ],
+            "a"
+          ]
+        },
+        "legal": []
+      },
+      "line": 176,
+      "family": "[\"and\",[\"sar\",[\"sub\",\"a\",\"b\"],7],\"b\"]",
+      "rank": "5cb0cbeeda0b9cd153fb5fa6d65ce65d7e62b09e162ef8be3734506351d8f69b"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-not.ll",
+      "function": "sub_inc",
+      "design": {
+        "name": "llvm_f099_sub_inc",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            "b",
+            [
+              "add",
+              "a",
+              1
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 76,
+      "family": "[\"sub\",\"a\",[\"add\",1,\"b\"]]",
+      "rank": "5e1073c321322f888aab726ce41ee5f0f3a545a8f036fc91a86c483e391c0626"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift.ll",
+      "function": "test10",
+      "design": {
+        "name": "llvm_f082_test10",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "shl",
+            [
+              "shr",
+              "a",
+              7
+            ],
+            7
+          ]
+        },
+        "legal": []
+      },
+      "line": 72,
+      "family": "[\"shl\",[\"shr\",\"a\",7],7]",
+      "rank": "5f80c0054cdc4f8fc319ea12e69284b7ab0d56296effb115e988b9bc5c29599f"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/add2.ll",
+      "function": "test13",
+      "design": {
+        "name": "llvm_f008_test13",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "add",
+            [
+              "add",
+              "b",
+              1
+            ],
+            [
+              "xor",
+              [
+                "or",
+                "a",
+                2863311529
+              ],
+              1431655766
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 135,
+      "family": "[\"add\",[\"add\",1,\"a\"],[\"xor\",[\"or\",2863311529,\"b\"],1431655766]]",
+      "rank": "617ffa1939eff8d036e3710c2bf86e05ab33bf7327d33a33bbed3d6395e54d03"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-xor.ll",
+      "function": "test11",
+      "design": {
+        "name": "llvm_f061_test11",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "and",
+            [
+              "or",
+              "a",
+              "b"
+            ],
+            [
+              "xor",
+              [
+                "xor",
+                "a",
+                4294967295
+              ],
+              "b"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 307,
+      "family": "[\"and\",[\"or\",\"a\",\"b\"],[\"xor\",[\"not\",\"a\"],\"b\"]]",
+      "rank": "630346144af853dedb49453d0daa0321d70b58cf08e048877840fd4e4ea33f40"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift-logic.ll",
+      "function": "shl_sub",
+      "design": {
+        "name": "llvm_f077_shl_sub",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "shl",
+            [
+              "sub",
+              [
+                "shl",
+                "a",
+                3
+              ],
+              "b"
+            ],
+            2
+          ]
+        },
+        "legal": []
+      },
+      "line": 452,
+      "family": "[\"shl\",[\"sub\",[\"shl\",\"a\",3],\"b\"],2]",
+      "rank": "634cb3171fa19de6654489ba7ea4a50fb4db1dfaef446441d44cc772936e9c1c"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/xor2.ll",
+      "function": "test2",
+      "design": {
+        "name": "llvm_f114_test2",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "add",
+              [
+                "and",
+                "a",
+                32
+              ],
+              145
+            ],
+            153
+          ]
+        },
+        "legal": []
+      },
+      "line": 36,
+      "family": "[\"xor\",[\"add\",[\"and\",32,\"a\"],145],153]",
+      "rank": "64827dd28c06e723eb9afa0ce47d412ce0764342595e6ae90b5bc6d0af43ad13"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-of-negatible-inseltpoison.ll",
+      "function": "negate_ashr_wrongshift",
+      "design": {
+        "name": "llvm_f101_negate_ashr_wrongshift",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            "a",
+            [
+              "sar",
+              "b",
+              6
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 770,
+      "family": "[\"sub\",\"a\",[\"sar\",\"b\",6]]",
+      "rank": "64e9c1b4dc9453a21f81708736808001704dffd0dd547d678894eb9c2f11d95d"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-xor-merge.ll",
+      "function": "test1",
+      "design": {
+        "name": "llvm_f028_test1",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b",
+          "c"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "and",
+              "c",
+              "a"
+            ],
+            [
+              "and",
+              "c",
+              "b"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 5,
+      "family": "[\"xor\",[\"and\",\"a\",\"b\"],[\"and\",\"a\",\"c\"]]",
+      "rank": "671af75003c78327a693bd1aa0667309d8bd9623267afde4fc85f4332a317f5f"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-xor-xor.ll",
+      "function": "or_xor_xor_normal_variant2",
+      "design": {
+        "name": "llvm_f060_or_xor_xor_normal_variant2",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "xor",
+              [
+                "and",
+                "a",
+                "b"
+              ],
+              "b"
+            ],
+            [
+              "xor",
+              "a",
+              [
+                "and",
+                "a",
+                "b"
+              ]
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 20,
+      "family": "[\"or\",[\"xor\",[\"and\",\"a\",\"b\"],\"a\"],[\"xor\",[\"and\",\"a\",\"b\"],\"b\"]]",
+      "rank": "6838427643bfe13ec521135b9028e4a6132053262df6662d2e44d360876d99a4"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-xor.ll",
+      "function": "or_xor_common_op_commute0",
+      "design": {
+        "name": "llvm_f061_or_xor_common_op_commute0",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b",
+          "c"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "or",
+              "a",
+              "b"
+            ],
+            [
+              "xor",
+              "a",
+              "c"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 678,
+      "family": "[\"or\",[\"or\",\"a\",\"b\"],[\"xor\",\"a\",\"c\"]]",
+      "rank": "695adf19feeb71e103ef6701ec67630fb865e01215edcd8ca1d9caf582cfdc8f"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/demorgan-sink-not-into-xor.ll",
+      "function": "negative",
+      "design": {
+        "name": "llvm_f035_negative",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "xor",
+              "a",
+              "b"
+            ],
+            4294967295
+          ]
+        },
+        "legal": []
+      },
+      "line": 129,
+      "family": "[\"not\",[\"xor\",\"a\",\"b\"]]",
+      "rank": "6a113fc485e282d15c9ca85039fdad108033a972c31e7ef02e19ed8dcd2d6cd5"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstSimplify/or.ll",
+      "function": "test9",
+      "design": {
+        "name": "llvm_f131_test9",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "or",
+              "a",
+              1
+            ],
+            [
+              "or",
+              "b",
+              254
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 90,
+      "family": "[\"or\",[\"or\",1,\"a\"],[\"or\",254,\"b\"]]",
+      "rank": "6ca41fde11a0a6f29e0bbda137ee7cf9a3957ff004dafe4181cd3e39161ea196"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-of-negatible-inseltpoison.ll",
+      "function": "sub_from_constant_of_add_with_constant",
+      "design": {
+        "name": "llvm_f101_sub_from_constant_of_add_with_constant",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            11,
+            [
+              "add",
+              "a",
+              42
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 360,
+      "family": "[\"sub\",11,[\"add\",42,\"a\"]]",
+      "rank": "6fdf9de4bb51b62d8760ba7d157662faeb60d2202542e6b330d5beaa52010983"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-xor.ll",
+      "function": "test15",
+      "design": {
+        "name": "llvm_f061_test15",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "and",
+              "a",
+              [
+                "xor",
+                "b",
+                4294967295
+              ]
+            ],
+            [
+              "and",
+              [
+                "xor",
+                "a",
+                4294967295
+              ],
+              "b"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 384,
+      "family": "[\"xor\",[\"and\",[\"not\",\"a\"],\"b\"],[\"and\",[\"not\",\"b\"],\"a\"]]",
+      "rank": "71056d96f278d76f9e525b041896cd50f97d3ef9db2f521b6090692e13fbcf2d"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstSimplify/AndOrXor.ll",
+      "function": "and_add_sub",
+      "design": {
+        "name": "llvm_f115_and_add_sub",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "and",
+            [
+              "add",
+              "a",
+              255
+            ],
+            [
+              "sub",
+              0,
+              "a"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 1030,
+      "family": "[\"and\",[\"add\",255,\"a\"],[\"neg\",\"a\"]]",
+      "rank": "71f76a744f315bac2122a38b830cf444fc4631458e058bb623debc2bd1e340b3"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-xor.ll",
+      "function": "test10_canonical",
+      "design": {
+        "name": "llvm_f061_test10_canonical",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "xor",
+              "b",
+              "a"
+            ],
+            [
+              "xor",
+              [
+                "xor",
+                "a",
+                "b"
+              ],
+              4294967295
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 291,
+      "family": "[\"or\",[\"not\",[\"xor\",\"a\",\"b\"]],[\"xor\",\"a\",\"b\"]]",
+      "rank": "73a9342d63f17d866a452c095c52fcb183ba4da99b96a08e03793c6419962664"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstSimplify/AndOrXor.ll",
+      "function": "or_xorn_and_commute0",
+      "design": {
+        "name": "llvm_f115_or_xorn_and_commute0",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "xor",
+              [
+                "xor",
+                "a",
+                4294967295
+              ],
+              "b"
+            ],
+            [
+              "and",
+              "a",
+              "b"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 655,
+      "family": "[\"or\",[\"and\",\"a\",\"b\"],[\"xor\",[\"not\",\"a\"],\"b\"]]",
+      "rank": "747c87cc21962ef1ce937ba8c41ba51177cb1c8ce1b4f0da3e6a648bba89a252"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-shifted-masks.ll",
+      "function": "or_and_shifts1",
+      "design": {
+        "name": "llvm_f059_or_and_shifts1",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "and",
+              [
+                "shl",
+                "a",
+                3
+              ],
+              15
+            ],
+            [
+              "and",
+              [
+                "shl",
+                "a",
+                5
+              ],
+              60
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 4,
+      "family": "[\"or\",[\"and\",[\"shl\",\"a\",3],15],[\"and\",[\"shl\",\"a\",5],60]]",
+      "rank": "76d35c67f9b168b8a7ee6a0e995363cf3214a41b6cfd24040dc070a5645c1020"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift.ll",
+      "function": "test14",
+      "design": {
+        "name": "llvm_f082_test14",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "shl",
+            [
+              "or",
+              [
+                "shr",
+                "a",
+                4
+              ],
+              1234
+            ],
+            4
+          ]
+        },
+        "legal": []
+      },
+      "line": 169,
+      "family": "[\"shl\",[\"or\",[\"shr\",\"a\",4],1234],4]",
+      "rank": "77c88577c8e2fab6887f1cc7327a3820870620aa739b7d2fefba45f3195e2cac"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/ashr-lshr.ll",
+      "function": "lshr_mul_times_5_div_4_no_flags",
+      "design": {
+        "name": "llvm_f033_lshr_mul_times_5_div_4_no_flags",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "shr",
+            [
+              "mul",
+              "a",
+              5
+            ],
+            2
+          ]
+        },
+        "legal": []
+      },
+      "line": 705,
+      "family": "[\"shr\",[\"mul\",5,\"a\"],2]",
+      "rank": "79079543921b25ca6bb0a010fa03caede0c37b6e50ffe8e263a887f4caece7e5"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstSimplify/or.ll",
+      "function": "test10",
+      "design": {
+        "name": "llvm_f131_test10",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "and",
+              [
+                "or",
+                "a",
+                1
+              ],
+              254
+            ],
+            254
+          ]
+        },
+        "legal": []
+      },
+      "line": 101,
+      "family": "[\"or\",[\"and\",[\"or\",1,\"a\"],254],254]",
+      "rank": "79f3eaa4a72edcc4982c99f719388b0d19fd4b9531cf4116247d31fe731f5a8a"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstSimplify/and.ll",
+      "function": "or_xor",
+      "design": {
+        "name": "llvm_f126_or_xor",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "and",
+            [
+              "xor",
+              [
+                "or",
+                "a",
+                "b"
+              ],
+              "a"
+            ],
+            [
+              "xor",
+              [
+                "or",
+                "a",
+                "b"
+              ],
+              "b"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 137,
+      "family": "[\"and\",[\"xor\",[\"or\",\"a\",\"b\"],\"a\"],[\"xor\",[\"or\",\"a\",\"b\"],\"b\"]]",
+      "rank": "7a17931390ede2b6b9596dcc6e40e3f883f2efc74744d803fefa54e864beaf82"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-shifted-masks.ll",
+      "function": "shl_mul_mask_wrong_mul_const",
+      "design": {
+        "name": "llvm_f059_shl_mul_mask_wrong_mul_const",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "mul",
+              [
+                "and",
+                "a",
+                255
+              ],
+              65535
+            ],
+            [
+              "shl",
+              [
+                "and",
+                "a",
+                255
+              ],
+              8
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 293,
+      "family": "[\"or\",[\"mul\",[\"and\",255,\"a\"],65535],[\"shl\",[\"and\",255,\"a\"],8]]",
+      "rank": "7a4be8399308d56240882199e2908eebb97871888accfbe434193f65cf4a547e"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/addsub-constant-folding.ll",
+      "function": "sub_const_add_const",
+      "design": {
+        "name": "llvm_f013_sub_const_add_const",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "add",
+            [
+              "sub",
+              "a",
+              8
+            ],
+            2
+          ]
+        },
+        "legal": []
+      },
+      "line": 296,
+      "family": "[\"add\",[\"sub\",\"a\",8],2]",
+      "rank": "7c866ceda0935a1711a00599c3cd3f67e8058417a458da1288d271525e398290"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstSimplify/AndOrXor.ll",
+      "function": "noop_and_t2",
+      "design": {
+        "name": "llvm_f115_noop_and_t2",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "and",
+            [
+              "or",
+              [
+                "and",
+                "a",
+                2
+              ],
+              127
+            ],
+            62
+          ]
+        },
+        "legal": []
+      },
+      "line": 1163,
+      "family": "[\"and\",[\"or\",[\"and\",2,\"a\"],127],62]",
+      "rank": "7de54b4498191cd46dd06a5a8b33509e75ed39c101d9b59f2f8a213c29b911d6"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/xor2.ll",
+      "function": "test12",
+      "design": {
+        "name": "llvm_f114_test12",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "and",
+              "a",
+              [
+                "xor",
+                "b",
+                4294967295
+              ]
+            ],
+            [
+              "xor",
+              "a",
+              4294967295
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 266,
+      "family": "[\"xor\",[\"and\",[\"not\",\"a\"],\"b\"],[\"not\",\"b\"]]",
+      "rank": "7ed8a86e81e68de68abecae9f7d7073a48edf491b8d4a39590c2d364eca635d6"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstSimplify/negate.ll",
+      "function": "negate_zero_or_minsigned",
+      "design": {
+        "name": "llvm_f129_negate_zero_or_minsigned",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            0,
+            [
+              "shl",
+              "a",
+              7
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 55,
+      "family": "[\"neg\",[\"shl\",\"a\",7]]",
+      "rank": "8110226d676068bd78b14962c25d1b78954d2f568d704015483603ea2b3872f2"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/demorgan.ll",
+      "function": "demorgan_plus_and_to_xor",
+      "design": {
+        "name": "llvm_f036_demorgan_plus_and_to_xor",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "or",
+              [
+                "and",
+                "b",
+                "a"
+              ],
+              [
+                "xor",
+                [
+                  "or",
+                  "b",
+                  "a"
+                ],
+                4294967295
+              ]
+            ],
+            4294967295
+          ]
+        },
+        "legal": []
+      },
+      "line": 492,
+      "family": "[\"not\",[\"or\",[\"and\",\"a\",\"b\"],[\"not\",[\"or\",\"a\",\"b\"]]]]",
+      "rank": "82daaf393af953fe7c7bb8ec26fc5b8d20246b3d79cbb2ac3636c1b689812cbb"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-xor.ll",
+      "function": "PR75692_3",
+      "design": {
+        "name": "llvm_f061_PR75692_3",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "xor",
+              "a",
+              4
+            ],
+            [
+              "xor",
+              "b",
+              4294967291
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 1085,
+      "family": "[\"or\",[\"xor\",4,\"a\"],[\"xor\",4294967291,\"b\"]]",
+      "rank": "838e762db770ce67ea67399714a63dcfa894711c677e7951da76365f9c152b0e"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/or-bitmask.ll",
+      "function": "and_mul_non_disjoint",
+      "design": {
+        "name": "llvm_f053_and_mul_non_disjoint",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "mul",
+              [
+                "and",
+                "a",
+                2
+              ],
+              72
+            ],
+            [
+              "mul",
+              [
+                "and",
+                "a",
+                4
+              ],
+              72
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 437,
+      "family": "[\"or\",[\"mul\",[\"and\",2,\"a\"],72],[\"mul\",[\"and\",4,\"a\"],72]]",
+      "rank": "847a5fd24ad342af1402f3400afbdbe9582cec0980edb27a03329f0371fc839d"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/add-mask-neg.ll",
+      "function": "align_up_wrong_value",
+      "design": {
+        "name": "llvm_f000_align_up_wrong_value",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "add",
+            "a",
+            [
+              "and",
+              [
+                "sub",
+                0,
+                "b"
+              ],
+              15
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 207,
+      "family": "[\"add\",[\"and\",[\"neg\",\"a\"],15],\"b\"]",
+      "rank": "84b11f94c7a7c70a29f8e65bb389aaab70af8eface69715ecdddd6276884f945"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-xor.ll",
+      "function": "low_mask_nsw_nuw",
+      "design": {
+        "name": "llvm_f107_low_mask_nsw_nuw",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            63,
+            [
+              "and",
+              "a",
+              31
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 6,
+      "family": "[\"sub\",63,[\"and\",31,\"a\"]]",
+      "rank": "85a15f1337010d15ad8cc72aab1861fb956200bbf83c0f566ccc6fa21fdc713a"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-not.ll",
+      "function": "dec_sub",
+      "design": {
+        "name": "llvm_f099_dec_sub",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "add",
+            [
+              "sub",
+              "a",
+              "b"
+            ],
+            255
+          ]
+        },
+        "legal": []
+      },
+      "line": 41,
+      "family": "[\"add\",[\"sub\",\"a\",\"b\"],255]",
+      "rank": "87fb632f7f821e567bc0673209a71bd943bd4fc8ba91dd789dc83a12ea2817ed"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift.ll",
+      "function": "test9",
+      "design": {
+        "name": "llvm_f082_test9",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "shr",
+            [
+              "shl",
+              "a",
+              7
+            ],
+            7
+          ]
+        },
+        "legal": []
+      },
+      "line": 60,
+      "family": "[\"shr\",[\"shl\",\"a\",7],7]",
+      "rank": "88d6f668c084c36dbf51f30b6089d9bf6d41023e48a9f457e70f65a889e2aaec"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-not.ll",
+      "function": "sub_dec",
+      "design": {
+        "name": "llvm_f099_sub_dec",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            [
+              "add",
+              "a",
+              255
+            ],
+            "b"
+          ]
+        },
+        "legal": []
+      },
+      "line": 111,
+      "family": "[\"sub\",[\"add\",255,\"a\"],\"b\"]",
+      "rank": "892301ac428901024dabf0326aefde21e78170dc9ecb638364b08a825adeffa6"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/distribute.ll",
+      "function": "factorize3",
+      "design": {
+        "name": "llvm_f037_factorize3",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b",
+          "c"
+        ],
+        "outputs": {
+          "out": [
+            "and",
+            [
+              "or",
+              "a",
+              [
+                "or",
+                "b",
+                "c"
+              ]
+            ],
+            [
+              "or",
+              "a",
+              "c"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 26,
+      "family": "[\"and\",[\"or\",\"a\",\"b\"],[\"or\",[\"or\",\"a\",\"c\"],\"b\"]]",
+      "rank": "89c60547d85146b29a8d7d18118e16b69aeab3bb6469f81a639bfaa0411b064a"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-xor-merge.ll",
+      "function": "add_and_xor_not_low_mask2",
+      "design": {
+        "name": "llvm_f028_add_and_xor_not_low_mask2",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "and",
+              [
+                "add",
+                "a",
+                254
+              ],
+              119
+            ],
+            119
+          ]
+        },
+        "legal": []
+      },
+      "line": 144,
+      "family": "[\"xor\",[\"and\",[\"add\",254,\"a\"],119],119]",
+      "rank": "89cb9859ff711ad475d0bd3b2b5c49197ff4567528c520473030a1810db9be27"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-ashr-or-to-icmp-select.ll",
+      "function": "neg_or_ashr_i32",
+      "design": {
+        "name": "llvm_f094_neg_or_ashr_i32",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sar",
+            [
+              "or",
+              [
+                "sub",
+                0,
+                "a"
+              ],
+              "a"
+            ],
+            31
+          ]
+        },
+        "legal": []
+      },
+      "line": 74,
+      "family": "[\"sar\",[\"or\",[\"neg\",\"a\"],\"a\"],31]",
+      "rank": "8a323f7f39c545bed9aeb191771036c25cda41c0a662df96693582d17f361dbc"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/addsub-constant-folding.ll",
+      "function": "const_sub_const_sub",
+      "design": {
+        "name": "llvm_f013_const_sub_const_sub",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            2,
+            [
+              "sub",
+              8,
+              "a"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 587,
+      "family": "[\"sub\",2,[\"sub\",8,\"a\"]]",
+      "rank": "8a572d6d7a9f117b81f35e3a1ae68bbc6799ef3a4eb4bb491e908c8d64d9719f"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/ashr-lshr.ll",
+      "function": "ashr_mul_times_5_div_4_no_flags",
+      "design": {
+        "name": "llvm_f033_ashr_mul_times_5_div_4_no_flags",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sar",
+            [
+              "mul",
+              "a",
+              5
+            ],
+            2
+          ]
+        },
+        "legal": []
+      },
+      "line": 840,
+      "family": "[\"sar\",[\"mul\",5,\"a\"],2]",
+      "rank": "8b0ebabd119618ea1acc380c60334caaeb8b9190b77ff786f4660caec9d1a2dc"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift.ll",
+      "function": "test55",
+      "design": {
+        "name": "llvm_f082_test55",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "shl",
+              [
+                "shr",
+                "a",
+                1
+              ],
+              4
+            ],
+            8
+          ]
+        },
+        "legal": []
+      },
+      "line": 1050,
+      "family": "[\"or\",[\"shl\",[\"shr\",\"a\",1],4],8]",
+      "rank": "8ba263253e5056dd83365e25d24932fc50ce557b8cb99acf30a81f47be4953c9"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-of-negatible-inseltpoison.ll",
+      "function": "sub_from_constant_of_sub_from_constant",
+      "design": {
+        "name": "llvm_f101_sub_from_constant_of_sub_from_constant",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            11,
+            [
+              "sub",
+              42,
+              "a"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 225,
+      "family": "[\"sub\",11,[\"sub\",42,\"a\"]]",
+      "rank": "8bfffe36dabafb0f119a2c4518cd1d775488ac3e9a01405da097e15de63ba288"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/add2.ll",
+      "function": "test15",
+      "design": {
+        "name": "llvm_f008_test15",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "add",
+            [
+              "add",
+              "b",
+              1
+            ],
+            [
+              "xor",
+              [
+                "and",
+                "a",
+                2863311529
+              ],
+              2863311529
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 163,
+      "family": "[\"add\",[\"add\",1,\"a\"],[\"xor\",[\"and\",2863311529,\"b\"],2863311529]]",
+      "rank": "8da4d37eb78dd3c265821468a5b1824dfda2d8596e8278f057ed115c58744b23"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/distribute.ll",
+      "function": "factorize2",
+      "design": {
+        "name": "llvm_f037_factorize2",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            [
+              "mul",
+              3,
+              "a"
+            ],
+            [
+              "mul",
+              2,
+              "a"
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 15,
+      "family": "[\"sub\",[\"mul\",3,\"a\"],[\"mul\",2,\"a\"]]",
+      "rank": "8e5714b3dba9488f6ad449e0377d179561c0222880fed6b7e558534c99c79b5a"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift-logic.ll",
+      "function": "shl_xor",
+      "design": {
+        "name": "llvm_f077_shl_xor",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "shl",
+            [
+              "xor",
+              [
+                "shl",
+                "a",
+                5
+              ],
+              "b"
+            ],
+            7
+          ]
+        },
+        "legal": []
+      },
+      "line": 62,
+      "family": "[\"shl\",[\"xor\",[\"shl\",\"a\",5],\"b\"],7]",
+      "rank": "8f33f71eafae4ad8de8a323a61118c576a943f29fc7c1a38a96f416b5c90d322"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-or.ll",
+      "function": "and_or_hoist_mask",
+      "design": {
+        "name": "llvm_f026_and_or_hoist_mask",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "and",
+            [
+              "or",
+              [
+                "shr",
+                "a",
+                6
+              ],
+              "b"
+            ],
+            3
+          ]
+        },
+        "legal": []
+      },
+      "line": 265,
+      "family": "[\"and\",[\"or\",[\"shr\",\"a\",6],\"b\"],3]",
+      "rank": "8f82882f117d7b07301973422b977da6ae65755a4a50e489f315ba372abc5c06"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/and-xor-merge.ll",
+      "function": "add_and_xor_not_low_mask",
+      "design": {
+        "name": "llvm_f028_add_and_xor_not_low_mask",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "and",
+              [
+                "add",
+                "a",
+                254
+              ],
+              238
+            ],
+            238
+          ]
+        },
+        "legal": []
+      },
+      "line": 132,
+      "family": "[\"xor\",[\"and\",[\"add\",254,\"a\"],238],238]",
+      "rank": "906b938ae8e67e4499b4b5170bbc2726de2057cde940f41e45e0805edea95a49"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/shift-logic.ll",
+      "function": "shr_mismatch_xor",
+      "design": {
+        "name": "llvm_f077_shr_mismatch_xor",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "shr",
+            [
+              "xor",
+              "b",
+              [
+                "sar",
+                "a",
+                5
+              ]
+            ],
+            7
+          ]
+        },
+        "legal": []
+      },
+      "line": 189,
+      "family": "[\"shr\",[\"xor\",[\"sar\",\"a\",5],\"b\"],7]",
+      "rank": "92e4834fb7bab7859fc23ddb6ce53e543bce39d6342ba0c74117a93b2b1c3948"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstSimplify/reassociate.ll",
+      "function": "sub2",
+      "design": {
+        "name": "llvm_f132_sub2",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "sub",
+            "a",
+            [
+              "add",
+              "a",
+              1
+            ]
+          ]
+        },
+        "legal": []
+      },
+      "line": 87,
+      "family": "[\"sub\",\"a\",[\"add\",1,\"a\"]]",
+      "rank": "93f624cfe6643be78eb49d3c887943a4127407700f005c84b5534406e1ae40de"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/sub-ashr-or-to-icmp-select.ll",
+      "function": "sub_ashr_or_i32_no_nsw_nuw",
+      "design": {
+        "name": "llvm_f094_sub_ashr_or_i32_no_nsw_nuw",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "or",
+            [
+              "sar",
+              [
+                "sub",
+                "b",
+                "a"
+              ],
+              31
+            ],
+            "a"
+          ]
+        },
+        "legal": []
+      },
+      "line": 255,
+      "family": "[\"or\",[\"sar\",[\"sub\",\"a\",\"b\"],31],\"b\"]",
+      "rank": "95a1271afb02734422a61d94a2d7563967156861ef9f02a79f98eb917854ce97"
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/demorgan.ll",
+      "function": "test5",
+      "design": {
+        "name": "llvm_f036_test5",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "xor",
+            [
+              "or",
+              [
+                "xor",
+                "a",
+                4294967295
+              ],
+              [
+                "xor",
+                "b",
+                4294967295
+              ]
+            ],
+            4294967295
+          ]
+        },
+        "legal": []
+      },
+      "line": 134,
+      "family": "[\"not\",[\"or\",[\"not\",\"a\"],[\"not\",\"b\"]]]",
+      "rank": "967bbd565a84457fa2f48b0d516b153cdbf60e0e48a9f3ae1fb1268f597abad4"
+    }
+  ],
+  "repeats": [
+    "llvm_f082_test56",
+    "llvm_f033_ashr_sub",
+    "llvm_f061_test1",
+    "llvm_f025_neg_unbounded",
+    "llvm_f114_test11",
+    "llvm_f101_neg_of_add_with_constant",
+    "llvm_f061_not_or_xor",
+    "llvm_f101_sub_from_variable_of_sub_from_constant",
+    "llvm_f008_test10",
+    "llvm_f061_or_xor_or",
+    "llvm_f115_xor_sub_add",
+    "llvm_f026_or_and_not_constant_commute0",
+    "llvm_f082_test57",
+    "llvm_f052_test1",
+    "llvm_f028_PR75692_3",
+    "llvm_f114_test3",
+    "llvm_f013_sub_const_const_sub",
+    "llvm_f027_and_sub",
+    "llvm_f114_test6",
+    "llvm_f028_add_and_xor_overflow_addc",
+    "llvm_f095_t4_c1",
+    "llvm_f037_expand",
+    "llvm_f082_test11",
+    "llvm_f082_test8"
+  ]
+}

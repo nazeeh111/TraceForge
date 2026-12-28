@@ -1,0 +1,164 @@
+{
+  "freeze": "1ddb58b4efb089e30f542602181555abb5068e78f0392238f2ea82f7f76fd341",
+  "original": {
+    "name": "llvm_f037_factorize2",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a"
+    ],
+    "outputs": {
+      "out": [
+        "sub",
+        [
+          "mul",
+          3,
+          "a"
+        ],
+        [
+          "mul",
+          2,
+          "a"
+        ]
+      ]
+    },
+    "legal": []
+  },
+  "proposal": {
+    "rule": {
+      "name": "expert_times1_u32",
+      "width": 32,
+      "signed": false,
+      "overflow": "wrap",
+      "lhs": [
+        "mul",
+        "x",
+        2
+      ],
+      "rhs": [
+        "shl",
+        "x",
+        1
+      ],
+      "when": []
+    },
+    "port": "out",
+    "path": [
+      2
+    ],
+    "bindings": {
+      "x": "a"
+    },
+    "replacement": [
+      "shl",
+      "a",
+      1
+    ],
+    "priority": 12
+  },
+  "cost": {
+    "cpu_s": 0.430012,
+    "wall_s": 17.1122376
+  },
+  "status": "proved",
+  "changed": {
+    "name": "llvm_f037_factorize2",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a"
+    ],
+    "outputs": {
+      "out": [
+        "sub",
+        [
+          "mul",
+          3,
+          "a"
+        ],
+        [
+          "shl",
+          "a",
+          1
+        ]
+      ]
+    },
+    "legal": []
+  },
+  "proof": {
+    "site": {
+      "rule": {
+        "name": "expert_times1_u32",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "lhs": [
+          "mul",
+          "x",
+          2
+        ],
+        "rhs": [
+          "shl",
+          "x",
+          1
+        ],
+        "when": []
+      },
+      "port": "out",
+      "path": [
+        2
+      ],
+      "bindings": {
+        "x": "a"
+      },
+      "replacement": [
+        "shl",
+        "a",
+        1
+      ],
+      "priority": 12
+    },
+    "local": {
+      "inhabited": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(assert (and true ))\n(check-sat)\n",
+        "result": "sat"
+      },
+      "counterexample": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(assert (and (and true ) (distinct (bvmul v0 (_ bv2 32)) (bvshl v0 (_ bv1 32)))))\n(check-sat)\n",
+        "result": "unsat"
+      }
+    },
+    "applicability": {
+      "legal": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(assert (and true ))\n(check-sat)\n",
+        "result": "sat"
+      },
+      "violation": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(assert (and (and true ) (not (and true ))))\n(check-sat)\n",
+        "result": "unsat"
+      }
+    },
+    "whole": {
+      "legal": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(assert (and true ))\n(check-sat)\n",
+        "result": "sat"
+      },
+      "counterexample": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(assert (and (and true ) (not (and true (= (bvsub (bvmul (_ bv3 32) v0) (bvmul (_ bv2 32) v0)) (bvsub (bvmul (_ bv3 32) v0) (bvshl v0 (_ bv1 32))))))))\n(check-sat)\n",
+        "result": "unsat"
+      }
+    },
+    "rtl": {
+      "engine": "yosys-sat",
+      "status": "proved",
+      "sha256": {
+        "tf_gold.v": "d8e970482a422a4e8efa7a697d2b7b7f28646eb51b090884f4408ff8bc7c1523",
+        "tf_gate.v": "3995f7fac653a2f594ee2acc84ccd609fdc0104dc8fd8469ec82c33f7b1d9bde",
+        "check.ys": "3e83d30e28615223f2cf77df3697fc57fd05644f51236f52f2a74832f2d978f5"
+      }
+    }
+  },
+  "seal": "05b43517cf75ce15dbfafa16682f11e554a67e08ee629d24d0fadbb2b255968f"
+}

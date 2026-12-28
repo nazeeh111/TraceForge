@@ -1,0 +1,33 @@
+{
+  "key": {
+    "id": "llvm_f082_test57",
+    "sha256": "453a0355f644a2ed06d8c347e9cf97fcb4a9decfe9aae65f1b436017d03df260",
+    "seed": 7,
+    "mhz": 50,
+    "flow": {
+      "versions": {
+        "yosys": "Yosys 0.70+219 (git sha1 5053d0e26, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)",
+        "nextpnr-ice40": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version nextpnr-0.11.1-79-g22c5adf4)",
+        "z3": "Z3 version 4.15.5 - 64 bit"
+      },
+      "sources": {
+        "src/traceforge/proof.py": "dd7fcc4eb9184b506b9a8cb44fdf6f38e461e14386ca16d07a5f15d1ff531937",
+        "src/traceforge/rtl.py": "803e9e641d69a90ad7baa392d231787b9b056361ded22c53fee8fba2d456a56a"
+      }
+    }
+  },
+  "result": {
+    "cells": 58,
+    "fmax_mhz": 626.56640625,
+    "meets": true,
+    "seed": 7,
+    "mhz": 50,
+    "harness_sha256": "453a0355f644a2ed06d8c347e9cf97fcb4a9decfe9aae65f1b436017d03df260",
+    "asc_sha256": "d3d5e5349e94a87b7665ec4c10775d5706a1725fd762f7f960e18c03c35d13bb"
+  },
+  "cost": {
+    "cpu_s": 1.828938,
+    "wall_s": 70.106157
+  },
+  "seal": "8063fcacb329cff2e63e2d8a221235d375e2951f688b33fa67bba4165585559b"
+}

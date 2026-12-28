@@ -1,0 +1,16 @@
+{
+  "primary": {
+    "fits": 20,
+    "profitable_policies": 12,
+    "profitable_design_uses": 26,
+    "blocks": 84,
+    "reacquisitions": 2184
+  },
+  "followup": {
+    "fits": 25,
+    "profitable_policies": 0,
+    "profitable_design_uses": 0,
+    "blocks": 0,
+    "reacquisitions": 0
+  }
+}

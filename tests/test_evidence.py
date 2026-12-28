@@ -190,3 +190,34 @@ class Sampling(unittest.TestCase):
         none = extract(meta, previous, lambda _: text + variant)
         self.assertEqual(none["counts"]["earlier_family"], 2)
         self.assertEqual(len(none["rows"]), 0)
+
+
+@unittest.skipUnless(shutil.which("cvc5"), "cvc5 required")
+class SiteEvidence(unittest.TestCase):
+    def test_resistance_to_wrong_contract_and_binding(self):
+        from scripts.check_steps import site, solve
+
+        example = next(
+            st
+            for p in Path("proofs/steps").glob("*.json")
+            if (st := json.loads(p.read_bytes()))["original"]["name"] == "llvm_add_add_and_xor"
+            and st["proposal"]["rule"]["name"] == "expert_disjoint_u8"
+        )
+        d, p, after = example["original"], example["proposal"], example["changed"]
+        # The original LLVM test contains an XOR with an all-ones word. The actual
+        # matcher substitutes the equivalent bitwise complement. Equality needs proof.
+        self.assertEqual(solve([site(d, p, after)])[0], ["unsat"])
+        wrong = copy.deepcopy(p)
+        wrong["bindings"] = {"x": "a", "y": "b"}
+        wrong["replacement"] = ["or", "a", "b"]
+        tampered = {**after, "outputs": {"out": wrong["replacement"]}}
+        self.assertEqual(solve([site(d, wrong, tampered)])[0], ["sat"])
+        guard = copy.deepcopy(p)
+        guard["rule"]["when"] = [["eq", "x", "y"]]
+        self.assertEqual(solve([site(d, guard, after)])[0], ["sat"])
+        with self.assertRaisesRegex(ValueError, "restriction"):
+            site({**d, "legal": [["ne", "a", "a"]]}, p, after)
+        with self.assertRaisesRegex(ValueError, "order"):
+            site(d, p, {**after, "outputs": {"other": "b"}})
+        with self.assertRaisesRegex(ValueError, "path"):
+            site(d, {**p, "path": [-1]}, after)
