@@ -1,0 +1,172 @@
+{
+  "freeze": "8c919c346a3f54f64db5750d40bcd1ed88851695acedd1b16a9c720a091b9dd0",
+  "original": {
+    "name": "llvm_sub_or_test3",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a",
+      "b"
+    ],
+    "outputs": {
+      "out": [
+        "sub",
+        [
+          "add",
+          "b",
+          "a"
+        ],
+        [
+          "and",
+          "a",
+          "b"
+        ]
+      ]
+    },
+    "legal": []
+  },
+  "proposal": {
+    "rule": {
+      "name": "expert_removeand_u32",
+      "width": 32,
+      "signed": false,
+      "overflow": "wrap",
+      "lhs": [
+        "sub",
+        [
+          "add",
+          "x",
+          "y"
+        ],
+        [
+          "and",
+          "x",
+          "y"
+        ]
+      ],
+      "rhs": [
+        "or",
+        "x",
+        "y"
+      ],
+      "when": []
+    },
+    "port": "out",
+    "path": [],
+    "bindings": {
+      "y": "b",
+      "x": "a"
+    },
+    "replacement": [
+      "or",
+      "a",
+      "b"
+    ],
+    "priority": 8
+  },
+  "cost": {
+    "cpu_s": 0.230692,
+    "wall_s": 3.431968
+  },
+  "status": "proved",
+  "changed": {
+    "name": "llvm_sub_or_test3",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a",
+      "b"
+    ],
+    "outputs": {
+      "out": [
+        "or",
+        "a",
+        "b"
+      ]
+    },
+    "legal": []
+  },
+  "proof": {
+    "site": {
+      "rule": {
+        "name": "expert_removeand_u32",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "lhs": [
+          "sub",
+          [
+            "add",
+            "x",
+            "y"
+          ],
+          [
+            "and",
+            "x",
+            "y"
+          ]
+        ],
+        "rhs": [
+          "or",
+          "x",
+          "y"
+        ],
+        "when": []
+      },
+      "port": "out",
+      "path": [],
+      "bindings": {
+        "y": "b",
+        "x": "a"
+      },
+      "replacement": [
+        "or",
+        "a",
+        "b"
+      ],
+      "priority": 8
+    },
+    "local": {
+      "inhabited": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and true ))\n(check-sat)\n",
+        "result": "sat"
+      },
+      "counterexample": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and (and true ) (distinct (bvsub (bvadd v0 v1) (bvand v0 v1)) (bvor v0 v1))))\n(check-sat)\n",
+        "result": "unsat"
+      }
+    },
+    "applicability": {
+      "legal": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and true ))\n(check-sat)\n",
+        "result": "sat"
+      },
+      "violation": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and (and true ) (not (and true ))))\n(check-sat)\n",
+        "result": "unsat"
+      }
+    },
+    "whole": {
+      "legal": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and true ))\n(check-sat)\n",
+        "result": "sat"
+      },
+      "counterexample": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and (and true ) (not (and true (= (bvsub (bvadd v1 v0) (bvand v0 v1)) (bvor v0 v1))))))\n(check-sat)\n",
+        "result": "unsat"
+      }
+    },
+    "rtl": {
+      "engine": "yosys-sat",
+      "status": "proved",
+      "sha256": {
+        "tf_gold.v": "0d67852171e8756cb90ed346f67b3e27c8ac48928bd6f772bd39e49bac500b11",
+        "tf_gate.v": "45caa81734b0d3b46afa9d7ad0df02fc4d770605273fe236c2f119d2ec9a0414",
+        "check.ys": "3e83d30e28615223f2cf77df3697fc57fd05644f51236f52f2a74832f2d978f5"
+      }
+    }
+  },
+  "seal": "2591b5625a30d714104ca21d58fa8aa73c70a8d40137d0406cc0aad0edb8182a"
+}

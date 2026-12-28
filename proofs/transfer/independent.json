@@ -1,0 +1,12 @@
+{
+  "result_sha256": "a7d15eb8b7f52d5c81155206834f1e283a6b946eea67c223cf18009d7a43ff3f",
+  "pairs": 65536,
+  "ports": [
+    "a",
+    "b",
+    "out"
+  ],
+  "yosys": "unsat",
+  "yices": "unsat",
+  "cnf_sha256": "ea13f1f8d2a787c9dd7caf9a1c8ea650a9ec12605f7f3dfd16541844b50c55fc"
+}

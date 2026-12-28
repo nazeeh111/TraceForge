@@ -1,0 +1,175 @@
+{
+  "freeze": "8c919c346a3f54f64db5750d40bcd1ed88851695acedd1b16a9c720a091b9dd0",
+  "original": {
+    "name": "llvm_sub_test46commuted",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a",
+      "b"
+    ],
+    "outputs": {
+      "out": [
+        "sub",
+        [
+          "or",
+          "b",
+          "a"
+        ],
+        "a"
+      ]
+    },
+    "legal": []
+  },
+  "proposal": {
+    "rule": {
+      "name": "expert_difference_u32",
+      "width": 32,
+      "signed": false,
+      "overflow": "wrap",
+      "lhs": [
+        "sub",
+        [
+          "or",
+          "x",
+          "y"
+        ],
+        "x"
+      ],
+      "rhs": [
+        "and",
+        "y",
+        [
+          "not",
+          "x"
+        ]
+      ],
+      "when": []
+    },
+    "port": "out",
+    "path": [],
+    "bindings": {
+      "y": "b",
+      "x": "a"
+    },
+    "replacement": [
+      "and",
+      "b",
+      [
+        "not",
+        "a"
+      ]
+    ],
+    "priority": 3
+  },
+  "cost": {
+    "cpu_s": 0.22474,
+    "wall_s": 6.6309073
+  },
+  "status": "proved",
+  "changed": {
+    "name": "llvm_sub_test46commuted",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a",
+      "b"
+    ],
+    "outputs": {
+      "out": [
+        "and",
+        "b",
+        [
+          "not",
+          "a"
+        ]
+      ]
+    },
+    "legal": []
+  },
+  "proof": {
+    "site": {
+      "rule": {
+        "name": "expert_difference_u32",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "lhs": [
+          "sub",
+          [
+            "or",
+            "x",
+            "y"
+          ],
+          "x"
+        ],
+        "rhs": [
+          "and",
+          "y",
+          [
+            "not",
+            "x"
+          ]
+        ],
+        "when": []
+      },
+      "port": "out",
+      "path": [],
+      "bindings": {
+        "y": "b",
+        "x": "a"
+      },
+      "replacement": [
+        "and",
+        "b",
+        [
+          "not",
+          "a"
+        ]
+      ],
+      "priority": 3
+    },
+    "local": {
+      "inhabited": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and true ))\n(check-sat)\n",
+        "result": "sat"
+      },
+      "counterexample": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and (and true ) (distinct (bvsub (bvor v0 v1) v0) (bvand v1 (bvnot v0)))))\n(check-sat)\n",
+        "result": "unsat"
+      }
+    },
+    "applicability": {
+      "legal": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and true ))\n(check-sat)\n",
+        "result": "sat"
+      },
+      "violation": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and (and true ) (not (and true ))))\n(check-sat)\n",
+        "result": "unsat"
+      }
+    },
+    "whole": {
+      "legal": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and true ))\n(check-sat)\n",
+        "result": "sat"
+      },
+      "counterexample": {
+        "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and (and true ) (not (and true (= (bvsub (bvor v1 v0) v0) (bvand v1 (bvnot v0)))))))\n(check-sat)\n",
+        "result": "unsat"
+      }
+    },
+    "rtl": {
+      "engine": "yosys-sat",
+      "status": "proved",
+      "sha256": {
+        "tf_gold.v": "778f75ca0beba34867054cf610513110d62b9a0de8c4a1bd5442a45b47f8279a",
+        "tf_gate.v": "b4b2c1cb651ae18e1b0656c7f85b34ed242b8a95aba6a16367a230392ea8a67c",
+        "check.ys": "3e83d30e28615223f2cf77df3697fc57fd05644f51236f52f2a74832f2d978f5"
+      }
+    }
+  },
+  "seal": "985b81de7623947f5b1d2df840db1ed48b2da78ef8ef47e20a332c7d3de89f4a"
+}

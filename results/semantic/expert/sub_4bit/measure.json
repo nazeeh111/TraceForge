@@ -1,0 +1,62 @@
+{
+  "plan": {
+    "library": "42d8d2fc777394de68926c737d0566db01017b5bb8c54f88152ccd4ee9fc3736",
+    "source": "c0c89406082e773c81c66f9f5b1218ac616de62ec21585af7af1cc97443c968d",
+    "method": "expert",
+    "code": "5c23091e3fc9bb1f1fef5cc7cf311e309f068ec16ca2e04bab8b6e407964f1f5",
+    "widths": "native",
+    "top": "sub_4bit",
+    "seeds": [
+      19,
+      7,
+      43
+    ],
+    "mhz": 50
+  },
+  "report": {
+    "decision": "keep",
+    "original_sha256": "c0c89406082e773c81c66f9f5b1218ac616de62ec21585af7af1cc97443c968d",
+    "routes": [],
+    "ports": [
+      [
+        "a",
+        "input",
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        "b",
+        "input",
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        "diff",
+        "output",
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        "overflow",
+        "output",
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "reason": "no semantic candidate"
+  },
+  "cost": {
+    "cpu_s": 0.034289,
+    "wall_s": 0.1616647
+  },
+  "output": "c0c89406082e773c81c66f9f5b1218ac616de62ec21585af7af1cc97443c968d",
+  "seal": "bf12543ed8f22b4725d17e97b754a819ff476e48cf20ec7a9ca96fed6d54be31"
+}

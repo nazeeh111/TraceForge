@@ -1,0 +1,213 @@
+{
+  "frozen": "8c919c346a3f54f64db5750d40bcd1ed88851695acedd1b16a9c720a091b9dd0",
+  "revision": "b2a99071d764f2f65aa5b4e0bac0e7fae0b8ba47",
+  "files": {
+    "llvm/test/Transforms/InstCombine/shl.ll": {
+      "status": "missing"
+    },
+    "llvm/test/Transforms/InstCombine/lshr.ll": {
+      "status": "ok",
+      "sha256": "7e5d3e115ebbebc0773bb1ba938e300ec49b9c324d5a3726f213d18ca46d012c",
+      "definitions": 138,
+      "parsed": 6,
+      "excluded": [],
+      "retained": 6
+    },
+    "llvm/test/Transforms/InstCombine/ashr.ll": {
+      "status": "missing"
+    },
+    "llvm/test/Transforms/InstCombine/rem.ll": {
+      "status": "ok",
+      "sha256": "46d5cbbe0c30e953c413c322bb7aa2c27ff2a80ca7214760e990da98f255b063",
+      "definitions": 84,
+      "parsed": 0,
+      "excluded": [],
+      "retained": 0
+    }
+  },
+  "rows": [
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/lshr.ll",
+      "function": "lshr_exact",
+      "design": {
+        "name": "llvm_lshr_lshr_exact",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "shr",
+            [
+              "add",
+              [
+                "shl",
+                "a",
+                2
+              ],
+              4
+            ],
+            2
+          ]
+        },
+        "legal": []
+      },
+      "family": "llvm/[\"shr\",[\"add\",[\"shl\",\"a\",2],4],2]",
+      "line": 142
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/lshr.ll",
+      "function": "shl_add",
+      "design": {
+        "name": "llvm_lshr_shl_add",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": {
+          "out": [
+            "shr",
+            [
+              "add",
+              [
+                "shl",
+                "a",
+                2
+              ],
+              "b"
+            ],
+            2
+          ]
+        },
+        "legal": []
+      },
+      "family": "llvm/[\"shr\",[\"add\",[\"shl\",\"a\",2],\"b\"],2]",
+      "line": 177
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/lshr.ll",
+      "function": "mul_splat_fold_no_flags",
+      "design": {
+        "name": "llvm_lshr_mul_splat_fold_no_flags",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "shr",
+            [
+              "mul",
+              "a",
+              65537
+            ],
+            16
+          ]
+        },
+        "legal": []
+      },
+      "family": "llvm/[\"shr\",[\"mul\",65537,\"a\"],16]",
+      "line": 849
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/lshr.ll",
+      "function": "not_signbit",
+      "design": {
+        "name": "llvm_lshr_not_signbit",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "shr",
+            [
+              "xor",
+              "a",
+              255
+            ],
+            7
+          ]
+        },
+        "legal": []
+      },
+      "family": "llvm/[\"shr\",[\"xor\",255,\"a\"],7]",
+      "line": 1404
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/lshr.ll",
+      "function": "not_signbit_alt_xor",
+      "design": {
+        "name": "llvm_lshr_not_signbit_alt_xor",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "shr",
+            [
+              "xor",
+              "a",
+              254
+            ],
+            7
+          ]
+        },
+        "legal": []
+      },
+      "family": "llvm/[\"shr\",[\"xor\",254,\"a\"],7]",
+      "line": 1426
+    },
+    {
+      "origin": "llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "path": "llvm/test/Transforms/InstCombine/lshr.ll",
+      "function": "not_not_signbit",
+      "design": {
+        "name": "llvm_lshr_not_not_signbit",
+        "width": 8,
+        "signed": false,
+        "overflow": "wrap",
+        "inputs": [
+          "a"
+        ],
+        "outputs": {
+          "out": [
+            "shr",
+            [
+              "xor",
+              "a",
+              255
+            ],
+            6
+          ]
+        },
+        "legal": []
+      },
+      "family": "llvm/[\"shr\",[\"xor\",255,\"a\"],6]",
+      "line": 1437
+    }
+  ]
+}

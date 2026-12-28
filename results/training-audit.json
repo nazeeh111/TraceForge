@@ -1,0 +1,9 @@
+{
+  "tasks": 2048,
+  "pairs_per_task": 1024,
+  "proved": 263,
+  "failed": 24313,
+  "minimum": 3378,
+  "trajectory_rows": 243,
+  "tensor_check": true
+}

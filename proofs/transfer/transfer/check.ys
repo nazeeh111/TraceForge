@@ -1,0 +1,23 @@
+read_verilog tf_gold.v
+hierarchy -check -top tf_gold
+write_json tf_gold.json
+proc
+flatten
+opt_clean
+check -assert
+design -stash tf_gold
+read_verilog tf_gate.v
+hierarchy -check -top tf_gate
+write_json tf_gate.json
+proc
+flatten
+opt_clean
+check -assert
+design -stash tf_gate
+design -copy-from tf_gold tf_gold
+design -copy-from tf_gate tf_gate
+miter -equiv -flatten tf_gold tf_gate tf_miter
+hierarchy -top tf_miter
+opt_clean
+check -assert
+sat -verify -prove trigger 0 -set-def-inputs -show-inputs -show-outputs tf_miter

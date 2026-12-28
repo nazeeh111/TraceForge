@@ -1,0 +1,43 @@
+policy,eligible,main_wins,robust,survivors
+empty,24,0,0,
+expert,24,13,13,app_auction app_capacity app_counter_step app_layer_mix app_pixel_merge app_pulse app_tile_cost llvm_add_add_and_xor llvm_add_test5 llvm_add_test6 llvm_sub_test46 llvm_sub_test6 llvm_sub_test8
+cheap,24,0,0,
+full,24,6,6,app_counter_step app_pixel_merge app_tile_cost llvm_add_add_and_xor llvm_add_test6 llvm_sub_test8
+simulate,24,6,6,app_counter_step app_pixel_merge app_tile_cost llvm_add_add_and_xor llvm_add_test6 llvm_sub_test8
+cegis,24,5,5,app_counter_step app_pixel_merge llvm_add_add_and_xor llvm_add_test6 llvm_sub_test8
+unfitted,24,0,0,
+success-11,24,2,2,app_pixel_merge llvm_add_add_and_xor
+binary-11,24,2,2,app_pixel_merge llvm_add_add_and_xor
+witness-11,24,0,0,
+random-11,24,2,2,app_pixel_merge llvm_add_add_and_xor
+forest-11,24,1,1,app_tile_cost
+boost-11,24,6,6,app_counter_step app_pixel_merge app_tile_cost llvm_add_add_and_xor llvm_add_test6 llvm_sub_test8
+success-23,24,1,1,app_tile_cost
+binary-23,24,1,1,app_tile_cost
+witness-23,24,1,1,app_tile_cost
+random-23,24,0,0,
+forest-23,24,3,3,app_pixel_merge app_tile_cost llvm_add_add_and_xor
+boost-23,24,6,6,app_counter_step app_pixel_merge app_tile_cost llvm_add_add_and_xor llvm_add_test6 llvm_sub_test8
+success-37,24,2,2,app_pixel_merge llvm_add_add_and_xor
+binary-37,24,3,3,app_pixel_merge app_tile_cost llvm_add_add_and_xor
+witness-37,24,0,0,
+random-37,24,3,3,app_pixel_merge app_tile_cost llvm_add_add_and_xor
+forest-37,24,1,1,app_tile_cost
+boost-37,24,6,6,app_counter_step app_pixel_merge app_tile_cost llvm_add_add_and_xor llvm_add_test6 llvm_sub_test8
+success-53,24,0,0,
+binary-53,24,0,0,
+witness-53,24,0,0,
+random-53,24,0,0,
+forest-53,24,1,1,app_tile_cost
+boost-53,24,6,6,app_counter_step app_pixel_merge app_tile_cost llvm_add_add_and_xor llvm_add_test6 llvm_sub_test8
+success-71,24,0,0,
+binary-71,24,2,2,app_pixel_merge llvm_add_add_and_xor
+witness-71,24,1,1,app_tile_cost
+random-71,24,2,2,app_pixel_merge llvm_add_add_and_xor
+forest-71,24,1,1,app_tile_cost
+boost-71,24,6,6,app_counter_step app_pixel_merge app_tile_cost llvm_add_add_and_xor llvm_add_test6 llvm_sub_test8
+expert+witness-11,24,13,13,app_auction app_capacity app_counter_step app_layer_mix app_pixel_merge app_pulse app_tile_cost llvm_add_add_and_xor llvm_add_test5 llvm_add_test6 llvm_sub_test46 llvm_sub_test6 llvm_sub_test8
+expert+witness-23,24,13,13,app_auction app_capacity app_counter_step app_layer_mix app_pixel_merge app_pulse app_tile_cost llvm_add_add_and_xor llvm_add_test5 llvm_add_test6 llvm_sub_test46 llvm_sub_test6 llvm_sub_test8
+expert+witness-37,24,13,13,app_auction app_capacity app_counter_step app_layer_mix app_pixel_merge app_pulse app_tile_cost llvm_add_add_and_xor llvm_add_test5 llvm_add_test6 llvm_sub_test46 llvm_sub_test6 llvm_sub_test8
+expert+witness-53,24,13,13,app_auction app_capacity app_counter_step app_layer_mix app_pixel_merge app_pulse app_tile_cost llvm_add_add_and_xor llvm_add_test5 llvm_add_test6 llvm_sub_test46 llvm_sub_test6 llvm_sub_test8
+expert+witness-71,24,13,13,app_auction app_capacity app_counter_step app_layer_mix app_pixel_merge app_pulse app_tile_cost llvm_add_add_and_xor llvm_add_test5 llvm_add_test6 llvm_sub_test46 llvm_sub_test6 llvm_sub_test8

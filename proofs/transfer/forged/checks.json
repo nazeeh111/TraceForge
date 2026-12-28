@@ -1,0 +1,97 @@
+[
+  {
+    "proposal": {
+      "name": "r591bdc88e074f4a11_u5",
+      "output": "o",
+      "rhs": [
+        "or",
+        "x",
+        "y"
+      ]
+    },
+    "checks": [
+      {
+        "name": "r591bdc88e074f4a11_u5_u5",
+        "decision": "admit",
+        "local": {
+          "inhabited": {
+            "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 5))\n(declare-const v1 (_ BitVec 5))\n(assert (and true (= (bvand v0 v1) (_ bv0 5))))\n(check-sat)\n",
+            "result": "sat",
+            "inputs": {
+              "x": 0,
+              "y": 31
+            }
+          },
+          "second_input": {
+            "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 5))\n(declare-const v1 (_ BitVec 5))\n(assert (and (and true (= (bvand v0 v1) (_ bv0 5))) (not (and true (= v0 (_ bv0 5)) (= v1 (_ bv31 5))))))\n(check-sat)\n",
+            "result": "sat"
+          },
+          "counterexample": {
+            "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 5))\n(declare-const v1 (_ BitVec 5))\n(assert (and (and true (= (bvand v0 v1) (_ bv0 5))) (distinct (bvadd v0 v1) (bvor v0 v1))))\n(check-sat)\n",
+            "result": "unsat"
+          }
+        },
+        "whole": {
+          "legal": {
+            "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 5))\n(declare-const v1 (_ BitVec 5))\n(assert (and true (= (bvand v0 v1) (_ bv0 5))))\n(check-sat)\n",
+            "result": "sat"
+          },
+          "counterexample": {
+            "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 5))\n(declare-const v1 (_ BitVec 5))\n(assert (and (and true (= (bvand v0 v1) (_ bv0 5))) (not (and true (= (bvadd v0 v1) (bvor v0 v1))))))\n(check-sat)\n",
+            "result": "unsat"
+          }
+        },
+        "rtl": {
+          "engine": "yosys-sat",
+          "status": "proved",
+          "sha256": {
+            "tf_gold.v": "00735b20768f0aabb9667eaed0256e493a5e3e81cb28b88aa1d063d8316e3377",
+            "tf_gate.v": "c60f8fb79bb659dd14f8fea23a123c1d46bddd2960a37a8280d8b3b0a41d004d",
+            "check.ys": "3e83d30e28615223f2cf77df3697fc57fd05644f51236f52f2a74832f2d978f5"
+          }
+        }
+      },
+      {
+        "name": "r591bdc88e074f4a11_u5_u8",
+        "decision": "admit",
+        "local": {
+          "inhabited": {
+            "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 8))\n(declare-const v1 (_ BitVec 8))\n(assert (and true (= (bvand v0 v1) (_ bv0 8))))\n(check-sat)\n",
+            "result": "sat",
+            "inputs": {
+              "x": 0,
+              "y": 255
+            }
+          },
+          "second_input": {
+            "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 8))\n(declare-const v1 (_ BitVec 8))\n(assert (and (and true (= (bvand v0 v1) (_ bv0 8))) (not (and true (= v0 (_ bv0 8)) (= v1 (_ bv255 8))))))\n(check-sat)\n",
+            "result": "sat"
+          },
+          "counterexample": {
+            "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 8))\n(declare-const v1 (_ BitVec 8))\n(assert (and (and true (= (bvand v0 v1) (_ bv0 8))) (distinct (bvadd v0 v1) (bvor v0 v1))))\n(check-sat)\n",
+            "result": "unsat"
+          }
+        },
+        "whole": {
+          "legal": {
+            "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 8))\n(declare-const v1 (_ BitVec 8))\n(assert (and true (= (bvand v0 v1) (_ bv0 8))))\n(check-sat)\n",
+            "result": "sat"
+          },
+          "counterexample": {
+            "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 8))\n(declare-const v1 (_ BitVec 8))\n(assert (and (and true (= (bvand v0 v1) (_ bv0 8))) (not (and true (= (bvadd v0 v1) (bvor v0 v1))))))\n(check-sat)\n",
+            "result": "unsat"
+          }
+        },
+        "rtl": {
+          "engine": "yosys-sat",
+          "status": "proved",
+          "sha256": {
+            "tf_gold.v": "6dc1c3827856b740362b5d30d5b630e70b46b17db600f48cb8838526331d054d",
+            "tf_gate.v": "3cde4f497063bf3b35867814b047c995bbf21519eada87ceba6a49e2e2d02c93",
+            "check.ys": "3e83d30e28615223f2cf77df3697fc57fd05644f51236f52f2a74832f2d978f5"
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "plan": {
+    "library": "3c67df0aa40b6b9e444fcc1dd6fecf5812b6342622ad661c942bff6126f1b5e0",
+    "source": "c0c89406082e773c81c66f9f5b1218ac616de62ec21585af7af1cc97443c968d",
+    "method": "witness-71",
+    "code": "5c23091e3fc9bb1f1fef5cc7cf311e309f068ec16ca2e04bab8b6e407964f1f5",
+    "widths": "native",
+    "top": "sub_4bit",
+    "seeds": [
+      19,
+      7,
+      43
+    ],
+    "mhz": 50
+  },
+  "report": {
+    "decision": "keep",
+    "original_sha256": "c0c89406082e773c81c66f9f5b1218ac616de62ec21585af7af1cc97443c968d",
+    "routes": [],
+    "ports": [
+      [
+        "a",
+        "input",
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        "b",
+        "input",
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        "diff",
+        "output",
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        "overflow",
+        "output",
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "reason": "no semantic candidate"
+  },
+  "cost": {
+    "cpu_s": 0.036571,
+    "wall_s": 0.1331093
+  },
+  "output": "c0c89406082e773c81c66f9f5b1218ac616de62ec21585af7af1cc97443c968d",
+  "seal": "f4c6306e36b35284aec8869932281fc842c373629b2f08ab86956c6241f85b2d"
+}

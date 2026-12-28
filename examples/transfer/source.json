@@ -1,0 +1,28 @@
+{
+  "name": "cone_591bdc88e074f4",
+  "width": 5,
+  "signed": false,
+  "overflow": "wrap",
+  "inputs": [
+    "x",
+    "y"
+  ],
+  "outputs": {
+    "o": [
+      "add",
+      "x",
+      "y"
+    ]
+  },
+  "legal": [
+    [
+      "eq",
+      [
+        "and",
+        "x",
+        "y"
+      ],
+      0
+    ]
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "plan": {
+    "library": "42d8d2fc777394de68926c737d0566db01017b5bb8c54f88152ccd4ee9fc3736",
+    "source": "8df60b561a8d205acfe1b53a49bb1bc56dc0ea240676985886a4229842525a36",
+    "method": "expert",
+    "code": "5c23091e3fc9bb1f1fef5cc7cf311e309f068ec16ca2e04bab8b6e407964f1f5",
+    "widths": "native",
+    "top": "sub_32bit",
+    "seeds": [
+      19,
+      7,
+      43
+    ],
+    "mhz": 50
+  },
+  "report": {
+    "decision": "keep",
+    "original_sha256": "8df60b561a8d205acfe1b53a49bb1bc56dc0ea240676985886a4229842525a36",
+    "routes": [
+      {
+        "before": {
+          "seed": 19,
+          "mhz": 50,
+          "cells": 149,
+          "fmax_mhz": 46.92852783203125,
+          "meets": false,
+          "route_sha256": "fe58f1ac5d677a25e0cc585ee137a7cc9c3d461a8371c799400a225d90726a55"
+        },
+        "after": {
+          "seed": 19,
+          "mhz": 50,
+          "cells": 131,
+          "fmax_mhz": 121.06536865234375,
+          "meets": true,
+          "route_sha256": "8b02c65f9ce1ebc1d1d5e2a6bd224cec4927ad6b4734a52cdec9fe2b3bcc450c"
+        }
+      },
+      {
+        "before": {
+          "seed": 7,
+          "mhz": 50,
+          "cells": 149,
+          "fmax_mhz": 44.432594299316406,
+          "meets": false,
+          "route_sha256": "1ff633df88ce793ad8a4c6bf21c2bbd3c4a09fd873155a8b4357309383189d16"
+        },
+        "after": {
+          "seed": 7,
+          "mhz": 50,
+          "cells": 131,
+          "fmax_mhz": 121.06536865234375,
+          "meets": true,
+          "route_sha256": "2d39eb71b7f007e6cfdd06aeabd19d540e9b5bea75220ebfb3693efdf89c60a8"
+        }
+      },
+      {
+        "before": {
+          "seed": 43,
+          "mhz": 50,
+          "cells": 149,
+          "fmax_mhz": 48.54133224487305,
+          "meets": false,
+          "route_sha256": "e6d91c1970656f93a753eb51809e81f3789c3f43e0ecfeae7ff249b06502de9a"
+        },
+        "after": {
+          "seed": 43,
+          "mhz": 50,
+          "cells": 131,
+          "fmax_mhz": 121.06536865234375,
+          "meets": true,
+          "route_sha256": "4a6a06906869274f1337e5a95c2ead1ae40a74c342299d3cfce2d378fc723e85"
+        }
+      }
+    ],
+    "ports": [
+      [
+        "a",
+        "input",
+        32,
+        0,
+        0,
+        0
+      ],
+      [
+        "b",
+        "input",
+        32,
+        0,
+        0,
+        0
+      ],
+      [
+        "diff",
+        "output",
+        32,
+        0,
+        0,
+        0
+      ],
+      [
+        "overflow",
+        "output",
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "match": {
+      "rule": {
+        "name": "expert_minussign_u32",
+        "width": 32,
+        "signed": false,
+        "overflow": "wrap",
+        "lhs": [
+          "add",
+          [
+            "neg",
+            "x"
+          ],
+          "y"
+        ],
+        "rhs": [
+          "sub",
+          "y",
+          "x"
+        ],
+        "when": []
+      },
+      "bindings": {
+        "x": "b",
+        "y": "a"
+      },
+      "local": {
+        "inhabited": {
+          "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and true ))\n(check-sat)\n",
+          "result": "sat"
+        },
+        "counterexample": {
+          "smt2": "(set-logic QF_BV)\n(set-option :produce-models true)\n(declare-const v0 (_ BitVec 32))\n(declare-const v1 (_ BitVec 32))\n(assert (and (and true ) (distinct (bvadd (bvneg v0) v1) (bvsub v1 v0))))\n(check-sat)\n",
+          "result": "unsat"
+        }
+      },
+      "matching": "proved",
+      "match_script": "read_verilog -sv input.v binding.v; hierarchy -check -top tfcheck; proc; flatten; opt_clean; check -assert; sat -verify -set-def-inputs -prove ok 1 tfcheck"
+    },
+    "binding_hdl": "module \\hypothesis (input [31:0] \\x , input [31:0] \\y , output [31:0] \\z );\n  assign \\z = ((-\\x ) + \\y );\nendmodule\n\nmodule tfcheck(input [31:0] x, input [31:0] y, output ok);\n  wire [31:0] actual, expected;\n  sub_32bit golden(.b(x), .a(y), .diff(actual));\n  hypothesis candidate(x,y,expected);\n  assign ok = (actual == expected);\nendmodule\n",
+    "whole": {
+      "yosys": "unsat",
+      "yices": "unsat",
+      "script": "read_verilog -sv -noautowire input.v; hierarchy -check -top sub_32bit; proc; check -assert; write_json gold.json; rename sub_32bit gold; design -stash gold; read_verilog -sv -noautowire result.v; hierarchy -check -top sub_32bit; proc; check -assert; write_json gate.json; rename sub_32bit gate; design -stash gate; design -copy-from gold gold; design -copy-from gate gate; miter -equiv -flatten gold gate m; hierarchy -check -top m; check -assert; sat -verify -prove trigger 0 -set-def-inputs -dump_cnf m.cnf m",
+      "cnf_sha256": "61b224913cff37b080835f4a9992778178208333828858650b0c40f2dec3b121"
+    },
+    "reason": "timing failure"
+  },
+  "cost": {
+    "cpu_s": 13.996697,
+    "wall_s": 259.6236046
+  },
+  "output": "8df60b561a8d205acfe1b53a49bb1bc56dc0ea240676985886a4229842525a36",
+  "seal": "fe587226cd9d2be49d5ae0d37403c36032d6329234b635c72d82796264a3752c"
+}
