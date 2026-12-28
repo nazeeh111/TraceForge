@@ -1,29 +1,62 @@
 # TraceForge
 
-A small compiler for testing whether a circuit rewrite survives proof, reuse and physical implementation. Proposals are data. The compiler constructs its own bit-vector obligations, proves the emitted Verilog with a second engine, and accepts a change only if it saves routed logic cells at a fixed clock.
+TraceForge turns a model's suggested replacement expression into a typed, reusable circuit rule. It rebuilds the proof from the caller's source, checks the rule at each use, proves the emitted Verilog and compares routed area at a common clock. Once the library exists, deployment runs without a model.
 
-## Run a complete example
+**One rule transferred from a five-bit discovery problem to an eight-bit LLVM circuit.** The compiler replaced a carry chain with bitwise OR, saving 7 of 33 routed logic cells at 50 MHz. All 65,536 input pairs remained legal. The gain held on three placement seeds.
 
-Use Python 3.11+ and put Z3, Yosys and nextpnr-ice40 on PATH. We tested the Darwin ARM64 OSS CAD Suite dated 2026-10-25 with Z3 4.15.5, Yosys 0.70+219 and nextpnr 0.11.1-79. The installed compiler needs no Python libraries beyond the standard library.
+[Paper](output/pdf/datapath-rewrites.pdf) · [LaTeX bundle](output/pdf/datapath-rewrites-source.zip) · [Offline results explorer](viewer/README.md) · [Reproduction guide](docs/reproduce.md) · [Rule library](rules) · [Proofs](proofs)
 
-    python3 -m venv .venv
-    . .venv/bin/activate
-    python -m pip install .
-    traceforge prove examples/manual.json
-    traceforge optimize examples/merge.v --rules examples/manual.json --out out
-    traceforge check examples/merge.v out/result.v
-    (cd out && yosys -s check.ys)
+## Replay the learned rewrite
 
-This hand-written example turns the sum of the bitwise union and intersection into a single addition. On our HX8K run it used 26 logic cells instead of 40, including the register wrapper. Both implementations met 50 MHz. The [study plan](study/PROTOCOL.md) separates this development example from the model comparison.
+Use Python 3.11 or newer. Put Z3, Yosys, nextpnr-ice40, Icarus Verilog (iverilog and vvp) and yices-sat on PATH. The compiler has no third-party Python dependencies. The last three executables support the separate acceptance test.
 
-Try a bad rule with "traceforge prove examples/rejected.json". The reported input words, required output, actual output and bit mask show why dropping the carry is unsound. The guarded version in examples/guarded.json requires a proof that the inputs cannot share a set bit. Only the caller supplies the legal-input contract, as in examples/disjoint.json.
+```sh
+git clone https://github.com/nazeeh111/TraceForge.git
+cd TraceForge
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+python scripts/replay.py .work/demo
+python -I scripts/check_transfer.py .work/demo/transfer/result.v
+(cd .work/demo/transfer && yosys -s check.ys)
+```
 
-## Contract
+The replay retrieves the successes-only decoder's first choice on a [source problem](examples/transfer/source.json), proves it again at both widths and applies it to the [other author's circuit](examples/transfer/original.v). The selected rule replaces `x + y` with `x | y` when `x & y` is zero. The second circuit adds `a` and `(~a) & b`. Those operands can never share a set bit. The new proof uses the entire input space.
 
-* One combinational module, homogeneous words of width 2 through 32, two-state bits. Use ANSI declarations with a direction and range per port, inputs first, and a single continuous assignment per output. Size and sign constants explicitly. No state, implicit sizing, macros or X/Z semantics.
-* JSON designs specify name, width, signed, overflow, input list, output mapping and legal predicates. Arithmetic wraps after every operation. Signed words use two's complement. Comparisons use the declared order. Logical and arithmetic right shifts are distinct. Shifts are by a fixed count in range.
-* Rule operands are patterns. Repeated names must match the same expression. A rule cannot change the client's inputs or preconditions. A guard must hold on at least two assignments and at every legal input at its site. Every selected step and the composite result must pass. The search priority is a heuristic. The decision uses actual routed area.
-* Optimization requires a fresh output directory. Exit 0 indicates a verified replacement, 2 retains the original, and 1 indicates a command error. For JSON, result.json preserves the contract. A guarded result.v is only specified on the source's legal inputs. Use the original source when checking it.
-* Failure, tool timeout, unavailable information, no usable clock path, an area tie or a missed clock all retain the original. Hardware measurements use automatic pin placement on iCE40 HX8K CT256 and registered I/O. They do not establish timing on a board or ASIC.
+The [independent checker](scripts/check_transfer.py) reads only the resulting Verilog. It compares every input pair to a separate transcription of the LLVM instructions, builds its own equivalence circuit in Yosys and asks Yices to check the resulting Boolean formula. [Provenance and ready-to-run proof files](proofs/transfer/README.md) are included. LLVM already tests this simplification. This illustration was chosen after measurement.
 
-Run tests from the repository with "python -m unittest discover -s tests -v". Real proof tests require Yosys and Z3. Source attribution and redistribution terms are in [notices](notices/README.md).
+## Did counterexamples help?
+
+**The structured feedback model proved more rules and saved less area.** On this benchmark it also yielded fewer useful patterns per discovery CPU second than either successes alone or pass/fail feedback. A useful pattern must lead to at least one verified reduction on another design. Every design receives equal weight. Ties, missed clocks, absent paths and unchanged designs contribute zero.
+
+| Feedback given to the decoder | Proved source rules | Useful rules / CPU s | Mean area saved |
+|---|---:|---:|---:|
+| Successful examples | 27.8 | 0.0412 | 0.143% |
+| Pass/fail | 28.2 | 0.0685 | 0.176% |
+| Structured counterexamples | 36.4 | 0.0251 | 0.034% |
+| Random legal inputs plus pass/fail | 31.2 | 0.0539 | 0.158% |
+
+These are paired five-seed means. All four arms start from the same 70,656-parameter [AutoResearch-X decoder](study/decoder.py), use the same 24,576 training calls and 384 updates, and try three candidates on each of 396 discovery problems. The denominator includes labeling, training, rejected proposals and rule certification. We report actual times separately because equal work can consume different CPU time.
+
+* The fixed [expert library](rules/expert.json) saved **1.664%** over 181 designs. Adding each structured library left this result unchanged. Removing all rules gave zero. For this workload, start with expert rules.
+* Full enumeration, an eight-probe filter and the boosted rankers reached **0.474%** with identical rule libraries. [Individual runs](results/summary.csv) include Extra Trees, adaptive counterexample search and the unfitted decoder.
+* The two structured runs with profitable matches would require about **20,000 repeated profitable uses** to recover up-front CPU against a warm model given the original source task. The other three had no observed profitable demand. This is a conditional estimate. It excludes any price for FPGA area. [Timing samples](results/recovery.json)
+* Given the pass/fail masks, [3,378 selected refutations](docs/trajectories.md) out of 24,313 reconstruct every structured training mask exactly. This retrospective compression leaves collection costs unchanged.
+
+The held-out panel contains 169 straight-line functions lowered from one LLVM repository and 12 authored applications. Only six eligible functions were opened after the freeze. None improved. The primary reader accepted zero of 40 additional RTL-OPT originals. A [separate Yosys experiment](integration/PLAN.md) on four native subtractors after the screen saved two cells on the eight-bit module and kept the other three. This small domain and five training seeds limit generalization.
+
+## Optimize another design
+
+```sh
+traceforge optimize examples/merge.v --rules rules/expert.json --out .work/merge
+traceforge check examples/merge.v .work/merge/result.v
+traceforge prove examples/guarded.json
+```
+
+Use a fresh output directory. Exit 0 from `optimize` means a replacement passed all checks. Exit 2 keeps the original. Exit 1 is a command error. Read `report.json` before consuming `result.v`. For JSON inputs, `result.json` carries the legal-input contract. Keep that contract with the HDL.
+
+* **Inputs.** One stateless two-state module with uniform 2–32 bit words. Signed words use two's complement. Arithmetic wraps at the word width. The restricted Verilog reader accepts explicit ANSI ports and direct continuous assignments. The [language guide](docs/language.md) covers preconditions and proposal format.
+* **Proof.** The model supplies a replacement. The compiler gets the source, widths and assumptions from the caller. It rejects empty and singleton rule domains, rechecks substitutions and proves all outputs over every legal input. Yosys also checks the emitted module and port contract.
+* **Acceptance.** Both implementations must meet the same clock and the replacement must use strictly fewer occupied logic cells. Uncertainty keeps the original. Measurements use an iCE40 HX8K CT256 with registered I/O and automatic pin placement. Board timing and ASIC area require separate measurements.
+
+The [study protocol](study/PROTOCOL.md), [fit plan](study/FIT.md), [freeze](results/frozen.json), [datasets](data), [checkpoints](checkpoints), [per-design decisions](results/designs.csv.gz) and [repeat routes](results/repeats.csv) support independent audits. See [licenses and attribution](notices/README.md) before redistributing inputs.

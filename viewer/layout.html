@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Rewrite transfer · TraceForge</title>
+<style>
+@font-face{font-family:Geist;font-weight:100 900;src:url(data:font/woff2;base64,@@GEIST@@) format("woff2")}
+@font-face{font-family:"Geist Mono";font-weight:400;src:url(data:font/woff2;base64,@@MONO@@) format("woff2")}
+@@STYLE@@
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M1 7h5l4 5M1 21h5l4-5M7 5c3 5 3 13 0 18C15 23 20 20 24 14C20 8 15 5 7 5ZM24 14h4"/><path d="M4 5c3 5 3 13 0 18"/></svg>TraceForge <span class="context">iCE40 HX8K · 50 MHz</span></div>
+  <nav><a href="https://github.com/nazeeh111/TraceForge/blob/main/output/pdf/datapath-rewrites.pdf" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/nazeeh111/TraceForge/tree/5530874528ccd858f325f7e8307dbaf9094e7956" target="_blank" rel="noopener">Evidence ↗</a></nav>
+</div></header>
+<main class="wrap">
+<div class="title row">
+  <div><h1>Rewrite transfer</h1>
+  <p id="finding">Structured feedback found more rules, but pass/fail feedback saved more area</p></div>
+  <div class="field"><label for="scope">Consumer designs</label><select id="scope">
+    <option value="all">All designs</option><option value="llvm">LLVM functions</option>
+    <option value="apps">Authored applications</option><option value="confirmation">Post-freeze subset</option>
+  </select></div>
+</div>
+<noscript>Enable JavaScript to compare the measured results. All data is embedded in this file.</noscript>
+<div class="summary row"><h2 id="arm">Structured feedback</h2><div class="muted" id="scopeInfo">Mean of five matched runs</div></div>
+<div class="stats" id="stats" aria-live="polite"></div>
+<div class="pair">
+<section class="panel chart">
+  <div class="row"><h2>Feedback comparison</h2><select aria-label="Comparison metric" id="metric">
+  <option value="gain">Area saved</option><option value="rate">Useful rules / CPU s</option><option value="source">Source rules</option>
+  </select></div>
+  <div id="bars" role="group" aria-label="Select a feedback method"></div>
+  <p class="support" id="chartNote"></p>
+</section>
+<section class="panel experiment">
+  <div class="row"><h2>When can OR replace addition?</h2><button class="text" id="reset">Reset</button></div>
+  <div class="segments" role="group" aria-label="Operand construction">
+    <button id="masked" aria-pressed="true">Disjoint operands</button>
+    <button id="direct" aria-pressed="false">Unrestricted</button>
+  </div>
+  <div id="bits"></div>
+  <div class="math" id="equation" aria-live="polite"></div>
+  <p id="guard" class="support"></p>
+</section>
+</div>
+<section class="panel records">
+  <div class="row"><h2>Individual run</h2><button id="download" class="outlined">Export CSV</button></div>
+  <div class="controls">
+    <div class="field"><label for="policy">Rule library</label><select id="policy"></select></div>
+    <div class="field"><label for="seed">Fit seed</label><select id="seed"></select></div>
+    <div class="field"><label for="status">Decision</label><select id="status"><option value="">All decisions</option><option value="accept">Replaced</option><option value="kept">Kept</option><option value="area">No area gain</option><option value="unmeasured">Missing timing</option><option value="unchanged">No rewrite</option></select></div>
+    <div class="field"><label for="query">Circuit</label><input id="query" type="search" autocomplete="off" placeholder="Search by name"></div>
+  </div>
+  <p id="runNote" aria-live="polite"></p>
+  <table><thead><tr>
+    <th><button data-sort="name">Circuit</button></th><th>Decision</th>
+    <th class="num"><button data-sort="before">Original</button></th>
+    <th class="num"><button data-sort="after">Trial</button></th>
+    <th class="num"><button data-sort="pct">Area saved</button></th>
+    <th class="num"><button data-sort="cpu">CPU s</button></th>
+  </tr></thead><tbody id="rows"></tbody></table>
+  <div class="pager row"><span id="range"></span><div><button id="prev" class="outlined">Previous</button> <button id="next" class="outlined">Next</button></div></div>
+</section>
+<footer><p>Frozen results · Route seed 19 · Cells include registered inputs and outputs. Open a circuit to inspect its proof and any repeat routes.</p>
+<details><summary>Scope and interpretation</summary>
+<p>The primary panel contains 169 word functions lowered from LLVM compiler tests and 12 authored applications. Only six eligible functions were opened after the freeze. The primary Verilog reader accepted none of the 40 separate RTL-OPT originals. The later procedural subtractor experiment is outside this panel.</p>
+<p>All designs contribute to the average. A missed match, failed proof, missing path, area tie or failure to meet 50 MHz earns zero. The compiler selected one candidate per design before routing. CPU costs reflect measurements on a shared ARM64 machine.</p></details>
+<details><summary>Sources and font license</summary><p>Source data and code are included in the linked evaluation archive. LLVM-derived expressions retain their Apache-2.0 WITH LLVM-exception terms. Geist and Geist Mono are embedded under the SIL Open Font License.</p><pre>@@NOTICE@@</pre></details></footer>
+</main>
+<dialog id="detail" aria-labelledby="subject"><div class="row"><h2 id="subject"></h2><form method="dialog"><button type="submit" class="outlined">Close</button></form></div><div id="evidence"></div></dialog>
+<script id="measurements" type="application/json">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

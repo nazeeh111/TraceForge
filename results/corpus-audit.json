@@ -1,0 +1,29 @@
+{
+  "panels": {
+    "fit": {
+      "designs": 2048,
+      "distinct_output_trees": 2048
+    },
+    "discovery": {
+      "designs": 396,
+      "distinct_output_trees": 373
+    },
+    "screen": {
+      "designs": 175,
+      "distinct_output_trees": 158
+    },
+    "confirmation": {
+      "designs": 6,
+      "distinct_output_trees": 6
+    }
+  },
+  "origins": {
+    "generated-trees": "fit",
+    "generated-crosses": "discovery",
+    "llvm/llvm-project": "test",
+    "authored-applications": "test"
+  },
+  "overlaps": 0,
+  "upstream_files_read": 8,
+  "llvm_functions_reconstructed": 169
+}

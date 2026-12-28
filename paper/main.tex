@@ -1,0 +1,572 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=.89in,bottom=.94in,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[font=small,labelfont=bf,skip=5pt,hypcap=false]{caption}
+\definecolor{ink}{RGB}{26,57,76}
+\definecolor{teal}{RGB}{0,101,88}
+\definecolor{muted}{RGB}{81,101,114}
+\definecolor{grid}{RGB}{220,229,231}
+\usepackage[colorlinks=true,allcolors=ink,breaklinks=true]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={Do counterexamples teach reusable datapath rewrites?},
+pdfsubject={Formal feedback and conditional rule transfer in bounded combinational arithmetic}}
+\setlength{\parskip}{2.6pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\bv}{\mathbb{B}}
+\newcommand{\SAT}{\mathop{\mathrm{SAT}}}
+\newcommand{\UNSAT}{\mathop{\mathrm{UNSAT}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\meter}[3]{\makebox[#1pt][l]{\rlap{\color{grid}\rule{#1pt}{6pt}}{\color{#3}\rule{#2pt}{6pt}}}}
+\newcommand{\frozen}{\href{https://github.com/nazeeh111/TraceForge/tree/19ef0efe1bfcf6eee306b9f52f2550e163f4f4a6}{frozen inputs}}
+\newcommand{\release}{\href{https://github.com/nazeeh111/TraceForge/tree/5530874528ccd858f325f7e8307dbaf9094e7956}{evaluation archive}}
+\linespread{1.04}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Do counterexamples teach reusable\\[4pt] datapath rewrites?\par}
+\end{center}
+\begin{abstract}
+A formal failure gives an input on which a proposed circuit is wrong.
+Can a small model use that input to learn rewrites that save area elsewhere?
+We compare four ways of using feedback from one pretrained 70,656-parameter
+decoder over five paired training seeds. Propagating each counterexample
+to all contradicted actions yielded 36.4 proved source rules per run,
+versus 27.8 from successful examples and 28.2 from binary feedback.
+The advantage disappeared in deployment. Across 181 bounded designs,
+mean routed logic-cell reductions at 50\,MHz were 0.034\%, 0.143\% and
+0.176\%, respectively. Fixed expert rules saved 1.664\%.
+A separate verifier reproduced the structured labels from the binary
+outcomes and just 3,378 of 24,313 failing inputs. A rule can be correct yet have few matches, and a match can leave
+area unchanged after routing.
+\end{abstract}
+
+\section{One rule, two circuits}
+A five-bit adder accepts only pairs of words with no overlapping set bits.
+A model trained on successful examples ranked bitwise OR first for this
+problem. For any tested width $w$, with addition reduced modulo $2^w$,
+the proposed rule has the form
+\begin{equation}
+ (x\mathbin{\&}y)=0
+ \quad\Longrightarrow\quad
+ x+y=x\mathbin{|}y .
+ \label{eq:disjoint}
+\end{equation}
+The rule is familiar. Its transfer requires a new fact about a second
+circuit. The independently authored LLVM test \href{https://github.com/llvm/llvm-project/blob/b2a99071d764f2f65aa5b4e0bac0e7fae0b8ba47/llvm/test/Transforms/InstCombine/add.ll\#L1999}{\code{add\_and\_xor}}
+computes this eight-bit result.
+\begin{equation}
+ t=(\neg a)\mathbin{\&} b,\qquad z=t+a .
+\end{equation}
+Every word $a$ is disjoint from $t$. The compiler can therefore apply
+(\ref{eq:disjoint}) without asking the caller to exclude a single input.
+The resulting $t\mathbin{|}a$ mapped to 26 logic cells, down from 33, on
+three placement seeds. A separate test checked all 65,536 pairs. The LLVM
+test already anticipates the final simplification. The experiment measures
+whether a frozen rule library can recover it without another model call.
+
+For example, set $a=173$ and $b=85$. Complementing each bit of $a$
+and taking the bitwise intersection with $b$ gives $t=80$. The sum
+and the bitwise union both equal 253. In contrast, applying the same
+rewrite to two unrestricted operands fails already at $x=y=1$, where
+the sum is two and the union is one. That pair is a counterexample to
+the unrestricted rule.
+
+This example was selected after scoring. The counterexample-trained
+decoder missed that rule on all five seeds. We ask how often such transfers
+occur when every design, including every miss, contributes to the mean.
+The unit of scientific interest is a rule that earns a verified saving on
+another design per CPU second spent finding rules.
+
+\clearpage
+\section{What the compiler must establish}
+Each source declares its input and output names, order, widths and signedness.
+The primary language uses a uniform word type $\bv_w=\{0,\ldots,2^w-1\}$
+with $2\leq w\leq32$. A signed interpretation subtracts $2^w$ from a word
+whose high bit is set. Arithmetic wraps at every node. The language also
+has bitwise operations, fixed shifts shorter than the word, and conditional
+selection by equality or order. Logical right shift fills with zero, while
+arithmetic right shift copies the sign bit. Inputs have two states per bit.
+
+\lead{Local admission.}
+A proposal supplies a replacement expression. The source fixes the
+expression $L$ and contract $P$. For each type, the checker binds precisely
+the variables of $L$ and rejects undeclared operands and unchanged syntax.
+With $R$ the proposed replacement and $u,v$ distinct input tuples, admission
+requires
+\begin{align}
+ &\SAT\bigl(P(u)\land P(v)\land u\ne v\bigr), \label{eq:live}\\
+ &\UNSAT\bigl(P(u)\land L(u)\ne R(u)\bigr). \label{eq:local}
+\end{align}
+The first test deliberately excludes singleton guards as well as empty
+ones. The second says that no legal input distinguishes the expressions.
+The released libraries use a five-bit source type and separately checked
+eight-, sixteen- and thirty-two-bit specializations in both signednesses.
+A concrete reason to check each width is the proposed identity
+$ (x\ll 3)+(x\ll 3)=0 $. In four bits this holds for all $x$. At eight bits
+the left side is 16 for $x=1$. Here $\ll$ denotes a left shift with
+zero fill and truncation to the declared width.
+
+\lead{Application.}
+Let $D$ be the unmodified design, $C$ its legal-input predicate, and
+$\sigma$ the matched expressions at a site. Repeated variables bind to the
+same expression. The compiler derives a new design $D'$ only under
+\begin{equation}
+ \SAT(C),\qquad \UNSAT(C\land\neg P(\sigma)),\qquad
+ \UNSAT\left(C\land\bigvee_j (D_j\ne D'_j)\right).
+ \label{eq:consumer}
+\end{equation}
+The disjunction ranges over all declared outputs. The middle test is
+essential. Conjoining a proposed guard to $C$ would silently change the
+problem. For every $C$-legal input the middle test gives a valid substitution
+into (\ref{eq:local}). Compositionality then preserves any enclosing
+expression. The last test checks the whole result even if the matcher is
+wrong. Multi-step use repeats the check and compares the final result with
+the starting design.
+
+\lead{Independent paths.}
+The verifier builds formulas for Z3 \cite{z3}. An independent emitter
+reconstructs (\ref{eq:live}) and (\ref{eq:local}) for cvc5 \cite{cvc5}.
+The audit covered 130 distinct named source rules and 780 typed instances
+across all methods. At deployment Yosys elaborates both artifacts, checks
+their port signatures, and proves a Boolean circuit that flags any legal
+output mismatch is always false. The demonstration also checks the Boolean
+formula with Yices. Any uncertain proof or physical result retains the
+original. The tools and the contract supplied by the caller remain trusted.
+
+\clearpage
+\section{A matched feedback experiment}
+\lead{Data boundary.}
+We generated random trees with four to seven operations for fitting. A
+separate generator crossed arithmetic and bitwise operators, operand forms
+and fixed contracts to produce discovery circuits. The contracts include
+unrestricted inputs, disjointness, bit containment and a fixed second
+operand. All fit and discovery circuits have two five-bit inputs. We sorted
+commutative children, normalized complement and unary negation, minimized
+over variable renamings and ignored the declared width when assigning
+expression families. No complete normalized output tree crosses the fit,
+discovery and consumer partitions. Repeated guards stay with their family.
+Proper subexpressions can recur, which makes structural transfer possible.
+
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Partition & Circuits & Information available to the experiment\\
+\midrule
+Fit & 2,048 & Twelve distinct queries per circuit, shared by all arms\\
+Discovery & 396 & Three proposals per circuit across 373 families\\
+Inspected consumers & 175 & 163 LLVM functions and 12 authored applications\\
+Additional consumers & 6 & Eligible functions from files opened after freezing\\
+\bottomrule
+\end{tabular}
+\captionof{table}{All LLVM derivatives belong to the consumer split. The starting
+decoder had previously trained on generated lookup-table traces.}
+\end{center}
+
+\lead{Oracle and model.}
+The bank contains 32 short expressions, including projections, zero,
+negations, complements, Boolean combinations, sums, differences and shifts.
+We exhaust all legal pairs among $32^2$ assignments and return the first
+lexicographic mismatch, including both output words and their bit difference.
+Of 24,576 fit queries, 263 passed on 243 parents. We checked every success
+with Z3 and independently rebuilt the full transcript using bit sets and a
+ripple carry calculation.
+
+We started each run from the same public AutoResearch-X lookup-table
+decoder \cite{arx}. It has two Transformer blocks of width 48. The input
+is a 24-byte encoding of the domain index and prefix expression. Output
+positions 64 through 95 of the last byte's logits score the actions.
+All weights were trained using AdamW for 384 steps of 64 examples,
+learning rate $0.0015$, weight decay $0.01$, moments $(0.9,0.99)$ and
+gradient norm cap one. We checkpointed every 96 steps. Seeds
+$11,23,37,53,71$ change the order of examples. Within a seed all methods
+see the same batches. We used final weights without selecting on consumers.
+
+\lead{Source selection.}
+We took every eligible scalar function in six LLVM InstCombine files
+covering addition, subtraction, multiplication and the three binary
+bitwise operators. The importer accepts one to three word inputs,
+two to five straight-line instructions and one result, all at the same
+8-, 16- or 32-bit width. Multiplication needs a constant operand.
+Expected optimization outputs play no role in the extraction.
+
+The author inspected the first consumer sources during importer
+development. Their results are held out of fitting. Only the later slice
+was unseen by the author. We froze checkpoints, rules and search records
+before applying any library to consumers.
+
+\clearpage
+\section{Learning from a refutation}
+For one training circuit let $S$ contain the successful queried actions,
+$F$ the failures, and $A$ the full action bank. A counterexample input $u$
+with required output $y$ eliminates a set of replacements,
+\begin{equation}
+ E(u,y)=\{a\in A\mid a(u)\ne y\}.
+\end{equation}
+One verifier call can therefore label actions the model did not propose.
+The label is one-sided. Agreement at the witness does not prove a rule.
+
+For probabilities $p_\theta$ over $A$ we minimize the common loss
+\begin{equation}
+ \mathcal L=-\frac{\sum_{a\in S}\log p_\theta(a)}{\max(1,|S|)}
+       -0.35\log\left(\sum_{a\in A\setminus N}p_\theta(a)\right).
+ \label{eq:loss}
+\end{equation}
+If $N=A$ the second term is defined as zero because the bank has no
+surviving action to prefer. Only the construction of $N$ changes.
+
+For instance, if $x=0$ and $y=1$ require output one, returning $x$ fails.
+This observation also eliminates $x\mathbin{\&}y$ without another
+full check. Returning $y$ survives this observation. It still needs its
+own proof. The random arm measures how much can be gained by applying
+the same elimination operation to ordinary legal examples.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{2.85in}rr@{}}
+\toprule
+Arm & Negative set $N$ & Labels & All ruled out\\
+\midrule
+Success & Empty & 0 & 0\\
+Pass/fail & $F$ & 24,313 & 0\\
+Structured & Union of $E$ over returned witnesses & 63,548 & 923\\
+Random & $F$ plus $E$ on one random legal input per failure & 64,831 & 1,467\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Negative labels count distinct actions per parent. The last
+column counts parents. All four masks are prepared together and charged
+in full to each decoder.}
+\end{center}
+
+\lead{Discovery budget.}
+Each trained model ranks the bank once per source. We check all three
+slots, including failed or redundant choices. Among equivalent proposals
+with strictly lower search cost, we take the cheapest, breaking ties by
+action index. Search weights are 12 for multiplication, 4 for addition,
+subtraction or negation, zero for a fixed shift and one for a bitwise
+operation. These weights determine priority only. We then prove each
+selected rule again at every deployment type.
+
+\lead{Comparators.}
+The unfitted decoder and cost-ordered search receive the same three
+slots. An adaptive search discards candidates refuted by an earlier witness
+when possible. A simulation control tries eight common legal examples per
+action before ordering the three exact checks. Full enumeration checks
+all 32. Extra Trees \cite{trees} uses 96 trees and syntax features. A
+100-step histogram gradient booster also sees mismatch counts at four
+probes per action. Both fit logged binary outcomes. Their extra information
+and costs are outside the matched feedback comparison. A separate
+library contains 31 hand-written rules.
+
+\clearpage
+\section{Which rules earned a saving?}
+We registered inputs and outputs and mapped each design with Yosys
+\code{synth\_ice40} and nextpnr \cite{pnr} for an iCE40 HX8K in CT256.
+The target was 50\,MHz with automatic pin placement and routing seed 19.
+Let $A_i,B_i$ denote occupied logic cells, including wrapper logic.
+For design $i$ we credit
+\begin{equation}
+ g_i=\begin{cases}
+ 100(A_i-B_i)/A_i &\mbox{if proved, both clocks pass, and }0<B_i<A_i,\\
+ 0 &\mbox{otherwise.}
+ \end{cases}
+ \qquad \bar g=\frac{1}{181}\sum_{i=1}^{181} g_i .
+\end{equation}
+The compiler selects one applicable site by greatest structural saving
+and does not retry after physical rejection. Ten originals lacked a
+measurable clock path and one missed timing. All remain in the denominator.
+We count a source pattern once if any typed instance earns positive $g_i$.
+Our primary rate is the number of such useful patterns divided by discovery
+CPU seconds for that run.
+
+\begin{center}
+\small
+\begin{tabular}{@{}l@{\quad}lr@{\qquad}lr@{}}
+\toprule
+Feedback & \multicolumn{2}{c}{Proved source rules} & \multicolumn{2}{c}{Mean saving (\%)}\\
+\midrule
+Success & \meter{106}{73.67}{ink}&27.8 & \meter{106}{75.76}{teal}&0.143\\
+Pass/fail & \meter{106}{74.73}{ink}&28.2 & \meter{106}{93.09}{teal}&0.176\\
+Structured & \meter{106}{96.46}{ink}&36.4 & \meter{106}{18.17}{teal}&0.034\\
+Random & \meter{106}{82.68}{ink}&31.2 & \meter{106}{84.01}{teal}&0.158\\
+\bottomrule
+\end{tabular}
+\captionof{figure}{Five paired starts. Bars start at zero. Left scale ends
+at 40 rules and right scale at 0.20\%. More verified source rules did
+not yield a larger reduction in this application mix.}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Policy & Source & Useful & Wins & CPU s & Useful/s & $\bar g$ (\%)\\
+\midrule
+Success &27.8&0.6&1.4&14.63&0.041&0.143\\
+Pass/fail &28.2&1.0&1.8&14.90&0.068&0.176\\
+Structured &36.4&0.4&0.4&15.69&0.025&0.034\\
+Random &31.2&0.8&1.6&15.03&0.054&0.158\\
+\midrule
+Unfitted &20&0&0&0.91&0&0\\
+Cheap three &25&0&0&1.02&0&0\\
+Adaptive three &61&3&7&3.12&0.963&0.388\\
+Screened three &98&4&8&5.18&0.772&0.474\\
+Full bank &98&4&8&5.39&0.743&0.474\\
+Extra Trees &32&1.2&1.4&12.05&0.100&0.125\\
+Boosted trees &98&4&8&12.22&0.327&0.474\\
+Expert &31&10&18&1.63&6.131&1.664\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Wins are improved designs. CPU covers discovery,
+including rejected proposals and certification. Human authorship and
+prior pretraining are excluded. Rates are averaged within runs before
+aggregation. No-rule deployment yields zero.}
+\end{center}
+
+\clearpage
+\section{Why source yield overstated deployment value}
+Only six of the 98 patterns from full enumeration reached the selected
+site of any consumer. Four earned a saving. Of 14 verified changes, eight
+won, five failed the strict area test, and one lacked a clock path. The
+screened policy and all five boosted runs produced byte-identical rule
+lists to full enumeration. With a 32-action bank, this cheap screening
+baseline leaves little room for a learned search advantage.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{5}{c}{Training seed} & \\
+\cmidrule(lr){2-6}
+Feedback &11&23&37&53&71&Mean (\%)\\
+\midrule
+Success &0.315&0.086&0.315&0&0&0.143\\
+Pass/fail &0.315&0.086&0.282&0&0.196&0.176\\
+Structured &0&0.086&0&0&0.086&0.034\\
+Random &0.315&0&0.282&0&0.196&0.158\\
+\bottomrule
+\end{tabular}
+\captionof{table}{All-design area saving in percent. The same circuits
+recur across columns. A seed changes minibatch order only.}
+\end{center}
+
+The structured policy's only profitable transfer was one authored
+application on two seeds. It shrank a tiled arithmetic expression from
+58 to 49 cells. The policy never saved area on the 169 LLVM consumers.
+Its mean fell 0.109 percentage points below success-only training
+and 0.141 points below binary training. Enumerating all $2^5$
+paired sign flips gives descriptive two-sided $p$ values of 0.50 and
+0.25. The corresponding differences in useful patterns per discovery
+CPU second were $-0.016$ and $-0.043$. Neither contrast meets the
+predeclared superiority criterion. Five seeds cannot establish a general
+ranking. Equal weighting of 160 recorded consumer families also gave
+a lower structured mean (0.039\%) than success (0.162\%) or binary
+feedback (0.199\%).
+
+\lead{Removal and rerouting.}
+Removing the structured library from the combined expert pipeline
+left the same implementation decisions on all five runs. Removing it
+from the stand-alone policy reduced mean savings from 0.034\% to zero.
+For 24 designs specified before measurement we repeated routing with
+seeds 7 and 43. All 13 expert wins and all six full-bank wins in that
+subset remained wins on both repeats. The two structured wins on the
+same application also survived. These runs check placement sensitivity
+on the selected cases. They add no independent circuit families.
+
+\lead{Source coverage.}
+Two of four reserved LLVM file paths were missing at the pinned
+revision. Of 222 functions in the other files, six passed the grammar.
+No method improved one. The small confirmation slice does not support
+a broad out-of-repository claim.
+
+The disjoint-addition rule from Section~1 explains the entire difference
+between a zero and a three-win run for the success-only decoder.
+In seed 11 it improved two LLVM functions and one authored application.
+The same rule also reached four consumers that earned no credit.
+Its value depended on both match frequency and the cost of the original
+implementation.
+
+\clearpage
+\section{The value and cost of retaining a witness}
+For one parent let $J$ index all returned counterexamples and write
+$E_j$ for the set of actions contradicted by witness $j$. Given the
+binary outcomes, the smallest sufficient subset solves
+\begin{equation}
+ \min_{I\subseteq J}|I|
+ \quad\mbox{subject to}\quad
+ F\cup\bigcup_{j\in I}E_j=\bigcup_{j\in J}E_j .
+ \label{eq:cover}
+\end{equation}
+Every failed action belongs to its own witness set. Equality in
+(\ref{eq:cover}) therefore restores exactly the structured mask $N$.
+Since the successes are unchanged, the value of (\ref{eq:loss}) and
+its gradients agree for every parameter setting, including the
+all-eliminated case. This argument depends on a fixed action bank and
+a loss that uses the mask rather than raw input multiplicities.
+
+There are at most twelve offered witnesses per circuit. We enumerated
+subsets by increasing size. An independent implementation reconstructed
+every mask and tested that no subset of size one less sufficed. Such a
+test certifies minimality by monotonicity. Of 2,048 parents, 788 required
+one witness, 1,190 required two, and 70 required three. Together they
+retained 3,378 of 24,313 failing inputs (13.9\%). With the same query
+bitmaps and gzip encoding, records shrank from 58,221 to 40,832 bytes.
+This retrospective compression saves storage. It does not refund calls
+already made or reconstruct discarded counterexamples.
+
+\lead{What would pay for discovery?}
+Let $D$ be the CPU cost of label generation, preparation, fitting,
+ranking, verification of every trial and type certification. Let $\delta$
+be the median additional CPU time to reacquire an accepted choice instead
+of looking it up. The recovery count is
+\begin{equation}
+ K=\lceil D/\delta\rceil\quad(\delta>0).
+\end{equation}
+We gave a warm decoder the exact discovery parent and repeated its
+three proposals, checking they agreed with the frozen transcript. Seven
+blocks of twelve passes per profitable match alternated ordering against
+lookup. The same guard checks, design proofs and routing remain on both
+paths. Process startup, development and prior pretraining are excluded.
+
+The two structured runs with a hit saved 0.816 and 0.761 milliseconds
+of CPU per choice. They would need 20,186 and 20,352 such uses, or
+2,670 and 1,670 if fitting and labels were already paid for. The other
+three runs had no profitable hit to price. These counts are sensitive to
+timing noise and assume repeated demand. A structured deployment charged
+336.8 CPU seconds across the primary panel versus 335.0 for unchanged
+synthesis. We observed no overall CPU saving against that baseline.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Structured run & $D$ (s) & Full recovery & After fitting & Block range, full\\
+\midrule
+Seed 23 & 16.46 & 20,186 & 2,670 & 14,962--25,591\\
+Seed 71 & 15.48 & 20,352 & 1,670 & 1,424--24,691\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Uses needed to recover discovery CPU. The range substitutes
+the fastest and slowest observed block differences for the median. It
+is a sensitivity check, not a confidence interval.}
+\end{center}
+
+\clearpage
+\section{A separate test on procedural Verilog}
+The frozen reader accepted none of the 40 original RTL-OPT files at
+the selected repository revision \cite{rtlopt}. We subsequently tested
+a different way of matching a verified rule on all four members of the
+subtractor family. We chose this family and seed 71 after examining the
+sources and libraries. This is an engineering demonstration outside the
+matched study.
+
+The learned rule rewrites $(-x)-(-y)$ as $y-x$ modulo $2^w$. Set
+$x=b$ and $y=a$. Instead of requiring a syntactic match, the integration
+asks Yosys to prove that the original output equals the left side for
+every input. After proving the rule, it replaces the matched output bits
+and their fanout, including paths into the overflow flag. A fresh miter
+checks every emitted output against the unmodified module. We rerun
+the area and timing checks at the same three routing seeds.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Width & Original & Candidate & Eligibility at 50\,MHz & Decision\\
+\midrule
+4 & \multicolumn{2}{c}{No typed rule} & No candidate & Keep\\
+8 & 37 & 35 & Both meet & Replace\\
+16 & 68 & 68 & Both meet & Keep\\
+32 & 149 & 131 & Only candidate meets & Keep\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Occupied cells for the supplementary test. The decisions
+and cell counts held on all three seeds. A fixed expert rule gave the
+same results. The empty library made no changes.}
+\end{center}
+
+The 32-bit original achieved 44.4--48.5\,MHz, while the candidate reached
+121.1\,MHz. A timing repair would be valuable under a different objective.
+Our fixed-timing endpoint explicitly disallows that comparison. The
+eight-bit change is a 5.41\% saving with the overflow flag intact.
+
+The eight-bit source computes a borrow bit in a loop. The semantic
+matcher evaluates sixteen input pairs to discard unlikely candidates.
+A screen can never authorize replacement. A separate check quantifies
+over both primary inputs to establish the match. A regression test
+forces the emitted overflow bit low while leaving the difference output
+alone. The whole-module verifier rejects this mutant. This check would
+be lost if the optimization were validated only at the rewritten port.
+
+\section{Scope and prior work}
+Alive checks proposed peephole rules \cite{alive} and Ruler infers rules
+using equality saturation \cite{ruler}. ROVER explores verified mixed-precision
+datapath implementations \cite{rover}. Our typed word language is narrower.
+We measure whether feedback changes the value of a reusable library.
+Counterexample-guided neural synthesis \cite{cegns} uses formal reasoning
+to steer a model. Here witnesses are propagated across a fixed action
+bank during fitting. This differs from test-time training on a target
+RTL design \cite{alphartl}. The compiler runs without the model.
+
+\clearpage
+\section{Reproduction and limits}
+The \frozen{} contain the predeclared comparisons, source hashes,
+checkpoints, proposal traces and rule libraries. The \release{} includes
+the screen and confirmation data, all routed decisions and the source
+for the separate recheck. Python 3.12, PyTorch 2.15.0 and NumPy 2.5.5
+were used for learning on an ARM64 CPU. The hardware flow used Yosys
+0.70+219, nextpnr 0.11.1-79, Z3 4.15.5 and a cvc5 1.0.1 development build.
+The run ledger records both elapsed and CPU seconds. Identical jobs were
+shared and charged at full cost to each method. The 9,618 decision rows
+include placement repeats and ablations. They share 322 routing jobs
+and 62 distinct application proofs.
+
+The LLVM input functions are compiler tests lowered to hardware, with
+wrapping, straight-line semantics. We excluded overflow flags, memory,
+variable shifts and mixed-width operations. The main comparison has one
+external code repository and twelve authored applications. It estimates
+performance on this panel. It does not measure ASIC area, power, board
+timing or general RTL optimization. The generated training trees are
+deeper than many discovery expressions, and restrictions on the candidate
+bank matter. The comparison cannot isolate which distribution shift caused
+a missed transfer.
+
+The practical conclusion is to count the transformations that survive
+application and routing. On this panel a direct screen matched exhaustive
+search, and fixed rules did better. The structured feedback increased
+source yield, but the measured evidence does not justify choosing it for
+better downstream area per unit of compute.
+
+\begingroup
+\small
+\begin{thebibliography}{10}
+\raggedright
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{z3} L. de Moura and N. Bj{\o}rner.
+\href{https://www.microsoft.com/en-us/research/publication/z3-an-efficient-smt-solver/}{Z3: An Efficient SMT Solver}. TACAS, 2008.
+\bibitem{cvc5} H. Barbosa et al.
+\href{https://cs.stanford.edu/~preiner/publications/2022/BarbosaBBKLMMMN-TACAS22.pdf}{cvc5: A Versatile and Industrial-Strength SMT Solver}. TACAS, 2022.
+\bibitem{arx} AutoResearch-X contributors.
+\href{https://github.com/nazeeh111/AutoResearch-X/tree/d64a05fe8a214c96e08735ccff933433ff962baa/evidence/rtl}{RTL lookup-table experiment, original baseline checkpoint}. Software archive, revision \code{d64a05f}.
+\bibitem{trees} P. Geurts, D. Ernst and L. Wehenkel.
+\href{https://doi.org/10.1007/s10994-006-6226-1}{Extremely randomized trees}. Machine Learning, 63, 3--42, 2006.
+\bibitem{pnr} D. Shah et al. Yosys+nextpnr: an Open Source Framework from Verilog to Bitstream for Commercial FPGAs. \arx{1903.10407}, 2019.
+\bibitem{rtlopt} Y. Lu et al. A New Benchmark for the Appropriate Evaluation of RTL Code Optimization. \arx{2601.01765}, 2026. \href{https://github.com/hkust-zhiyao/RTL-OPT/tree/25e4bbe052f02fde7f34eb8c3e37a7656e7dce20}{Benchmark revision \code{25e4bbe}}.
+\bibitem{alive} N. P. Lopes, D. Menendez, S. Nagarakatte and J. Regehr.
+\href{https://doi.org/10.1145/2737924.2737965}{Provably Correct Peephole Optimizations with Alive}. PLDI, 2015.
+\bibitem{ruler} C. Nandi et al. Rewrite Rule Inference Using Equality Saturation. \arx{2108.10436}, 2021.
+\bibitem{rover} S. Coward, T. Drane and G. A. Constantinides.
+ROVER: RTL Optimization via Verified E-Graph Rewriting. \arx{2406.12421}, 2024.
+\bibitem{cegns} E. Polgreen, R. Abboud and D. Kroening.
+CounterExample Guided Neural Synthesis. \arx{2001.09245}, 2020.
+\bibitem{alphartl} P. Zhou et al.
+Alpha-RTL: Test-Time Training for RTL Hardware Optimization. \arx{2606.05253}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
