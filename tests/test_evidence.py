@@ -139,6 +139,25 @@ class DenseArithmetic(unittest.TestCase):
         self.assertGreater(product_proof(graph, spec), 2)
         if shutil.which("yices-smt2"):
             solve(text, "yices-smt2")
+        for wire in (-24, -1, True, 1, 0, 3.5):
+            bad = copy.deepcopy(graph)
+            bad["cells"].append(["SB_DFF", {}, dict(Q=wire, C=2, D=3)])
+            bad["cells"][0][2]["D"] = wire
+            for check_net in (formula, product_proof):
+                with (
+                    self.subTest(wire=wire, reader=check_net),
+                    self.assertRaisesRegex(ValueError, "wire"),
+                ):
+                    check_net(bad, spec)
+        # A valid wire carrying an extra delay must also fail the actual proof.
+        delayed = copy.deepcopy(graph)
+        delayed["cells"].append(["SB_DFF", {}, dict(Q=70, C=2, D=3)])
+        delayed["cells"][0][2]["D"] = 70
+        with self.assertRaisesRegex(ValueError, "mismatch"):
+            product_proof(delayed, spec)
+        if shutil.which("yices-smt2"):
+            with self.assertRaisesRegex(ValueError, "sat"):
+                solve(formula(delayed, spec), "yices-smt2")
         graph["cells"][-1][2]["D"] = 30
         with self.assertRaisesRegex(ValueError, "mismatch"):
             product_proof(graph, spec)
@@ -211,7 +230,13 @@ class SiteEvidence(unittest.TestCase):
         wrong["bindings"] = {"x": "a", "y": "b"}
         wrong["replacement"] = ["or", "a", "b"]
         tampered = {**after, "outputs": {"out": wrong["replacement"]}}
-        self.assertEqual(solve([site(d, wrong, tampered)])[0], ["sat"])
+        with self.assertRaisesRegex(ValueError, "structural"):
+            site(d, wrong, tampered)
+        wrong["bindings"] = {"x": ["or", "a", "b"], "y": 0}
+        wrong["replacement"] = ["or", ["or", "a", "b"], 0]
+        equivalent = {**after, "outputs": {"out": wrong["replacement"]}}
+        with self.assertRaisesRegex(ValueError, "structural"):
+            site(d, wrong, equivalent)
         guard = copy.deepcopy(p)
         guard["rule"]["when"] = [["eq", "x", "y"]]
         self.assertEqual(solve([site(d, guard, after)])[0], ["sat"])
@@ -221,3 +246,35 @@ class SiteEvidence(unittest.TestCase):
             site(d, p, {**after, "outputs": {"other": "b"}})
         with self.assertRaisesRegex(ValueError, "path"):
             site(d, {**p, "path": [-1]}, after)
+
+
+class Coverage(unittest.TestCase):
+    def test_rows_and_proof_references(self):
+        from scripts.check_mapped import verify_ledger
+
+        row = dict(
+            design="test",
+            policy="p",
+            route_seed="19",
+            rule="r",
+            proof="id",
+            trial_route="a",
+            status="accept",
+        )
+        record = dict(original={"name": "test"}, proposal={"rule": {"name": "r"}}, status="proved")
+        matches = {"test": {"records": {"p": {"step": "id", "rule": "r", "status": "proved"}}}}
+
+        def verify(rows, proofs):
+            verify_ledger(rows, {"test"}, {"p"}, set(), matches, proofs)
+
+        valid = {"id": record}
+        verify([row], valid)
+        for rows, steps in [
+            ([], valid),
+            ([row, row], valid),
+            ([{**row, "proof": ""}], valid),
+            ([row], {}),
+            ([row], {**valid, "unused": record}),
+        ]:
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                verify(rows, steps)

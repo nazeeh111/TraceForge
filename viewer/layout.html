@@ -14,15 +14,16 @@
 <body>
 <header><div class="wrap row">
   <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M1 7h5l4 5M1 21h5l4-5M7 5c3 5 3 13 0 18C15 23 20 20 24 14C20 8 15 5 7 5ZM24 14h4"/><path d="M4 5c3 5 3 13 0 18"/></svg>TraceForge <span class="context">iCE40 HX8K · 50 MHz</span></div>
-  <nav><a href="https://github.com/nazeeh111/TraceForge/blob/main/output/pdf/datapath-rewrites.pdf" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/nazeeh111/TraceForge/tree/5530874528ccd858f325f7e8307dbaf9094e7956" target="_blank" rel="noopener">Evidence ↗</a></nav>
+  <nav><a href="https://github.com/nazeeh111/TraceForge/blob/main/output/pdf/datapath-rewrites.pdf" target="_blank" rel="noopener">Paper ↗</a><a id="archive" href="https://github.com/nazeeh111/TraceForge/tree/5530874528ccd858f325f7e8307dbaf9094e7956" target="_blank" rel="noopener">Evidence ↗</a></nav>
 </div></header>
 <main class="wrap">
 <div class="title row">
   <div><h1>Rewrite transfer</h1>
   <p id="finding">Structured feedback found more rules, but pass/fail feedback saved more area</p></div>
   <div class="field"><label for="scope">Consumer designs</label><select id="scope">
-    <option value="all">All designs</option><option value="llvm">LLVM functions</option>
-    <option value="apps">Authored applications</option><option value="confirmation">Post-freeze subset</option>
+    <optgroup label="Original study"><option value="all">Primary panel</option><option value="llvm">LLVM functions</option>
+    <option value="apps">Authored applications</option><option value="confirmation">Post-freeze subset</option></optgroup>
+    <optgroup label="Witness selection"><option value="followup">New families</option></optgroup>
   </select></div>
 </div>
 <noscript>Enable JavaScript to compare the measured results. All data is embedded in this file.</noscript>
@@ -52,7 +53,7 @@
   <div class="controls">
     <div class="field"><label for="policy">Rule library</label><select id="policy"></select></div>
     <div class="field"><label for="seed">Fit seed</label><select id="seed"></select></div>
-    <div class="field"><label for="status">Decision</label><select id="status"><option value="">All decisions</option><option value="accept">Replaced</option><option value="kept">Kept</option><option value="area">No area gain</option><option value="unmeasured">Missing timing</option><option value="unchanged">No rewrite</option></select></div>
+    <div class="field"><label for="status">Decision</label><select id="status"><option value="">All decisions</option><option value="accept">Replaced</option><option value="kept">Kept</option><option value="area">No area gain</option><option value="unmeasured">Missing timing</option><option value="timing">Timing missed</option><option value="unchanged">No rewrite</option></select></div>
     <div class="field"><label for="query">Circuit</label><input id="query" type="search" autocomplete="off" placeholder="Search by name"></div>
   </div>
   <p id="runNote" aria-live="polite"></p>
@@ -67,7 +68,8 @@
 </section>
 <footer><p>Frozen results · Route seed 19 · Cells include registered inputs and outputs. Open a circuit to inspect its proof and any repeat routes.</p>
 <details><summary>Scope and interpretation</summary>
-<p>The primary panel contains 169 word functions lowered from LLVM compiler tests and 12 authored applications. Only six eligible functions were opened after the freeze. The primary Verilog reader accepted none of the 40 separate RTL-OPT originals. The later procedural subtractor experiment is outside this panel.</p>
+<p>The primary panel contains 169 word functions lowered from LLVM compiler tests and 12 authored applications. Only six eligible functions were opened after the freeze. The primary Verilog reader accepted none of the 40 separate RTL-OPT originals. The procedural subtractor pilot is separate.</p>
+<p>The new families come from a second frozen comparison with five matched feedback variants. It uses 128 distinct functions from 140 newly opened files in the same LLVM repository. The panels stay separate. The original placement seed is 19. Each panel also has two more placements on 24 designs.</p>
 <p>All designs contribute to the average. A missed match, failed proof, missing path, area tie or failure to meet 50 MHz earns zero. The compiler selected one candidate per design before routing. CPU costs reflect measurements on a shared ARM64 machine.</p></details>
 <details><summary>Sources and font license</summary><p>Source data and code are included in the linked evaluation archive. LLVM-derived expressions retain their Apache-2.0 WITH LLVM-exception terms. Geist and Geist Mono are embedded under the SIL Open Font License.</p><pre>@@NOTICE@@</pre></details></footer>
 </main>

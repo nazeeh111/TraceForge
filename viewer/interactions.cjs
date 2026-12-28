@@ -80,6 +80,30 @@ for(const opt of [...el("policy").options]){
  assert.equal(d.querySelectorAll("tbody tr").length,10);
  assert.ok(!/NaN|undefined/.test(text("runNote")));
 }
-assert.deepEqual(errors,[]);
+change("scope","followup");
+assert.equal(d.querySelectorAll("#bars button").length,5);
+assert.equal(el("policy").value,"uniform");
+assert.ok(text("scopeInfo").includes("128 designs"));
+assert.match(text("runNote"),/of 128 improved/);
+assert.ok(text("stats").includes("34.2"));
+assert.ok(!text("stats").includes("NaN"));
+for(const key of ["witness","random","success","binary","uniform"]){
+  click('[data-key="'+key+'"]');
+  assert.equal(el("policy").value,key);
+}
+change("policy","expert+uniform");
+assert.match(text("runNote"),/of 128 improved/);
+for(const opt of [...el("policy").options]){
+  change("policy",opt.value);
+  if(!el("seed").disabled)for(const seed of [11,23,37,53,71])change("seed",seed);
+  assert.equal(d.querySelectorAll("tbody tr").length,10);
+}
+change("policy","uniform");
+assert.equal(d.querySelector('#bars [aria-pressed="true"]').dataset.key,"uniform");
+change("scope","all");
+assert.equal(d.querySelectorAll("#bars button").length,4);
+assert.equal(el("policy").value,"success");
+assert.equal(el("policy").querySelector('[value="uniform"]'),null);
+assert.equal(errors.length,0);
 w.close();
-console.log("DOM checks passed. Covered bit toggles, metrics, 42 runs, 4 subsets, filters, sort, paging, proof detail and CSV generation.");
+console.log("DOM checks passed. Covered bit toggles, metrics, 42 primary and 52 follow-up runs across five views, filters, sort, paging, proof detail and CSV generation.");

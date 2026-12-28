@@ -1,18 +1,20 @@
 "use strict";
 const ARMS = ["success","binary","witness","random"];
-const LABEL = {success:"Success only", binary:"Pass/fail", witness:"Structured", random:"Random inputs",
+const armsFor = db => db.second ? [...ARMS,"uniform"] : ARMS;
+const LABEL = {success:"Success only", binary:"Pass/fail", witness:"First witness", random:"Random input", uniform:"Random witness",
   expert:"Expert rules",full:"Full enumeration",cheap:"Cheapest three",simulate:"Screened three",
   cegis:"Adaptive three",unfitted:"Unfitted decoder",forest:"Extra Trees",boost:"Boosted trees",
-  "expert+witness":"Expert + structured",empty:"No rules"};
+  "expert+witness":"Expert + first witness","expert+uniform":"Expert + random witness",empty:"No rules"};
 const DESCRIPTIONS = {success:"Learn only from successful choices",binary:"Penalize the proposals that failed",
-  witness:"Use each counterexample to rule out other wrong answers",random:"Test other choices on one random legal input per failure"};
+  uniform:"Draw one random legal disagreement per failed choice and rule out all choices it contradicts",
+  witness:"Use the first legal disagreement to rule out other wrong answers",random:"Test other choices on one random legal input per failure"};
 const SEEDS = [11,23,37,53,71];
 const mean = xs => xs.reduce((a,b)=>a+b,0)/xs.length;
 const num = (v,k=0)=>v===null?"—":v.toFixed(k);
 const matches = (c,scope) => scope==="all" || c.kind===scope || c.panel===scope;
 const escaped = x => String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
-const keepReason = {accept:"Replaced",unchanged:"No rewrite",area:"No area gain",unmeasured:"Missing timing",timing:"Timing missed"};
-const FITS = new Set([...ARMS,"forest","boost","expert+witness"]);
+const keepReason = {accept:"Replaced",unchanged:"No rewrite",area:"No area gain",unmeasured:"Missing timing",timing:"Timing missed",uncertain:"Proof uncertain"};
+const FITS = new Set([...ARMS,"uniform","forest","boost","expert+witness","expert+uniform"]);
 const idFor = (arm,seed) => FITS.has(arm)?arm+"-"+seed:arm;
 const gain = (before,after,status) => status==="accept"?100*(before-after)/before:0;
 
@@ -41,8 +43,8 @@ function probe(a,b,masked){
   return {a,b,t,overlap,add:(a+t)&255,union:a|t};
 }
 function audit(db){
-  for(const group of ["all","llvm","apps","confirmation"]){
-    for(const arm of [...ARMS,"forest","boost","expert+witness"]){
+  for(const group of Object.keys(db.expected)){
+    for(const arm of Object.keys(db.expected[group])){
       const s=score(db,arm,group);
       const expected=db.expected[group][arm];
       if([s.source,s.rate,s.gain].some((x,i)=>!Number.isFinite(x)||Math.abs(x-expected[i])>1e-8))
@@ -52,28 +54,38 @@ function audit(db){
   return true;
 }
 
-function start(db){
+function start(datasets){
+  let db=datasets.primary;
   const el=id=>document.getElementById(id);
   const opts=keys=>keys.map(k=>'<option value="'+k+'">'+escaped(LABEL[k]||String(k))+'</option>').join("");
   const scope=el("scope"),metric=el("metric"),policy=el("policy"),seed=el("seed"),filter=el("status"),q=el("query");
   let active="witness",a=173,b=85,masked=true,page=0,order="pct",descending=true,visible=[];
   const size=10;
-  policy.innerHTML=opts(Object.keys(LABEL));
-  policy.value="success";
+  const cohort = () => scope.value==="followup"?"all":scope.value;
+  function selectPanel(){
+    const other=scope.value==="followup";
+    db=other?datasets.followup:datasets.primary;
+    policy.innerHTML=opts(Object.keys(LABEL).filter(k=>idFor(k,11) in db.runs));
+    policy.value=other?"uniform":"success";
+    active=other?"uniform":"witness";
+    el("archive").href=db.archive;
+    q.value="";filter.value="";
+  }
+  selectPanel();
   seed.innerHTML=opts(SEEDS);
-  for(const option of scope.options) option.textContent+=" ("+db.cases.filter(c=>matches(c,option.value)).length+")";
+  for(const option of scope.options) option.textContent+=" ("+(option.value==="followup"?datasets.followup.cases.length:db.cases.filter(c=>matches(c,option.value)).length)+")";
 
   function comparison(){
-    const all=ARMS.map(key=>({key,...score(db,key,scope.value)}));
+    const all=armsFor(db).map(key=>({key,...score(db,key,cohort())}));
     const s=all.find(o=>o.key===active),m=metric.value;
     const format=(k,v)=>num(v,k==="source"?1:3)+(k==="gain"?"%":"");
     const amounts=[["Mean area saved",format("gain",s.gain)],["Proved source rules",num(s.source,1)],
                    ["Useful rules / CPU s",num(s.rate,3)],["Discovery CPU",num(s.cost,2)+" s"]];
     el("arm").textContent=LABEL[active]+(active==="witness"?" feedback":"");
     el("scopeInfo").textContent=s.n+" designs · Mean of five matched fits";
-    el("finding").textContent=scope.value==="confirmation"?"No method improved any of the six additional functions":
-      "Structured feedback found more source rules, but pass/fail saved more area";
-    if(scope.value==="apps")el("finding").textContent="Structured feedback improved one authored application on two of five seeds";
+    el("finding").textContent=db.second?"No decoder saved area on the new families. One expert rule did.":scope.value==="confirmation"?"No method improved any of the six additional functions":
+      "First witnesses yielded more rules. Pass/fail saved more area.";
+    if(scope.value==="apps")el("finding").textContent="First witnesses improved one authored application on two of five seeds";
     el("stats").innerHTML=amounts.map(([label,value])=>'<div class="stat"><span>'+label+'</span><strong>'+value+'</strong></div>').join("");
     const max=Math.max(...all.map(r=>r[m]));
     const interval=[.01,.025,.05,.1,.25,.5,1,2,5,10,20].find(n=>n*4>max);
@@ -125,7 +137,7 @@ function start(db){
       if(x){x.remove();seed.value="11";}
     }
     const tag=idFor(policy.value,seed.value);
-    const all=records(db,tag,scope.value);
+    const all=records(db,tag,cohort());
     const wins=all.filter(r=>r.status==="accept").length;
     const amount=mean(all.map(r=>r.pct));
     el("runNote").textContent=wins+" of "+all.length+" improved · "+num(amount,3)+"% mean area saved · "+num(db.budget[tag][1],2)+" discovery CPU s";
@@ -185,7 +197,7 @@ function start(db){
     active=button.dataset.key;policy.value=active;comparison();resetPage();
     el("bars").querySelector('[data-key="'+active+'"]').focus({preventScroll:true});
   });
-  scope.onchange=()=>{comparison();resetPage();};metric.onchange=comparison;
+  scope.onchange=()=>{if((scope.value==="followup")!==db.second)selectPanel();comparison();resetPage();};metric.onchange=comparison;
   el("bits").onclick=e=>{
     const k=e.target.closest("[data-word]");if(!k)return;
     const i=Number(k.dataset.index),word=k.dataset.word;
@@ -197,7 +209,7 @@ function start(db){
   el("direct").onclick=()=>{masked=false;drawBits();};
   el("reset").onclick=()=>{a=173;b=85;masked=true;drawBits();};
   el("next").onclick=()=>{page++;display();};el("prev").onclick=()=>{page--;display();};
-  policy.onchange=()=>{if(ARMS.includes(policy.value)){active=policy.value;comparison();}resetPage();};
+  policy.onchange=()=>{if(armsFor(db).includes(policy.value)){active=policy.value;comparison();}resetPage();};
   seed.onchange=filter.onchange=q.oninput=resetPage;
   el("rows").onclick=e=>{const b=e.target.closest("[data-case]");if(b)showCase(Number(b.dataset.case));};
   document.querySelectorAll("th button").forEach(btn=>btn.onclick=()=>{
@@ -208,7 +220,7 @@ function start(db){
     const body=["policy,design,route_seed,status,before_cells,candidate_cells,saved_cells,gain_pct,cpu_s",
       ...visible.map(r=>[idFor(policy.value,seed.value),r.name,19,r.status,r.before,r.after,r.cells,r.pct.toFixed(10),r.cpu].join(","))];
     const file=URL.createObjectURL(new Blob([body.join("\r\n")+"\r\n"],{type:"text/csv"}));
-    const a=document.createElement("a");a.href=file;a.download="traceforge-"+idFor(policy.value,seed.value)+".csv";a.click();
+    const a=document.createElement("a");a.href=file;a.download="traceforge-"+scope.value+"-"+idFor(policy.value,seed.value)+".csv";a.click();
     setTimeout(()=>URL.revokeObjectURL(file),1000);
   };
   comparison();drawBits();display();
@@ -217,7 +229,7 @@ function start(db){
 if(typeof document!=="undefined"){
   try{
     const db=JSON.parse(document.getElementById("measurements").textContent);
-    audit(db);
+    audit(db.primary);audit(db.followup);
     start(db);
   }catch(err){
     document.getElementById("finding").textContent="This report could not verify its data. Reopen the original release file.";

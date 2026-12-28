@@ -76,7 +76,7 @@ def build(out, bundle, archive=None):
         if shutil.which("pdfinfo"):
             info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
             receipt["pages"] = int(re.search(r"Pages:\s+(\d+)", info)[1])
-            require(receipt["pages"] == 9, "unexpected pagination")
+            require(receipt["pages"] == 13, "unexpected pagination")
         (out / "paper.json").write_text(json.dumps(receipt, indent=2) + "\n")
         print(receipt)
 

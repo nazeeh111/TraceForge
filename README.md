@@ -1,6 +1,6 @@
 # TraceForge
 
-TraceForge turns a model's suggested replacement expression into a typed, reusable circuit rule. It rebuilds the proof from the caller's source, checks the rule at each use, proves the emitted Verilog and compares routed area at a common clock. Once the library exists, deployment runs without a model.
+TraceForge turns a model's suggested replacement expression into a typed, reusable circuit rule. It rebuilds the proof from the caller's source, checks the rule at each use, proves the emitted Verilog and compares routed area at a common clock. Deployment uses no model inference.
 
 **One rule transferred from a five-bit discovery problem to an eight-bit LLVM circuit.** The compiler replaced a carry chain with bitwise OR, saving 7 of 33 routed logic cells at 50 MHz. All 65,536 input pairs remained legal. The gain held on three placement seeds.
 
@@ -8,7 +8,7 @@ TraceForge turns a model's suggested replacement expression into a typed, reusab
 
 ## Replay the learned rewrite
 
-Use Python 3.11 or newer. Put Z3, Yosys, nextpnr-ice40, Icarus Verilog (iverilog and vvp) and yices-sat on PATH. The compiler has no third-party Python dependencies. The last three executables support the separate acceptance test.
+Use Python 3.11 or newer. Put Z3, Yosys and nextpnr-ice40 on PATH. Add iverilog, vvp and yices-sat for the independent acceptance test. The compiler has no third-party Python dependencies. A wheel and the complete repository archive are available in [the release](https://github.com/nazeeh111/TraceForge/releases/tag/v0.1.0).
 
 ```sh
 git clone https://github.com/nazeeh111/TraceForge.git
@@ -43,7 +43,17 @@ These are paired five-seed means. All four arms start from the same 70,656-param
 * The two structured runs with profitable matches would require about **20,000 repeated profitable uses** to recover up-front CPU against a warm model given the original source task. The other three had no observed profitable demand. This is a conditional estimate. It excludes any price for FPGA area. [Timing samples](results/recovery.json)
 * Given the pass/fail masks, [3,378 selected refutations](docs/trajectories.md) out of 24,313 reconstruct every structured training mask exactly. This retrospective compression leaves collection costs unchanged.
 
-The held-out panel contains 169 straight-line functions lowered from one LLVM repository and 12 authored applications. Only six eligible functions were opened after the freeze. None improved. The primary reader accepted zero of 40 additional RTL-OPT originals. A [separate Yosys experiment](integration/PLAN.md) on four native subtractors after the screen saved two cells on the eight-bit module and kept the other three. This small domain and five training seeds limit generalization.
+The primary panel contains 169 straight-line functions lowered from one LLVM repository and 12 authored applications. Only six eligible functions were opened after the freeze. None improved. The primary reader accepted zero of 40 additional RTL-OPT originals. A [separate Yosys experiment](integration/PLAN.md) on four native subtractors after the screen saved two cells on the eight-bit module and kept the other three. This small domain and five training seeds limit generalization.
+
+## Does a different counterexample help?
+
+The first failing input often exposed the same mistake across many actions. We [reserved a second test](followup/PLAN.md), sampled one actual failure uniformly per rejected query and repeated all four original controls. In the 32-action bank the number of wrong choices left unchallenged fell from **1,286 to one**. A control that sampled any legal input left three. These counts measure training information.
+
+The [second study](followup/README.md) kept 128 new LLVM circuit families separate from the first 181 designs. Across 25 matched decoder runs, 76 proposed changes passed logical verification. Sixty-six failed the strict area test and ten lacked timing measurements. **None saved area.** One expert transformation improved a masked subtraction from 14 to 6 cells on all three placements. Its source pattern was excluded from discovery because the earlier screen contained plain subtraction outputs. The fixed expert library could supply this identity directly.
+
+**How much could better ranking buy?** We [exhausted every allowed one-step rewrite](diagnostics/README.md), including alternatives that the full-bank policy passed over. An independent reader reconstructed 629 site proposals, checked 577 concrete guard violations and proved all 52 applicable changes. Picking the best routed choice for each design could save at most 0.474% on the primary panel and zero on the new families. The full-bank baseline attained both bounds. This limit depends on the discovery sources, action bank, matching rules and physical objective.
+
+[Both panels](viewer/README.md) can be explored offline. The [site checker](scripts/check_steps.py) independently reconstructed all 79 distinct applied transformations. An additional [post-synthesis audit](docs/mapped.md) proved all 230 registered primary implementations against their input specifications.
 
 ## Optimize another design
 

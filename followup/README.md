@@ -8,11 +8,17 @@ After the first study, we asked whether the first counterexample systematically 
 * **Random input**, called `random`, samples any legal input per failed query, even if the failed action happens to be correct there. The original binary failures remain negative. The two other controls use only successes or pass/fail feedback.
 * The matched follow-up charged every arm for preparing the common masks. Over 25 decoder fits we drew the same inputs to each minibatch within a seed. The 20 repeated control checkpoints, recorded losses, discovery choices and libraries matched the originals exactly. Independent checks reconstructed all 24,313 new draws. The search logs retain all 1,188 proposals per decoder.
 
+## What transferred?
+
+Across 25 matched decoder runs there were 76 proved attempts on the main placements. Sixty-six failed the strict area test, and ten had no usable clock measurement. All five feedback conditions tied at zero on both useful patterns per CPU second and all-design area. No profitable decoder match was available for a recovery timing estimate. The 15 original designs with no clock path remain in the denominator. Full enumeration and both tree-based methods also yielded zero.
+
+Only a fixed expert rule improved [and_sub](https://github.com/llvm/llvm-project/blob/b2a99071d764f2f65aa5b4e0bac0e7fae0b8ba47/llvm/test/Transforms/InstCombine/and-sub-combine.ll#L4). Its operands are `a & 15` and `a & 3`. The latter's set bits form a subset of the former's, so no borrow occurs. Replacing subtraction with XOR saved 8 of 14 cells on seeds 19, 7 and 43, worth 0.446% averaged across 128 designs. Adding each first-witness or random-witness library to the expert library gave the same gain. The original split excluded plain subtraction roots from discovery because three authored applications have such status outputs. The fixed expert library had no discovery-source restriction. This difference matters when interpreting the gap.
+
 ## How much do witnesses tell the learner?
 
 The [retrospective diagnostic](../results/feedback-diagnostic.json) independently evaluated all 32 actions at every legal row of every training circuit. These extra labels were excluded from training. A wrong survivor is an incorrect action that the feedback never ruled out. There were 64,834 wrong circuit–action pairs. First witnesses left 1,286 of them, random legal examples left three and the [random witness treatment](results/mask-audit.json) left one. A policy still has to discover rules that match consumers and save physical resources.
 
-The full training action bank lacks a correct answer on 1,470 of 2,048 parents. The first witness mask left 547 such parents with a penalty that favors only wrong actions. Random legal examples left three such parents, random disagreements left one. If all actions fail, the common objective assigns zero penalty on that row. The paper derives the expected survivor count from overlaps of the disagreement sets. The mean under repeated sampling is conditional on the existing queries and circuit bank.
+The full training action bank lacks a correct answer on 1,470 of 2,048 parents. The first witness mask left 547 such parents with a penalty that favors only wrong actions. Random legal examples left three such parents, random disagreements left one. The penalty vanishes when feedback rules out every action, or when it rules out none. A parent with no correct answer can still receive a nonzero penalty if the mask is incomplete. The paper derives the expected survivor count from overlaps of the disagreement sets. The mean under repeated sampling is conditional on the existing queries and circuit bank.
 
 ## Source and evidence boundary
 

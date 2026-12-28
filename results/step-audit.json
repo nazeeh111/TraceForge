@@ -1,11 +1,13 @@
 {
   "primary": {
+    "decisions": 9618,
     "steps": 62,
     "guarded": 26,
     "multi_output": 12,
     "queries_sha256": "fc838755f56ac0750e3552c8337f69c6d5746420bbaa4e14dd162edfbca8b9aa"
   },
   "followup": {
+    "decisions": 9152,
     "steps": 17,
     "guarded": 8,
     "multi_output": 0,

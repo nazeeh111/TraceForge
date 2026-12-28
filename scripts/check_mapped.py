@@ -36,6 +36,110 @@ def read(p):
     return json.loads(Path(p).read_bytes())
 
 
+REPEATED = set(
+    """
+app_layer_mix app_capacity app_tile_cost app_auction app_pixel_merge app_counter_step
+app_distance app_window app_pulse app_threshold app_priority app_backlog
+llvm_sub_test6 llvm_sub_test45 llvm_sub_test46 llvm_sub_and_test llvm_sub_or_test
+llvm_add_add_and_xor llvm_sub_test8 llvm_add_test5 llvm_add_test6 llvm_mul_combine_shl
+llvm_xor_test19 llvm_and_test34
+""".split()
+)
+
+
+def verify_ledger(rows, names, tags, repeats, matches, steps):
+    """Associate every measured decision with its unique caller, placement and selected step."""
+    needed = {
+        (tag, name, seed)
+        for tag in tags
+        for name in names
+        for seed in (("19", "7", "43") if name in repeats else ("19",))
+    }
+    proofs = set()
+    for row in rows:
+        n, t, s = row["design"], row["policy"], row["route_seed"]
+        check((t, n, s) in needed, "unexpected or duplicate decision")
+        needed.remove((t, n, s))
+        hit = matches[n]["records"][t]
+        ident = hit.get("step", "")
+        check(
+            row["proof"] == ident
+            and bool(row["trial_route"]) == (hit["status"] == "proved")
+            and row["rule"] == hit.get("rule", ""),
+            "wrong decision association",
+        )
+        if ident:
+            check(ident in steps, "missing step")
+            st = steps[ident]
+            check(
+                st["original"]["name"] == n
+                and st["proposal"]["rule"]["name"] == row["rule"]
+                and st["status"] == hit["status"] == "proved",
+                "unrelated step",
+            )
+            proofs.add(ident)
+        else:
+            check(row["status"] == hit["status"] == "unchanged", "missing proposal")
+    check(not needed, "missing decisions")
+    check(proofs == steps.keys(), "unreferenced proof")
+
+
+def ledger(root, designs, steps):
+    followup = root != Path(".")
+    lock = root / "results/frozen.json"
+    freeze = sha(lock.read_bytes())
+    if followup:
+        p = root / "data/panel.json"
+        panel = read(p)
+        tags = read(lock)["policies"]
+        repeats = set(panel["repeats"])
+        check(
+            repeats == set(list(designs)[:24]) and panel["frozen"] == freeze, "wrong test tranche"
+        )
+        freeze = digest([freeze, sha(p.read_bytes())])
+    else:
+        tags = [
+            "empty",
+            *read(lock)["tags"],
+            *[f"expert+witness-{s}" for s in (11, 23, 37, 53, 71)],
+        ]
+        repeats = REPEATED
+    check(
+        len(set(tags)) == len(tags) == (52 if followup else 42)
+        and len(repeats) == 24
+        and repeats <= designs.keys(),
+        "bad policy or placement inventory",
+    )
+    matches = {}
+    snapshots = {k: sha((root / "proofs/steps" / (k + ".json")).read_bytes()) for k in steps}
+    for name, design in designs.items():
+        rec = read(root / "results/matches" / (name + ".json"))
+        check(
+            rec.pop("seal") == digest(rec)
+            and rec["freeze"] == freeze
+            and rec["design"] == digest(design)
+            and set(rec["records"]) == set(tags),
+            "wrong site table",
+        )
+        matches[name] = rec
+        for hit in rec["records"].values():
+            if hit.get("step"):
+                check(snapshots[hit["step"]] == hit["proof_sha256"], "different proof bytes")
+    for k, rec in steps.items():
+        check(
+            rec["seal"] == digest({n: v for n, v in rec.items() if n != "seal"})
+            and rec["freeze"] == freeze
+            and k == digest([freeze, rec["original"], rec["proposal"]])
+            and rec["original"] == designs[rec["original"]["name"]],
+            "step identity mismatch",
+        )
+    with gzip.open(root / "results/designs.csv.gz", "rt") as stream:
+        rows = list(csv.DictReader(stream))
+    verify_ledger(rows, designs, tags, repeats, matches, steps)
+    check(len(rows) == (9152 if followup else 9618), "incorrect decision count")
+    return rows
+
+
 def references():
     """Tie measured harness hashes to independent benchmark rows, including rejected changes."""
     refs = {}
@@ -65,14 +169,13 @@ def references():
         binding = (ref, digest(d), route["flow"]["versions"]["yosys"])
         check(jobs.setdefault(key, binding) == binding, "harness serves different interfaces")
 
-    with gzip.open("results/designs.csv.gz", "rt") as stream:
-        for row in csv.DictReader(stream):
-            ref = refs[row["design"]]
-            bind(row, "base_route", ref, ref)
-            if row["trial_route"]:
-                st = steps[row["proof"]]
-                check(st["original"] == ref, "different consumer")
-                bind(row, "trial_route", st["changed"], ref)
+    for row in ledger(Path("."), refs, steps):
+        ref = refs[row["design"]]
+        bind(row, "base_route", ref, ref)
+        if row["trial_route"]:
+            st = steps[row["proof"]]
+            check(st["original"] == ref, "different consumer")
+            bind(row, "trial_route", st["changed"], ref)
     check(seen == routes.keys() and len(jobs) == 230 and len(refs) == 181, "incomplete inventory")
     return jobs
 
@@ -104,7 +207,19 @@ def lut(truth, inputs):
     return values[0]
 
 
+def validate_wires(net):
+    # Yosys numbers real wires from 2. The constants are one-character strings.
+    def valid(n):
+        return (type(n) is int and n >= 2) or (type(n) is str and n in {"0", "1"})
+
+    for p in net["ports"].values():
+        check(all(map(valid, p["bits"])), "invalid port wire")
+    for _, _, pins in net["cells"]:
+        check(all(map(valid, pins.values())), "invalid primitive wire")
+
+
 def formula(net, ref):
+    validate_wires(net)
     w = ref["width"]
     lines = ["(set-logic QF_BV)"]
     inputs = {}
@@ -270,6 +385,7 @@ def product_proof(net, ref):
     First call formula() to check all ports, clocks, primitives and the dependency graph.
     Canonical diagram equality is then sufficient, with no unproved internal cutpoints.
     """
+    validate_wires(net)
     check(dense_product(ref) and len(ref["inputs"]) <= 2, "outside the product subproblem")
     b = Diagram()
     w = ref["width"]
@@ -292,6 +408,13 @@ def product_proof(net, ref):
             out = {"SB_DFF": "Q", "SB_CARRY": "CO", "SB_LUT4": "O"}[kind]
             drivers[pins[out]] = (kind, config, pins)
 
+    # Allocate a separate namespace for arbitrary initial flip-flop values.
+    # Raw net identifiers never select variables in the decision diagram.
+    initial = {
+        q: 6 * w + i
+        for i, q in enumerate(sorted(n for n, (k, _, _) in drivers.items() if k == "SB_DFF"))
+    }
+
     @cache
     def signal(wire, tick):
         if wire in ("0", "1"):
@@ -304,7 +427,7 @@ def product_proof(net, ref):
         kind, config, pins = drivers[wire]
         if kind == "SB_DFF":
             if tick == 0:
-                return b.node(6 * w + wire, 0, 1)
+                return b.node(initial[wire], 0, 1)
             return signal(pins["D"], tick - 1)
         if kind == "SB_CARRY":
             x, y, c = [signal(pins[k], tick) for k in ("I0", "I1", "CI")]

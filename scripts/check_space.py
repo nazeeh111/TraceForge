@@ -12,23 +12,9 @@ from statistics import fmean
 
 from scripts.analyze_feedback import BANK, cost, truths
 from scripts.audit import check, close, key, read, score, sealed
-from scripts.check_steps import bind, site, solve
+from scripts.check_steps import bind, norm, site, solutions, solve
 
 HERE = Path("diagnostics")
-COMMUTES = {"add", "and", "or", "mul", "xor"}
-
-
-def norm(t, w):
-    if not isinstance(t, list):
-        return t
-    op = t[0]
-    terms = [norm(x, w) for x in t[1:]]
-    if op == "sub" and terms[0] == 0:
-        return ["neg", terms[1]]
-    if op == "xor" and 2**w - 1 in terms:
-        terms.remove(2**w - 1)
-        return ["not", terms[0]]
-    return [op, *terms]
 
 
 def walk(t, path=()):
@@ -36,26 +22,6 @@ def walk(t, path=()):
         yield path, t
         for i, x in enumerate(t[1:], 1):
             yield from walk(x, (*path, i))
-
-
-def solutions(pattern, subject, bound):
-    """Backtrack on pairs of arguments at the current node, preserving repeated variables."""
-    if isinstance(pattern, str):
-        if pattern not in bound or bound[pattern] == subject:
-            yield {**bound, pattern: subject}
-        return
-    if type(pattern) is int:
-        if subject == pattern:
-            yield bound
-        return
-    if not isinstance(subject, list) or pattern[0] != subject[0]:
-        return
-    args = subject[1:]
-    for order in [args, args[::-1]] if pattern[0] in COMMUTES else [args]:
-        partial = [bound]
-        for term, actual in zip(pattern[1:], order, strict=True):
-            partial = [new for d in partial for new in solutions(term, actual, d)]
-        yield from partial
 
 
 def possibilities(d, library):

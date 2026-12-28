@@ -46,15 +46,21 @@ def stringify(t):
     return "(" + (" " + symbol + " ").join(terms) + ")"
 
 
-def payload():
+STUDY = "https://github.com/nazeeh111/TraceForge/blob/3889a167ae0d78312546825791457553c1f38035/"
+
+
+def payload(second=False):
+    base = Path("followup" if second else ".")
+    link = STUDY if second else ROOT
+    groups = ["panel"] if second else ["screen", "confirmation"]
     cases = []
     ids = {}
-    for group in ("screen", "confirmation"):
-        source = read("data/" + group + ".json")
+    for group in groups:
+        source = read(base / ("data/" + group + ".json"))
         for r in source["rows"]:
             d = r["design"]
             ids[d["name"]] = len(cases)
-            url = ROOT + "data/" + group + ".json"
+            url = link + "data/" + group + ".json"
             if r["origin"] == "llvm/llvm-project":
                 url = (
                     "https://github.com/llvm/llvm-project/blob/"
@@ -76,7 +82,7 @@ def payload():
                 )
             )
     steps = {}
-    for p in Path("proofs/steps").glob("*.json"):
+    for p in (base / "proofs/steps").glob("*.json"):
         cert = read(p)
         key = p.stem[:12]
         assert key not in steps and cert["status"] == "proved"
@@ -84,7 +90,7 @@ def payload():
         rule = m["rule"]
         steps[key] = dict(
             rule=rule["name"],
-            url=ROOT + str(p),
+            url=link + str(p),
             expression=stringify(rule["lhs"]) + " → " + stringify(rule["rhs"]),
             guard=" and ".join(map(stringify, rule["when"])) or "All inputs",
             mapping=[k + " = " + stringify(t) for k, t in m["bindings"].items()],
@@ -97,7 +103,7 @@ def payload():
             ],
         )
     runs = defaultdict(list)
-    with gzip.open("results/designs.csv.gz", "rt") as f:
+    with gzip.open(base / "results/designs.csv.gz", "rt") as f:
         for r in csv.DictReader(f):
 
             def num(k):
@@ -118,12 +124,17 @@ def payload():
                     int(r["inapplicable"]),
                 ]
             )
-    assert len(cases) == 181 and len(runs) == 42 and all(len(rs) == 229 for rs in runs.values())
+    n, methods = (128, 52) if second else (181, 42)
+    assert (
+        len(cases) == n and len(runs) == methods and all(len(rs) == n + 48 for rs in runs.values())
+    )
     budget = {}
-    for r in csv.DictReader(Path("results/summary.csv").open()):
-        if r["group"] == "all":
+    for r in csv.DictReader((base / "results/summary.csv").open()):
+        if second or r["group"] == "all":
             budget[r["policy"]] = [int(r["source_rules"]), float(r["discovery_cpu_s"])]
-    controls = read("results/analysis.json")
+    controls = read(base / "results/analysis.json")
+    if second:
+        controls = {"all": {"arms": controls["means"]}}
     compare = {
         g: {
             k: [r["source_rules"], r["useful_per_cpu_s"], r["mean_pct"]]
@@ -132,7 +143,16 @@ def payload():
         for g, v in controls.items()
         if "arms" in v
     }
-    return dict(cases=cases, steps=steps, runs=runs, budget=budget, expected=compare)
+    assert runs.keys() == budget.keys()
+    return dict(
+        cases=cases,
+        steps=steps,
+        runs=runs,
+        budget=budget,
+        expected=compare,
+        second=second,
+        archive=link.rstrip("/").replace("/blob/", "/tree/"),
+    )
 
 
 def render():
@@ -149,7 +169,10 @@ def render():
         "SCRIPT": (OUT / "viewer.js").read_text(),
         "NOTICE": html.escape(Path("notices/Geist-OFL.txt").read_text()),
         "DATA": json.dumps(
-            payload(), separators=(",", ":"), sort_keys=True, allow_nan=False
+            {"primary": payload(), "followup": payload(True)},
+            separators=(",", ":"),
+            sort_keys=True,
+            allow_nan=False,
         ).replace("<", "\\u003c"),
     }
     for k, t in values.items():

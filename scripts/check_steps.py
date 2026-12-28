@@ -12,11 +12,47 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
-from scripts.check_mapped import check, digest, read, word
+from scripts.check_mapped import check, digest, ledger, read, word
 from scripts.check_rules import obligation
 
 PRIMARY = Path(".")
 SUPPLEMENT = Path("followup")
+
+
+COMMUTES = {"add", "and", "or", "mul", "xor"}
+
+
+def norm(t, w):
+    if not isinstance(t, list):
+        return t
+    op = t[0]
+    terms = [norm(x, w) for x in t[1:]]
+    if op == "sub" and terms[0] == 0:
+        return ["neg", terms[1]]
+    if op == "xor" and 2**w - 1 in terms:
+        terms.remove(2**w - 1)
+        return ["not", terms[0]]
+    return [op, *terms]
+
+
+def solutions(pattern, subject, bound):
+    """Backtrack on pairs of arguments at the current node, preserving repeated variables."""
+    if isinstance(pattern, str):
+        if pattern not in bound or bound[pattern] == subject:
+            yield {**bound, pattern: subject}
+        return
+    if type(pattern) is int:
+        if subject == pattern:
+            yield bound
+        return
+    if not isinstance(subject, list) or pattern[0] != subject[0]:
+        return
+    args = subject[1:]
+    for order in [args, args[::-1]] if pattern[0] in COMMUTES else [args]:
+        partial = [bound]
+        for term, actual in zip(pattern[1:], order, strict=True):
+            partial = [new for d in partial for new in solutions(term, actual, d)]
+        yield from partial
 
 
 def names(x):
@@ -66,8 +102,15 @@ def site(before, proposal, after):
     new = bind(r["rhs"], params)
     check(new == proposal["replacement"], "replacement is not the rule instance")
     replacement, subtree = update(outputs[port], proposal["path"], new)
+    check(
+        any(
+            digest(binding) == digest(params)
+            for binding in solutions(norm(r["lhs"], w), norm(subtree, w), {})
+        ),
+        "binding cannot be obtained by structural matching",
+    )
     expected = {**before, "outputs": {**outputs, port: replacement}}
-    check(expected == after, "unrelated change or interface mismatch")
+    check(digest(expected) == digest(after), "unrelated change or interface mismatch")
     check(digest(expected) != digest(before), "trivial replacement")
 
     def term(t):
@@ -115,7 +158,9 @@ def audit(root, panels):
         for path in (directory / "rules").glob("*.json"):
             for r in read(path):
                 check(libraries.setdefault(r["name"], r) == r, "conflicting definitions")
-    counts = Counter()
+    steps = {p.stem: read(p) for p in (root / "proofs/steps").glob("*.json")}
+    decisions = ledger(root, designs, steps)
+    counts = Counter(decisions=len(decisions))
     sha = hashlib.sha256()
     for p in sorted((root / "proofs/steps").glob("*.json")):
         receipt = read(p)

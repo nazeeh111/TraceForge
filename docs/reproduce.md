@@ -24,7 +24,10 @@ A wheel install also works. The scripts and data are in the checkout. The wheel 
 python -I scripts/audit.py
 python -I scripts/check_corpus.py
 python -I scripts/check_feedback.py
-python -I scripts/check_rules.py rules/*.json --sources proofs/rules
+python -I scripts/check_rules.py rules/*.json followup/rules/*.json --sources proofs/rules
+python -m scripts.check_steps
+python -m scripts.check_costs
+python -m scripts.check_space
 python -m study.freeze
 ```
 
@@ -32,6 +35,7 @@ python -m study.freeze
 * The split checker independently normalizes renamed inputs, commutative operand order, complements, unary negation and width changes. It checks the actual output trees as well as the recorded origins. The paper's count of 160 consumer families groups multi-output applications by case. The checker's distinct output trees are a separate leakage test.
 * The feedback checker represents all 1,024 assignments as bits of Python integers. A ripple-carry adder and other bitwise circuits independently evaluate all queries, verify first refutations and prove minimum witness set sizes by checking smaller subsets.
 * The cvc5 rule checker constructs fresh formulas from expressions. It checks two distinct inputs satisfy each guard and looks for a violation on any admissible assignment. Expect 130 source rules and 780 typed variants, with duplicates across libraries counted once.
+* A separate cvc5 checker verifies the actual match, every precondition and the complete output transformation on all 62 primary and 17 follow-up steps. It gets the caller from the original cohort and computes the replacement from the serialized binding. The independent cost checker reconstructs recovery estimates from hits and timing blocks. Policies with no successful use receive no estimated payback.
 * The freeze check hashes the training inputs, scripts, weights, proposals, rule libraries and proof data. It excludes the confirmation set that was opened later. The confirmation set records the freeze it followed.
 
 ### Optional LLVM source verification
@@ -94,4 +98,4 @@ python -m study.rebuild search
 
 [Paired estimates](../results/analysis.json) average per-seed ratios over five matched runs. The main endpoint is the mean percentage cell saving with every non-win counted as zero. The recovery comparison divides total discovery CPU by the median positive CPU saved per profitable reuse, rounded up. It gives a warm decoder the discovery task directly. This generous baseline omits model startup. Both paths still pay verification and routing. The [timing samples](../results/recovery.json) include per-block variation. Repeated placements and shared proof jobs are charged in full to each consumer. Summing policy totals would overstate actual machine time.
 
-Read the [data transfer contract](trajectories.md) before using the train-only trajectories. The [paper](../paper/README.md) and [offline report](../viewer/README.md) have separate build instructions.
+The [exhaustive diagnostic](../diagnostics/README.md) verifies the measured limit of single-step selection. Its extra candidates, proofs and 22 route jobs are separate from the comparison budgets. The [second experiment](../followup/README.md) describes the randomized disagreement treatment, new freeze and 128 prospective cases. Its 9,152 decisions and costs are reported separately. The [primary replay records](../results/reproduction) also retain the pre-refit freeze hash and times. Read the [data transfer contract](trajectories.md) before using the train-only trajectories. The [paper](../paper/README.md) and [offline report](../viewer/README.md) have separate build instructions.

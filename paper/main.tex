@@ -40,10 +40,14 @@ to all contradicted actions yielded 36.4 proved source rules per run,
 versus 27.8 from successful examples and 28.2 from binary feedback.
 The advantage disappeared in deployment. Across 181 bounded designs,
 mean routed logic-cell reductions at 50\,MHz were 0.034\%, 0.143\% and
-0.176\%, respectively. Fixed expert rules saved 1.664\%.
-A separate verifier reproduced the structured labels from the binary
-outcomes and just 3,378 of 24,313 failing inputs. A rule can be correct yet have few matches, and a match can leave
-area unchanged after routing.
+0.176\%, respectively. Useful patterns per discovery CPU second were
+0.025, 0.041 and 0.068. Fixed expert rules saved 1.664\%.
+With pass/fail labels, 3,378 of 24,313 counterexamples reconstructed
+the entire structured mask. Sampling a random disagreement per failure
+reduced uncontradicted wrong actions from 1,286 to one. We tested
+this change on 128 new families. None of 25 decoder runs saved area.
+An exhaustive audit found that no ranking in the fixed one-step search
+space could have saved area there.
 \end{abstract}
 
 \section{One rule, two circuits}
@@ -77,8 +81,8 @@ rewrite to two unrestricted operands fails already at $x=y=1$, where
 the sum is two and the union is one. That pair is a counterexample to
 the unrestricted rule.
 
-This example was selected after scoring. The counterexample-trained
-decoder missed that rule on all five seeds. We ask how often such transfers
+We selected this example after scoring. Training on the first
+counterexample missed this rule on all five seeds. We ask how often such transfers
 occur when every design, including every miss, contributes to the mean.
 The unit of scientific interest is a rule that earns a verified saving on
 another design per CPU second spent finding rules.
@@ -195,9 +199,9 @@ two to five straight-line instructions and one result, all at the same
 8-, 16- or 32-bit width. Multiplication needs a constant operand.
 Expected optimization outputs play no role in the extraction.
 
-The author inspected the first consumer sources during importer
-development. Their results are held out of fitting. Only the later slice
-was unseen by the author. We froze checkpoints, rules and search records
+The first consumer sources were inspected during importer development.
+They were held out of fitting. The six additional functions were opened
+after the primary freeze. We froze checkpoints, rules and search records
 before applying any library to consumers.
 
 \clearpage
@@ -452,9 +456,196 @@ Seed 71 & 15.48 & 20,352 & 1,670 & 1,424--24,691\\
 \bottomrule
 \end{tabular}
 \captionof{table}{Uses needed to recover discovery CPU. The range substitutes
-the fastest and slowest observed block differences for the median. It
-is a sensitivity check, not a confidence interval.}
+the fastest and slowest observed block differences for the median. This
+range describes sensitivity to measured runtime variation.}
 \end{center}
+
+\clearpage
+\section{How much does witness choice reveal?}
+A returned counterexample is one of many possible inputs. Does the
+choice matter even when the number of calls and the set of failed
+queries are fixed? Jha and Seshia study how counterexample choice
+affects synthesis power \cite{choice}. Here we can measure its effect
+on a finite training signal exactly.
+
+\lead{Retrospective audit.}
+We exhausted the full action bank on the fitting data after the primary
+experiment. Of 2,048 parents, 1,470 have no correct action. The loss can
+still prefer one wrong answer over another when some actions survive.
+For example, a penalty that rejects 31 wrong actions puts pressure on
+the sole survivor even if it is also wrong. The last column below counts
+parents where the penalty favors only incorrect actions. When all 32
+are ruled out, the penalty is zero.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Feedback & Wrong survivors & Exact masks & Only wrong choices favored\\
+\midrule
+Success &64,834&0&0\\
+Pass/fail &40,521&0&1,470\\
+First counterexample &1,286&1,240&547\\
+Uniform legal input &3&2,045&3\\
+Uniform counterexample &1&2,047&1\\
+\bottomrule
+\end{tabular}
+\captionof{table}{A survivor is an action outside the negative mask.
+Exact masks exclude every wrong action and no correct one. The last two
+columns count parents. The last row is the new intervention below.}
+\end{center}
+
+\lead{Expected survivors.}
+Let $U$ be the legal input set for a parent and $B_a\subseteq U$ the
+inputs refuting action $a$. For each failed query $j\in F$ draw one
+point independently from a nonempty set $D_j$. A wrong, unqueried
+action survives exactly when all the draws miss $B_a$. Thus the expected
+number of wrong survivors for that parent is
+\begin{equation}
+ \mathbb{E}R =
+ \sum_{a\notin F,\ B_a\ne\varnothing}
+ \prod_{j\in F} \frac{|D_j\setminus B_a|}{|D_j|}.
+ \label{eq:survivors}
+\end{equation}
+Linearity of expectation allows different survivors to be correlated.
+Summing over parents gives 2.005 for $D_j=U$ and 1.865 for $D_j=B_j$.
+Both expectations condition on the original queries.
+
+The first-in-order procedure repeatedly returned the same small inputs.
+Of 24,313 failures, 20,606 had $x=0$ and 8,037 had $x=y=0$. Such
+points can expose little about competing actions. The calculation above
+predicts label completeness, without predicting downstream circuit area.
+These extra exhaustive labels were never used for fitting.
+
+
+\lead{What the bank permits.}
+Only 106 of 396 discovery circuits have a correct replacement in the
+bank. Just 98 have one below the search cost of the source. A correct
+answer can still have the same cost. A highly informative witness also
+cannot create a useful expression that lies outside the bank. For this
+reason we examine source yield and physical reuse separately.
+
+\clearpage
+\section{A second frozen comparison}
+After the primary analysis, we
+\href{https://github.com/nazeeh111/TraceForge/tree/26c146a32713e9155d4d2e3b3f8ba6cf55b4977e/followup}{reserved 140 additional LLVM files}
+by name and revision. We added one treatment, drawing a uniformly
+random legal disagreement for each failed action. The verifier enumerates
+the same input pairs and chooses one violating row per failure, with
+independent draws across failures. This is feasible for five-bit pairs.
+It would be costly for much larger domains.
+
+The new run used the same queries, training schedule, three proposals,
+five matched seeds and six target types. All five conditions paid for
+the common label preparation, including random draws. An independent
+reader rebuilt the sampled inputs and the resulting mask. The 20
+control refits reproduced the original checkpoints, training losses
+and ranked proposal logs byte for byte. We
+\href{https://github.com/nazeeh111/TraceForge/tree/75be1210f67c0fef2b180a2522024581f51de0e1/followup}{froze all 25 policies}
+before fetching the reserved source files.
+
+\lead{New families.}
+Of 5,402 functions, 340 met the grammar. We excluded 50 with previously
+seen output families and 87 duplicates. We ranked the remaining 203
+by the digest of the normalized expression and took the first 128.
+These comprise 113 InstCombine and 15 InstSimplify functions. Each is
+a separate family. We repeated placement for the first 24. The test
+shares the same upstream repository as the primary panel.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Feedback & Source & CPU s & Applied & Won & Area (\%)\\
+\midrule
+Success &27.8&17.71&2.6&0&0\\
+Pass/fail &28.2&17.11&2.6&0&0\\
+First counterexample &36.4&18.05&3.0&0&0\\
+Uniform legal input &31.2&18.40&4.0&0&0\\
+Uniform counterexample &34.2&17.81&3.0&0&0\\
+\midrule
+Full bank &98&5.39&7&0&0\\
+Expert &31&1.63&8&1&0.446\\
+\bottomrule
+\end{tabular}
+\captionof{table}{New panel only. Applied counts selected, verified changes
+before the physical gate. CPU seconds include discovery. The two fixed
+controls reuse their original cost. The five decoder rows are refit means.}
+\end{center}
+
+\lead{No profitable decoder transfer.}
+The 25 runs made 76 verified proposals. Of these, 66 failed the area
+test and ten lacked a clock measurement. All differences in the paired
+useful-rule rates and mean savings were zero. No decoder had a profitable
+use on which to base a recovery estimate. Fifteen of 128 original designs
+had no measurable path and remained in the denominator.
+
+Only the expert library and its combinations improved a circuit. The
+eight-bit LLVM function
+\href{https://github.com/llvm/llvm-project/blob/b2a99071d764f2f65aa5b4e0bac0e7fae0b8ba47/llvm/test/Transforms/InstCombine/and-sub-combine.ll\#L4}{\code{and\_sub}}
+subtracts $a\mathbin{\&}3$ from $a\mathbin{\&}15$. Every set bit in the
+subtrahend is set in the minuend, so XOR suffices. This saved eight of
+fourteen cells on all three placements. Adding either counterexample
+library left the expert gain unchanged on every seed. A key asymmetry
+is that the expert supplied an identity whose source pattern the family
+split excluded from discovery. The next section tests whether another
+choice among eligible rules could have closed that gap.
+
+\clearpage
+\section{Could a different ranking have won?}
+The full-bank baseline still makes two choices. It keeps one cheapest
+replacement per discovery program and one matched site per consumer.
+After both studies we removed these two restrictions to bound the room
+for a better ranking. We retained the original training boundary, type
+checks, strictly cheaper source requirement, syntactic matcher, one-step
+limit and main placement seed.
+
+Let $V_i$ contain every implementation of design $i$ that can be produced
+under these restrictions. Include the original as an option of gain zero.
+Write $g_i(v)$ for percentage area saved after the timing and proof gates.
+A selector with prior knowledge of all routed outcomes could achieve
+\begin{equation}
+ G^\star=\frac{1}{n}\sum_{i=1}^n
+ \max\bigl(\{0\}\cup\{g_i(v):v\in V_i\}\bigr).
+\end{equation}
+Each allowed policy chooses at most one member per design, so its mean
+cannot exceed $G^\star$. The selector in this calculation sees the answers.
+It is a retrospective diagnostic.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Stage & Primary & New families\\
+\midrule
+Consumer designs &181&128\\
+Designs with a syntactic match &93&46\\
+Distinct site and binding proposals &447&182\\
+Guard refuted by a legal input &411&166\\
+Applicable and verified proposals &36&16\\
+Designs with a verified proposal &14&7\\
+Designs with a profitable proposal &8&0\\
+Best mean reduction $G^\star$ &0.474\%&0\%\\
+\bottomrule
+\end{tabular}
+\captionof{table}{All proposals from 102 eligible source--action pairs.
+Several proposals can modify a single design. Counts of designs and
+proposals have separate denominators.}
+\end{center}
+
+The \href{https://github.com/nazeeh111/TraceForge/tree/e43b796d625d8a75d875afd21e27ddf53582cda8/diagnostics}{exhaustive audit}
+rechecked 612 typed instances and added 22 distinct routes. A separate
+reader regenerated the bindings, validated all 577 guard counterexamples
+and proved all 52 applicable steps. The full-bank policy had already
+attained each design's best saving. A better ranking could help a decoder
+on the primary panel. It could earn no saving on the new families.
+
+Why could the expert win? Three earlier applications have a status
+output of the form $x-y$. Family separation excluded that root from
+discovery under every guard, including bit containment. The expert
+could supply this identity directly. The bound thus depends on the
+split and the action bank. A different source generator, matcher or
+multi-step optimizer could change it.
 
 \clearpage
 \section{A separate test on procedural Verilog}
@@ -466,8 +657,8 @@ sources and libraries. This is an engineering demonstration outside the
 matched study.
 
 The learned rule rewrites $(-x)-(-y)$ as $y-x$ modulo $2^w$. Set
-$x=b$ and $y=a$. Instead of requiring a syntactic match, the integration
-asks Yosys to prove that the original output equals the left side for
+$x=b$ and $y=a$. The integration uses semantic matching.
+It asks Yosys to prove that the original output equals the left side for
 every input. After proving the rule, it replaces the matched output bits
 and their fanout, including paths into the overflow flag. A fresh miter
 checks every emitted output against the unmodified module. We rerun
@@ -510,8 +701,69 @@ datapath implementations \cite{rover}. Our typed word language is narrower.
 We measure whether feedback changes the value of a reusable library.
 Counterexample-guided neural synthesis \cite{cegns} uses formal reasoning
 to steer a model. Here witnesses are propagated across a fixed action
-bank during fitting. This differs from test-time training on a target
-RTL design \cite{alphartl}. The compiler runs without the model.
+bank during fitting. Test-time training on a target RTL design
+\cite{alphartl} addresses another setting. Our compiler runs without a model.
+
+\clearpage
+\section{Checking the implementation after synthesis}
+The two word-level proofs and the Verilog comparison precede physical
+mapping. We added a separate audit of the synthesized primary designs.
+Its trusted input is the word specification of the original consumer.
+The checker uses a graph of lookup tables, carries and flip-flops
+regenerated from each measured harness. It imports no compiler code.
+For each changed graph it reads the original consumer independently
+of the proposed replacement.
+
+\lead{A two-edge property.}
+Write $q$ for arbitrary initial state and $i_0,i_1$ for the words
+present at two consecutive rising edges. Let $T$ advance all flip-flops
+at once, $O$ read the final output ports, and $f$ be the combinational
+specification. We allow arbitrary input changes $i_2$ after the second
+edge. The obligation on the entire output tuple is
+\begin{equation}
+ \forall q,i_0,i_1,i_2,\qquad
+ O\bigl(T(T(q,i_0),i_1),i_2\bigr)=f(i_0).
+\end{equation}
+The first edge captures the sample. The second captures the result.
+Independent later inputs expose register bypasses. The unrestricted
+initial state prevents a stale register from passing by coincidence.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Implementation & Count & Primitive & Count\\
+\midrule
+Original &181& Four-input lookup table &8,109\\
+Distinct proposed &49& Flip-flop &11,677\\
+Total &230& Carry &1,976\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Independent mapping audit. Counts include candidates
+rejected at the physical gate. Primitive totals across designs have no
+role in the reported area metric.}
+\end{center}
+
+A lookup table selects the configuration bit indexed by its four inputs.
+A carry outputs the majority of three inputs. A flip-flop copies its data
+input at the next active edge. We used these definitions and a separate
+word evaluator to construct discrepancy queries. Yices proved 224
+implementations. We checked six dense constant multipliers with reduced
+ordered binary decision diagrams \cite{bdd}, comparing canonical nodes
+for corresponding output bits. For one subtraction we used the bijective
+change of variables $(u,v)\mapsto(u,u+v)$ modulo $2^w$. The inverse
+subtracts $u$ from the second word. Every assignment is represented.
+
+All 230 passed. The checker rejected mutations of a lookup table, port
+order and pipeline delay. This verifies the mapped graph. Placement,
+physical configuration and board operation are outside this proof.
+
+\lead{Rechecking the original routes.}
+The mapping audit is separate from a repeat of all 322 physical jobs.
+That repeat found 309 jobs meeting the target, one missing it and
+twelve with no measurable path. An implementation may occur at several
+seeds. The counts here include trials, whereas the main summary uses
+one decision per source design and method.
 
 \clearpage
 \section{Reproduction and limits}
@@ -524,14 +776,17 @@ were used for learning on an ARM64 CPU. The hardware flow used Yosys
 The run ledger records both elapsed and CPU seconds. Identical jobs were
 shared and charged at full cost to each method. The 9,618 decision rows
 include placement repeats and ablations. They share 322 routing jobs
-and 62 distinct application proofs.
+and 62 distinct application proofs. The \href{https://github.com/nazeeh111/TraceForge/tree/3889a167ae0d78312546825791457553c1f38035/followup}{second archive} contains 9,152
+decisions, 194 route measurements and 17 application proofs. A repeat of all 322 primary routes
+reproduced the same outcomes. One multiplier required a longer timeout
+on its third attempt and again missed 50\,MHz.
 
 The LLVM input functions are compiler tests lowered to hardware, with
 wrapping, straight-line semantics. We excluded overflow flags, memory,
 variable shifts and mixed-width operations. The main comparison has one
-external code repository and twelve authored applications. It estimates
-performance on this panel. It does not measure ASIC area, power, board
-timing or general RTL optimization. The generated training trees are
+external code repository and twelve authored applications. These
+measurements concern this FPGA flow. ASIC area, power, board timing
+and general RTL optimization remain open. The generated training trees are
 deeper than many discovery expressions, and restrictions on the candidate
 bank matter. The comparison cannot isolate which distribution shift caused
 a missed transfer.
@@ -539,14 +794,14 @@ a missed transfer.
 The practical conclusion is to count the transformations that survive
 application and routing. On this panel a direct screen matched exhaustive
 search, and fixed rules did better. The structured feedback increased
-source yield, but the measured evidence does not justify choosing it for
-better downstream area per unit of compute.
+source yield, but these data do not support choosing the first witness
+for better downstream area per unit of compute.
 
 \begingroup
-\small
-\begin{thebibliography}{10}
+\fontsize{9.4}{11.3}\selectfont
+\begin{thebibliography}{13}
 \raggedright
-\setlength{\itemsep}{2pt}
+\setlength{\itemsep}{1pt}
 \setlength{\parskip}{0pt}
 \bibitem{z3} L. de Moura and N. Bj{\o}rner.
 \href{https://www.microsoft.com/en-us/research/publication/z3-an-efficient-smt-solver/}{Z3: An Efficient SMT Solver}. TACAS, 2008.
@@ -565,6 +820,8 @@ better downstream area per unit of compute.
 ROVER: RTL Optimization via Verified E-Graph Rewriting. \arx{2406.12421}, 2024.
 \bibitem{cegns} E. Polgreen, R. Abboud and D. Kroening.
 CounterExample Guided Neural Synthesis. \arx{2001.09245}, 2020.
+\bibitem{choice} S. Jha and S. A. Seshia. Are There Good Mistakes? A Theoretical Analysis of CEGIS. \arx{1407.5397}, 2014.
+\bibitem{bdd} R. E. Bryant. \href{https://www.cs.cmu.edu/~bryant/pubdir/ieeetc86.pdf}{Graph-Based Algorithms for Boolean Function Manipulation}. IEEE Transactions on Computers, C-35(8), 677--691, 1986.
 \bibitem{alphartl} P. Zhou et al.
 Alpha-RTL: Test-Time Training for RTL Hardware Optimization. \arx{2606.05253}, 2026.
 \end{thebibliography}
