@@ -1,0 +1,85 @@
+{
+  "freeze": "2ce216880f8b9f3693b9dfa10387dc535e5b2f326ff92d49e09f5cf661615d52",
+  "original": {
+    "name": "llvm_or_test21",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a"
+    ],
+    "outputs": {
+      "out": [
+        "or",
+        [
+          "and",
+          "a",
+          1
+        ],
+        [
+          "and",
+          [
+            "add",
+            "a",
+            2
+          ],
+          4294967294
+        ]
+      ]
+    },
+    "legal": []
+  },
+  "proposal": {
+    "rule": {
+      "name": "r591bdc88e074f4a12_u5_u32",
+      "width": 32,
+      "signed": false,
+      "overflow": "wrap",
+      "lhs": [
+        "add",
+        "x",
+        "y"
+      ],
+      "rhs": [
+        "xor",
+        "x",
+        "y"
+      ],
+      "when": [
+        [
+          "eq",
+          [
+            "and",
+            "x",
+            "y"
+          ],
+          0
+        ]
+      ]
+    },
+    "port": "out",
+    "path": [
+      2,
+      1
+    ],
+    "bindings": {
+      "x": "a",
+      "y": 2
+    },
+    "replacement": [
+      "xor",
+      "a",
+      2
+    ],
+    "priority": 3
+  },
+  "status": "inapplicable",
+  "violation": {
+    "a": 2
+  },
+  "cost": {
+    "cpu_s": 0.052352,
+    "wall_s": 1.0968698
+  },
+  "seal": "a7b10d7a031a8e5131e23e664b27bc90b692284280ede1e7e3d9d4e168e3c604"
+}

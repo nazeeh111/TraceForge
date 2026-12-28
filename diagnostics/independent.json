@@ -1,0 +1,17 @@
+{
+  "typed_candidates": 612,
+  "primary": {
+    "designs": 181,
+    "inapplicable": 411,
+    "proved": 36,
+    "possible_wins": 8,
+    "mean_upper_pct": 0.47407571052627867
+  },
+  "followup": {
+    "designs": 128,
+    "inapplicable": 166,
+    "proved": 16,
+    "possible_wins": 0,
+    "mean_upper_pct": 0.0
+  }
+}

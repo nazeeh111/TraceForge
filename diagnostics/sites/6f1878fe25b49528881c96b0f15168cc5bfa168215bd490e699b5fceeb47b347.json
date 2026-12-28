@@ -1,0 +1,80 @@
+{
+  "freeze": "2ce216880f8b9f3693b9dfa10387dc535e5b2f326ff92d49e09f5cf661615d52",
+  "original": {
+    "name": "llvm_or_mul_no_common_bits_const_op",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a"
+    ],
+    "outputs": {
+      "out": [
+        "or",
+        [
+          "mul",
+          [
+            "and",
+            "a",
+            7
+          ],
+          24
+        ],
+        [
+          "and",
+          "a",
+          7
+        ]
+      ]
+    },
+    "legal": []
+  },
+  "proposal": {
+    "rule": {
+      "name": "r2c4ecc7017c0a2a0_u5_u32",
+      "width": 32,
+      "signed": false,
+      "overflow": "wrap",
+      "lhs": [
+        "mul",
+        "x",
+        "y"
+      ],
+      "rhs": "x",
+      "when": [
+        [
+          "eq",
+          "y",
+          1
+        ]
+      ]
+    },
+    "port": "out",
+    "path": [
+      1
+    ],
+    "bindings": {
+      "x": [
+        "and",
+        "a",
+        7
+      ],
+      "y": 24
+    },
+    "replacement": [
+      "and",
+      "a",
+      7
+    ],
+    "priority": 12
+  },
+  "status": "inapplicable",
+  "violation": {
+    "a": 0
+  },
+  "cost": {
+    "cpu_s": 0.060166,
+    "wall_s": 3.5357426
+  },
+  "seal": "b80b3c6ea90bf4d02fa59ee13881ae66edfe24d0b8c2774a320e24d842efcd0c"
+}

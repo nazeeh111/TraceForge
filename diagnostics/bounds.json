@@ -1,0 +1,45 @@
+{
+  "frozen": "2ce216880f8b9f3693b9dfa10387dc535e5b2f326ff92d49e09f5cf661615d52",
+  "study": "40fa8cea768f60550f60c862ccf2718a70c5dfc5649ae21884f6efa63c97499a",
+  "source_choices": 102,
+  "instances": 612,
+  "cvc5": {
+    "count": 714,
+    "obligations_sha256": "76df3a70b0e56cf726600cad53f3f36fd8d65833b0aa941c1828ed66b4cdb621"
+  },
+  "subtraction_excluded_by": [
+    "app_counter_step",
+    "app_pulse",
+    "app_priority"
+  ],
+  "primary": {
+    "counts": {
+      "inapplicable": 411,
+      "matched_designs": 93,
+      "applicable_designs": 14,
+      "profitable_designs": 8,
+      "proved": 36,
+      "designs": 181,
+      "candidate_implementations": 36,
+      "new_routes": 15,
+      "no_clock": 14
+    },
+    "upper_mean_pct": 0.47407571052627867,
+    "no_worse_than_full_bank": true
+  },
+  "followup": {
+    "counts": {
+      "matched_designs": 46,
+      "applicable_designs": 7,
+      "profitable_designs": 0,
+      "inapplicable": 166,
+      "proved": 16,
+      "designs": 128,
+      "candidate_implementations": 16,
+      "new_routes": 7,
+      "no_clock": 16
+    },
+    "upper_mean_pct": 0.0,
+    "no_worse_than_full_bank": true
+  }
+}

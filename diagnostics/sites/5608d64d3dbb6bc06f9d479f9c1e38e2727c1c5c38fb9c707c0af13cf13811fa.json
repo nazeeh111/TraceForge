@@ -1,0 +1,81 @@
+{
+  "freeze": "2ce216880f8b9f3693b9dfa10387dc535e5b2f326ff92d49e09f5cf661615d52",
+  "original": {
+    "name": "llvm_f028_add_and_xor_negative_addc",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a"
+    ],
+    "outputs": {
+      "out": [
+        "xor",
+        [
+          "and",
+          [
+            "add",
+            "a",
+            4294967294
+          ],
+          255
+        ],
+        255
+      ]
+    },
+    "legal": []
+  },
+  "proposal": {
+    "rule": {
+      "name": "r591bdc88e074f4a12_u5_u32",
+      "width": 32,
+      "signed": false,
+      "overflow": "wrap",
+      "lhs": [
+        "add",
+        "x",
+        "y"
+      ],
+      "rhs": [
+        "xor",
+        "x",
+        "y"
+      ],
+      "when": [
+        [
+          "eq",
+          [
+            "and",
+            "x",
+            "y"
+          ],
+          0
+        ]
+      ]
+    },
+    "port": "out",
+    "path": [
+      1,
+      1
+    ],
+    "bindings": {
+      "y": "a",
+      "x": 4294967294
+    },
+    "replacement": [
+      "xor",
+      4294967294,
+      "a"
+    ],
+    "priority": 3
+  },
+  "status": "inapplicable",
+  "violation": {
+    "a": 4294967294
+  },
+  "cost": {
+    "cpu_s": 0.055423,
+    "wall_s": 1.4143573
+  },
+  "seal": "6a367844f3980574a40d890d783aab238750b65da938b9a8ccbaf919857656d6"
+}

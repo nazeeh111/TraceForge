@@ -1,0 +1,82 @@
+{
+  "freeze": "2ce216880f8b9f3693b9dfa10387dc535e5b2f326ff92d49e09f5cf661615d52",
+  "original": {
+    "name": "llvm_add_xor_sign_bit",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a"
+    ],
+    "outputs": {
+      "out": [
+        "add",
+        [
+          "xor",
+          "a",
+          2147483648
+        ],
+        42
+      ]
+    },
+    "legal": []
+  },
+  "proposal": {
+    "rule": {
+      "name": "r591bdc88e074f4a12_u5_u32",
+      "width": 32,
+      "signed": false,
+      "overflow": "wrap",
+      "lhs": [
+        "add",
+        "x",
+        "y"
+      ],
+      "rhs": [
+        "xor",
+        "x",
+        "y"
+      ],
+      "when": [
+        [
+          "eq",
+          [
+            "and",
+            "x",
+            "y"
+          ],
+          0
+        ]
+      ]
+    },
+    "port": "out",
+    "path": [],
+    "bindings": {
+      "y": [
+        "xor",
+        "a",
+        2147483648
+      ],
+      "x": 42
+    },
+    "replacement": [
+      "xor",
+      42,
+      [
+        "xor",
+        "a",
+        2147483648
+      ]
+    ],
+    "priority": 3
+  },
+  "status": "inapplicable",
+  "violation": {
+    "a": 10
+  },
+  "cost": {
+    "cpu_s": 0.064528,
+    "wall_s": 1.3157293
+  },
+  "seal": "cc195ff685e1ea7484903ee571c572388d13ffce3db4f0d4f505ed55986e2106"
+}

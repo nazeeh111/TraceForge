@@ -1,0 +1,65 @@
+{
+  "freeze": "2ce216880f8b9f3693b9dfa10387dc535e5b2f326ff92d49e09f5cf661615d52",
+  "original": {
+    "name": "llvm_mul_mulnot",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a"
+    ],
+    "outputs": {
+      "out": [
+        "mul",
+        [
+          "xor",
+          "a",
+          4294967295
+        ],
+        4294967292
+      ]
+    },
+    "legal": []
+  },
+  "proposal": {
+    "rule": {
+      "name": "r2c4ecc7017c0a2a0_u5_u32",
+      "width": 32,
+      "signed": false,
+      "overflow": "wrap",
+      "lhs": [
+        "mul",
+        "x",
+        "y"
+      ],
+      "rhs": "x",
+      "when": [
+        [
+          "eq",
+          "y",
+          1
+        ]
+      ]
+    },
+    "port": "out",
+    "path": [],
+    "bindings": {
+      "y": [
+        "not",
+        "a"
+      ],
+      "x": 4294967292
+    },
+    "replacement": 4294967292,
+    "priority": 13
+  },
+  "status": "inapplicable",
+  "violation": {
+    "a": 1
+  },
+  "cost": {
+    "cpu_s": 0.060492,
+    "wall_s": 0.9903132
+  },
+  "seal": "8e3f0e8f64cf29c16a939d99d76218ded6c477e2018de3b0aa0c81f0017a7766"
+}

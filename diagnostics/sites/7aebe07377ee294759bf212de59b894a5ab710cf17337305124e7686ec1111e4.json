@@ -1,0 +1,80 @@
+{
+  "freeze": "2ce216880f8b9f3693b9dfa10387dc535e5b2f326ff92d49e09f5cf661615d52",
+  "original": {
+    "name": "llvm_f059_shl_mul_mask_wrong_mul_const",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a"
+    ],
+    "outputs": {
+      "out": [
+        "or",
+        [
+          "mul",
+          [
+            "and",
+            "a",
+            255
+          ],
+          65535
+        ],
+        [
+          "shl",
+          [
+            "and",
+            "a",
+            255
+          ],
+          8
+        ]
+      ]
+    },
+    "legal": []
+  },
+  "proposal": {
+    "rule": {
+      "name": "r2c4ecc7017c0a2a0_u5_u32",
+      "width": 32,
+      "signed": false,
+      "overflow": "wrap",
+      "lhs": [
+        "mul",
+        "x",
+        "y"
+      ],
+      "rhs": "x",
+      "when": [
+        [
+          "eq",
+          "y",
+          1
+        ]
+      ]
+    },
+    "port": "out",
+    "path": [
+      1
+    ],
+    "bindings": {
+      "y": [
+        "and",
+        "a",
+        255
+      ],
+      "x": 65535
+    },
+    "replacement": 65535,
+    "priority": 13
+  },
+  "status": "inapplicable",
+  "violation": {
+    "a": 254
+  },
+  "cost": {
+    "cpu_s": 0.07081,
+    "wall_s": 1.6290449
+  },
+  "seal": "65a5c0431532b772b254e7d7f2b46a6af6319bed8e7ca1087cb4d48d61a692a2"
+}

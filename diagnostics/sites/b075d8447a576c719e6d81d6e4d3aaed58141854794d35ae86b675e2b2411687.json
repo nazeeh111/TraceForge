@@ -1,0 +1,115 @@
+{
+  "freeze": "2ce216880f8b9f3693b9dfa10387dc535e5b2f326ff92d49e09f5cf661615d52",
+  "original": {
+    "name": "app_pulse",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a",
+      "b",
+      "c"
+    ],
+    "outputs": {
+      "result": [
+        "add",
+        [
+          "xor",
+          "a",
+          "b"
+        ],
+        [
+          "shl",
+          [
+            "and",
+            "a",
+            "b"
+          ],
+          1
+        ]
+      ],
+      "status": [
+        "sub",
+        "c",
+        "a"
+      ]
+    },
+    "legal": []
+  },
+  "proposal": {
+    "rule": {
+      "name": "r591bdc88e074f4a12_u5_u8",
+      "width": 8,
+      "signed": false,
+      "overflow": "wrap",
+      "lhs": [
+        "add",
+        "x",
+        "y"
+      ],
+      "rhs": [
+        "xor",
+        "x",
+        "y"
+      ],
+      "when": [
+        [
+          "eq",
+          [
+            "and",
+            "x",
+            "y"
+          ],
+          0
+        ]
+      ]
+    },
+    "port": "result",
+    "path": [],
+    "bindings": {
+      "y": [
+        "xor",
+        "a",
+        "b"
+      ],
+      "x": [
+        "shl",
+        [
+          "and",
+          "a",
+          "b"
+        ],
+        1
+      ]
+    },
+    "replacement": [
+      "xor",
+      [
+        "shl",
+        [
+          "and",
+          "a",
+          "b"
+        ],
+        1
+      ],
+      [
+        "xor",
+        "a",
+        "b"
+      ]
+    ],
+    "priority": 3
+  },
+  "status": "inapplicable",
+  "violation": {
+    "a": 31,
+    "b": 137,
+    "c": 0
+  },
+  "cost": {
+    "cpu_s": 0.068598,
+    "wall_s": 1.2498255
+  },
+  "seal": "8355550ffef1314f2c29ee89aa1c572054d6fe971f9c41b3679eefc3caf437c5"
+}

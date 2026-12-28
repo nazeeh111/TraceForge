@@ -1,0 +1,84 @@
+{
+  "freeze": "2ce216880f8b9f3693b9dfa10387dc535e5b2f326ff92d49e09f5cf661615d52",
+  "original": {
+    "name": "llvm_add_mul_negpow2",
+    "width": 8,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a",
+      "b"
+    ],
+    "outputs": {
+      "out": [
+        "add",
+        [
+          "mul",
+          "a",
+          254
+        ],
+        "b"
+      ]
+    },
+    "legal": []
+  },
+  "proposal": {
+    "rule": {
+      "name": "r591bdc88e074f4a12_u5_u8",
+      "width": 8,
+      "signed": false,
+      "overflow": "wrap",
+      "lhs": [
+        "add",
+        "x",
+        "y"
+      ],
+      "rhs": [
+        "xor",
+        "x",
+        "y"
+      ],
+      "when": [
+        [
+          "eq",
+          [
+            "and",
+            "x",
+            "y"
+          ],
+          0
+        ]
+      ]
+    },
+    "port": "out",
+    "path": [],
+    "bindings": {
+      "x": [
+        "mul",
+        "a",
+        254
+      ],
+      "y": "b"
+    },
+    "replacement": [
+      "xor",
+      [
+        "mul",
+        "a",
+        254
+      ],
+      "b"
+    ],
+    "priority": 3
+  },
+  "status": "inapplicable",
+  "violation": {
+    "a": 1,
+    "b": 255
+  },
+  "cost": {
+    "cpu_s": 0.073766,
+    "wall_s": 0.9006004
+  },
+  "seal": "bb5214b802045d3a5f206590d8cb56494c7375766ab71b194fd26c472db2c514"
+}

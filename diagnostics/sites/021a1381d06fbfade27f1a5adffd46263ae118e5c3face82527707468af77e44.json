@@ -1,0 +1,88 @@
+{
+  "freeze": "2ce216880f8b9f3693b9dfa10387dc535e5b2f326ff92d49e09f5cf661615d52",
+  "original": {
+    "name": "llvm_f008_add_undemanded_low_bits",
+    "width": 32,
+    "signed": false,
+    "overflow": "wrap",
+    "inputs": [
+      "a"
+    ],
+    "outputs": {
+      "out": [
+        "shr",
+        [
+          "add",
+          [
+            "or",
+            "a",
+            15
+          ],
+          1616
+        ],
+        4
+      ]
+    },
+    "legal": []
+  },
+  "proposal": {
+    "rule": {
+      "name": "r591bdc88e074f4a11_u5_u32",
+      "width": 32,
+      "signed": false,
+      "overflow": "wrap",
+      "lhs": [
+        "add",
+        "x",
+        "y"
+      ],
+      "rhs": [
+        "or",
+        "x",
+        "y"
+      ],
+      "when": [
+        [
+          "eq",
+          [
+            "and",
+            "x",
+            "y"
+          ],
+          0
+        ]
+      ]
+    },
+    "port": "out",
+    "path": [
+      1
+    ],
+    "bindings": {
+      "y": [
+        "or",
+        "a",
+        15
+      ],
+      "x": 1616
+    },
+    "replacement": [
+      "or",
+      1616,
+      [
+        "or",
+        "a",
+        15
+      ]
+    ],
+    "priority": 3
+  },
+  "status": "inapplicable",
+  "violation": {
+    "a": 1616
+  },
+  "cost": {
+    "cpu_s": 0.072386,
+    "wall_s": 2.6058274
+  },
+  "seal": "c02ca87978897385260b46fcbe0fa403f533b58563c58cc75785546e0a91521e"
+}

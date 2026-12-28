@@ -1,0 +1,127 @@
+{
+  "freeze": "2ce216880f8b9f3693b9dfa10387dc535e5b2f326ff92d49e09f5cf661615d52",
+  "original": {
+    "name": "app_tile_cost",
+    "width": 8,
+    "signed": true,
+    "overflow": "wrap",
+    "inputs": [
+      "a",
+      "b",
+      "c"
+    ],
+    "outputs": {
+      "result": [
+        "add",
+        [
+          "or",
+          "a",
+          [
+            "xor",
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "and",
+          "a",
+          [
+            "xor",
+            "b",
+            "c"
+          ]
+        ]
+      ],
+      "status": [
+        "or",
+        "b",
+        "c"
+      ]
+    },
+    "legal": []
+  },
+  "proposal": {
+    "rule": {
+      "name": "r591bdc88e074f4a12_u5_s8",
+      "width": 8,
+      "signed": true,
+      "overflow": "wrap",
+      "lhs": [
+        "add",
+        "x",
+        "y"
+      ],
+      "rhs": [
+        "xor",
+        "x",
+        "y"
+      ],
+      "when": [
+        [
+          "eq",
+          [
+            "and",
+            "x",
+            "y"
+          ],
+          0
+        ]
+      ]
+    },
+    "port": "result",
+    "path": [],
+    "bindings": {
+      "y": [
+        "or",
+        "a",
+        [
+          "xor",
+          "b",
+          "c"
+        ]
+      ],
+      "x": [
+        "and",
+        "a",
+        [
+          "xor",
+          "b",
+          "c"
+        ]
+      ]
+    },
+    "replacement": [
+      "xor",
+      [
+        "and",
+        "a",
+        [
+          "xor",
+          "b",
+          "c"
+        ]
+      ],
+      [
+        "or",
+        "a",
+        [
+          "xor",
+          "b",
+          "c"
+        ]
+      ]
+    ],
+    "priority": 3
+  },
+  "status": "inapplicable",
+  "violation": {
+    "a": 223,
+    "b": 255,
+    "c": 0
+  },
+  "cost": {
+    "cpu_s": 0.057952,
+    "wall_s": 0.7858368
+  },
+  "seal": "e5501ba0a5cfb90fa0b0bd634a8d1415bd34dafe0ac4f009220e63e06e5bdb84"
+}
