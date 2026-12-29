@@ -66,10 +66,17 @@ def same_low(a, b, k):
     return f"(= {extract(a, k - 1, 0)} {extract(b, k - 1, 0)})"
 
 
-def evaluate(cell, word, onehot):
+def evaluate(cell, word, onehot, default_hits):
     p = cell["connections"]
     op = cell["type"][1:]
-    a = word(p["A"])
+    if op == "pmux" and "x" in p["A"]:
+        # This totalization exists only inside the SMT expression, and is
+        # sound only if no such branch can fire. All copies record a check,
+        # even ones with independent cuts. No select is assumed nonzero.
+        default_hits.append(f"(= {word(p['S'])} {bv(0, len(p['S']))})")
+        a = word(["0" if b == "x" else b for b in p["A"]])
+    else:
+        a = word(p["A"])
     aw, w = len(p["A"]), len(p["Y"])
     if cell["type"] in MUX:
         result = a
@@ -127,7 +134,7 @@ class Frame:
             if site in cuts:
                 symbol = cuts[site]
             else:
-                rhs = evaluate(graph.cells[site], self.word, formula.onehot)
+                rhs = evaluate(graph.cells[site], self.word, formula.onehot, formula.default_hits)
                 symbol = formula.fresh(len(pins), rhs)
             self.bind(pins, symbol)
         self.outputs = {key: self.word(pins) for key, pins in graph.outputs.items()}
@@ -162,6 +169,7 @@ class Formula:
     def __init__(self, graph):
         self.lines = ["(set-logic QF_BV)", "(set-option :produce-models true)"]
         self.onehot = []
+        self.default_hits = []
         self.pi = {key: self.fresh(len(pins)) for key, pins in graph.ins.items()}
         self.base = Frame(self, graph, {})
 

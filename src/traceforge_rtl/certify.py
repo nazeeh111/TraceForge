@@ -130,6 +130,8 @@ def obligations(g, plans):
                 )
         for i, (a, b) in enumerate(combinations(active, 2)):
             check(f"group {sites.index(group[0])} exclusion {i}", all_of([a, b]))
+    if f.default_hits:
+        check("no parallel mux selects an unknown default in any frame", any_of(f.default_hits))
     if f.onehot:
         check("every parallel mux has at most one selection", f"(not {all_of(f.onehot)})")
     check("all outputs of edited graph", f.base.different(other))

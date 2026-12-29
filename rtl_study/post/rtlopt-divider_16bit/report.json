@@ -1,0 +1,670 @@
+{
+  "schema": "traceforge-rtl/2",
+  "kind": "v",
+  "source_sha256": "0518e4488fd2b846991150b3b73a32d8377773f43ad146e4de61a109c44d1842",
+  "decision": "keep",
+  "gain_pct": 0,
+  "device": "iCE40 HX8K CT256",
+  "mhz": 50,
+  "seeds": [
+    19,
+    7,
+    43
+  ],
+  "tries": 1,
+  "timeout": 600,
+  "inspect": false,
+  "readback": false,
+  "learned": true,
+  "distill": false,
+  "library": null,
+  "attempts": [
+    {
+      "plans": [
+        {
+          "rule": "share-sum",
+          "sites": [
+            "$source.v:19$sub$10",
+            "$source.v:22$add$11"
+          ],
+          "keep": [
+            0,
+            0
+          ],
+          "selectors": [
+            [
+              "!",
+              [
+                "b",
+                571
+              ]
+            ],
+            [
+              "b",
+              571
+            ]
+          ]
+        }
+      ],
+      "sites": [
+        {
+          "cell": "$source.v:19$sub$10",
+          "operation": "$sub",
+          "location": "source.v:19.27-19.50",
+          "width": 16,
+          "signed": false,
+          "operands": [
+            16,
+            16
+          ],
+          "outputs": [
+            "result",
+            "odd"
+          ],
+          "guard": "!(net 571 (1 bits))",
+          "rule": "share-sum",
+          "keep_low": 0,
+          "overflow": "wrap",
+          "operands_named": [
+            "net 16 (16 bits)",
+            "net 18 (16 bits)"
+          ]
+        },
+        {
+          "cell": "$source.v:22$add$11",
+          "operation": "$add",
+          "location": "source.v:22.27-22.50",
+          "width": 16,
+          "signed": false,
+          "operands": [
+            16,
+            16
+          ],
+          "outputs": [
+            "result",
+            "odd"
+          ],
+          "guard": "net 571 (1 bits)",
+          "rule": "share-sum",
+          "keep_low": 0,
+          "overflow": "wrap",
+          "operands_named": [
+            "net 16 (16 bits)",
+            "net 18 (16 bits)"
+          ]
+        }
+      ],
+      "status": "rejected",
+      "cost_start": 3,
+      "reason": "z3 unavailable or timed out. Command '['z3', '-in', '-smt2']' timed out after 120 seconds",
+      "cost_end": 4
+    }
+  ],
+  "notes": [
+    {
+      "reason": "site budget",
+      "visited": [
+        "$source.v:19$sub$5",
+        "$source.v:19$sub$10",
+        "$source.v:22$add$11",
+        "$source.v:19$sub$15",
+        "$source.v:22$add$16",
+        "$source.v:19$sub$20",
+        "$source.v:22$add$21",
+        "$source.v:19$sub$25",
+        "$source.v:22$add$26",
+        "$source.v:19$sub$30",
+        "$source.v:22$add$31",
+        "$source.v:19$sub$35"
+      ]
+    },
+    {
+      "reason": "prioritized disjoint groups before costly local search"
+    }
+  ],
+  "state": "complete",
+  "costs": [
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 0.6261
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 0.8147
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 1.5699
+    },
+    {
+      "tool": "z3",
+      "status": "failed",
+      "seconds": 120.1744
+    }
+  ],
+  "phase": "Finished",
+  "seconds": 125.103,
+  "top": "divider_16bit",
+  "ports": [
+    {
+      "name": "A",
+      "direction": "input",
+      "width": 16,
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "B",
+      "direction": "input",
+      "width": 8,
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "result",
+      "direction": "output",
+      "width": 16,
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "odd",
+      "direction": "output",
+      "width": 16,
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    }
+  ],
+  "sites": [
+    {
+      "cell": "$source.v:19$sub$5",
+      "operation": "$sub",
+      "location": "source.v:19.27-19.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$10",
+      "operation": "$sub",
+      "location": "source.v:19.27-19.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$11",
+      "operation": "$add",
+      "location": "source.v:22.27-22.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$15",
+      "operation": "$sub",
+      "location": "source.v:19.27-19.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$16",
+      "operation": "$add",
+      "location": "source.v:22.27-22.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$20",
+      "operation": "$sub",
+      "location": "source.v:19.27-19.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$21",
+      "operation": "$add",
+      "location": "source.v:22.27-22.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$25",
+      "operation": "$sub",
+      "location": "source.v:19.27-19.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$26",
+      "operation": "$add",
+      "location": "source.v:22.27-22.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$30",
+      "operation": "$sub",
+      "location": "source.v:19.27-19.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$31",
+      "operation": "$add",
+      "location": "source.v:22.27-22.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$35",
+      "operation": "$sub",
+      "location": "source.v:19.27-19.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$36",
+      "operation": "$add",
+      "location": "source.v:22.27-22.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$40",
+      "operation": "$sub",
+      "location": "source.v:19.27-19.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$41",
+      "operation": "$add",
+      "location": "source.v:22.27-22.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$45",
+      "operation": "$sub",
+      "location": "source.v:19.27-19.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$46",
+      "operation": "$add",
+      "location": "source.v:22.27-22.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$50",
+      "operation": "$sub",
+      "location": "source.v:19.27-19.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$51",
+      "operation": "$add",
+      "location": "source.v:22.27-22.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$55",
+      "operation": "$sub",
+      "location": "source.v:19.27-19.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$56",
+      "operation": "$add",
+      "location": "source.v:22.27-22.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$60",
+      "operation": "$sub",
+      "location": "source.v:19.27-19.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$61",
+      "operation": "$add",
+      "location": "source.v:22.27-22.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$65",
+      "operation": "$sub",
+      "location": "source.v:19.27-19.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$66",
+      "operation": "$add",
+      "location": "source.v:22.27-22.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$70",
+      "operation": "$sub",
+      "location": "source.v:19.27-19.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$71",
+      "operation": "$add",
+      "location": "source.v:22.27-22.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$75",
+      "operation": "$sub",
+      "location": "source.v:19.27-19.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$76",
+      "operation": "$add",
+      "location": "source.v:22.27-22.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$80",
+      "operation": "$sub",
+      "location": "source.v:19.27-19.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$81",
+      "operation": "$add",
+      "location": "source.v:22.27-22.50",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:30$add$84",
+      "operation": "$add",
+      "location": "source.v:30.23-30.46",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "odd"
+      ]
+    }
+  ],
+  "proposals": 5,
+  "counterexamples": [],
+  "reason": "z3 unavailable or timed out. Command '['z3', '-in', '-smt2']' timed out after 120 seconds",
+  "result_sha256": "0518e4488fd2b846991150b3b73a32d8377773f43ad146e4de61a109c44d1842"
+}

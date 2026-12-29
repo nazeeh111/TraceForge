@@ -1,0 +1,23 @@
+{
+  "schema": "traceforge-portable/1",
+  "source_sha256": "3e24786b2d37cbd97e8c69805d4686f50eb1c188bc68bb0acc5e555600041b96",
+  "rules": [
+    {
+      "rule": "share-sum",
+      "inputs": [
+        [
+          "add",
+          16,
+          false
+        ],
+        [
+          "sub",
+          16,
+          false
+        ]
+      ],
+      "condition": "exclusive-sum-uses",
+      "overflow": "wrap"
+    }
+  ]
+}

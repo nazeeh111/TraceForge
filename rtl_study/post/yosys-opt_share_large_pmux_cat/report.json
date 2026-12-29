@@ -1,0 +1,53 @@
+{
+  "schema": "traceforge-rtl/2",
+  "kind": "v",
+  "source_sha256": "1380bad198a91fb9e737f999ab3c1ced37e6c281242fc88e39dcfd6529f15217",
+  "decision": "keep",
+  "gain_pct": 0,
+  "device": "iCE40 HX8K CT256",
+  "mhz": 50,
+  "seeds": [
+    19,
+    7,
+    43
+  ],
+  "tries": 1,
+  "timeout": 600,
+  "inspect": false,
+  "readback": false,
+  "learned": true,
+  "attempts": [],
+  "notes": [],
+  "state": "complete",
+  "costs": [
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 0.7805
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 0.7075
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.8725
+    },
+    {
+      "tool": "cvc5",
+      "status": "ok",
+      "seconds": 0.5199
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.8836
+    }
+  ],
+  "phase": "Finished",
+  "seconds": 3.777,
+  "reason": "reachable unknown default at input words {'a': 0, 'b': 0, 'c': 0, 'sel': 6}",
+  "result_sha256": "1380bad198a91fb9e737f999ab3c1ced37e6c281242fc88e39dcfd6529f15217"
+}

@@ -1,0 +1,7 @@
+read_verilog -sv -noautowire result.v
+read_verilog -sv -noautowire clocked.v
+synth_ice40 -top traceforge_clocked
+check -assert
+select -module traceforge_clocked
+setattr -unset src -unset module_src -unset cell_src
+write_json -selected result-net.json

@@ -1,0 +1,764 @@
+{
+  "schema": "traceforge-rtl/2",
+  "kind": "v",
+  "source_sha256": "869e2a3e27a16a76da122ccb93ed7b5dd305b357af6ed59358794215c3aad551",
+  "decision": "replace",
+  "gain_pct": 55.78231292517007,
+  "device": "iCE40 HX8K CT256",
+  "mhz": 50,
+  "seeds": [
+    19,
+    7,
+    43
+  ],
+  "tries": 1,
+  "timeout": 600,
+  "inspect": false,
+  "readback": false,
+  "learned": true,
+  "attempts": [
+    {
+      "plans": [
+        {
+          "rule": "visible-values",
+          "sites": [
+            "$source.v:10$mul$1"
+          ],
+          "operand": 0,
+          "values": [
+            16381
+          ],
+          "keep": [
+            3
+          ]
+        }
+      ],
+      "sites": [
+        {
+          "cell": "$source.v:10$mul$1",
+          "operation": "$mul",
+          "location": "source.v:10.33-10.46",
+          "width": 14,
+          "signed": true,
+          "operands": [
+            6,
+            8
+          ],
+          "outputs": [
+            "audio",
+            "monitor"
+          ],
+          "guard": "s14(gain) in [-3]",
+          "rule": "visible-values",
+          "keep_low": 3,
+          "overflow": "wrap",
+          "operands_named": [
+            "gain",
+            "sample"
+          ]
+        }
+      ],
+      "status": "accepted",
+      "cost_start": 22,
+      "obligations": [
+        {
+          "claim": "site 0 word law",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 0 reachable and observable",
+          "expected": "sat"
+        },
+        {
+          "claim": "site 0 active replacement",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 0 unconditional low bits",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 0 inactive joint cut",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 0 residual boundary",
+          "expected": "sat"
+        },
+        {
+          "claim": "all outputs of edited graph",
+          "expected": "unsat"
+        }
+      ],
+      "site_sha256": "a9b0d6a9c06fea56d8cde8585ad433a4c9b61e3adce02f01a617e1d045b99682",
+      "whole": {
+        "v": {
+          "yosys": "unsat",
+          "yices": "unsat",
+          "cnf_sha256": "b545c8a033cbf0241923a7969195b3820319036dd21939b34a9e02c508f09975",
+          "result_sha256": "f38ca5a27e46af1eb7a5b98a67afc131a528a416678fd725a8c008c2a67518f1"
+        }
+      },
+      "result_net": "f2a5a75c95a1e7ffe1590f0f65ad1fd1ca45626d5adb8ee0fe86de533d93e06f",
+      "result_mapped": {
+        "z3": "unsat",
+        "launch_to_capture_edges": 2,
+        "proof_sha256": "94035baeb271eaeaaeb0faf6628f57471522ccf3cddbebfb045f64b85f2d709b"
+      },
+      "after": [
+        {
+          "seed": 19,
+          "mhz": 50,
+          "fmax_mhz": 161.23831176757812,
+          "meets": true,
+          "cells": 65,
+          "used": {
+            "ICESTORM_LC": 65,
+            "ICESTORM_PLL": 0,
+            "ICESTORM_RAM": 0,
+            "SB_GB": 1,
+            "SB_IO": 33,
+            "SB_WARMBOOT": 0
+          },
+          "route_sha256": "a1b4cd6ac741811c5da90ea1e3bf27eccb8731d6b59023304903054bde5e9f5f",
+          "argv": [
+            "nextpnr-ice40",
+            "--hx8k",
+            "--package",
+            "ct256",
+            "--seed",
+            "19",
+            "--freq",
+            "50",
+            "--json",
+            "result-net.json",
+            "--asc",
+            "result-19.asc",
+            "--report",
+            "result-19.json",
+            "--threads",
+            "1",
+            "--pcf",
+            "pins.pcf",
+            "--timing-allow-fail"
+          ]
+        },
+        {
+          "seed": 7,
+          "mhz": 50,
+          "fmax_mhz": 161.23831176757812,
+          "meets": true,
+          "cells": 65,
+          "used": {
+            "ICESTORM_LC": 65,
+            "ICESTORM_PLL": 0,
+            "ICESTORM_RAM": 0,
+            "SB_GB": 1,
+            "SB_IO": 33,
+            "SB_WARMBOOT": 0
+          },
+          "route_sha256": "e4bbe980d2e27d32b2b983a640f99f0c5abfc0022a26b7cb0257517ed2026595",
+          "argv": [
+            "nextpnr-ice40",
+            "--hx8k",
+            "--package",
+            "ct256",
+            "--seed",
+            "7",
+            "--freq",
+            "50",
+            "--json",
+            "result-net.json",
+            "--asc",
+            "result-7.asc",
+            "--report",
+            "result-7.json",
+            "--threads",
+            "1",
+            "--pcf",
+            "pins.pcf",
+            "--timing-allow-fail"
+          ]
+        },
+        {
+          "seed": 43,
+          "mhz": 50,
+          "fmax_mhz": 153.44483947753906,
+          "meets": true,
+          "cells": 65,
+          "used": {
+            "ICESTORM_LC": 65,
+            "ICESTORM_PLL": 0,
+            "ICESTORM_RAM": 0,
+            "SB_GB": 1,
+            "SB_IO": 33,
+            "SB_WARMBOOT": 0
+          },
+          "route_sha256": "9d152df8d5b385140e14f4cb0b1a9f4fbc76ce717f1f5f154110bfca4c25c7c0",
+          "argv": [
+            "nextpnr-ice40",
+            "--hx8k",
+            "--package",
+            "ct256",
+            "--seed",
+            "43",
+            "--freq",
+            "50",
+            "--json",
+            "result-net.json",
+            "--asc",
+            "result-43.asc",
+            "--report",
+            "result-43.json",
+            "--threads",
+            "1",
+            "--pcf",
+            "pins.pcf",
+            "--timing-allow-fail"
+          ]
+        }
+      ],
+      "cost_end": 37
+    }
+  ],
+  "notes": [],
+  "state": "complete",
+  "costs": [
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 0.4397
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 0.2903
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.7875
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 1.4546
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.516
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.4141
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.507
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 1.0682
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.386
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.3207
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.8345
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.5684
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.245
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.1516
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.1962
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.2372
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.6559
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.7605
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.2075
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.5561
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.4007
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.5046
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.7918
+    },
+    {
+      "tool": "cvc5",
+      "status": "ok",
+      "seconds": 1.3616
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 0.1208
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 1.9796
+    },
+    {
+      "tool": "yices-sat",
+      "status": "ok",
+      "seconds": 1.0803
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 66.5472
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 3.475
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 14.3159
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 11.4244
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 17.431
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 52.4809
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.5874
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 5.1831
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 10.5761
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 8.7009
+    }
+  ],
+  "phase": "Finished",
+  "seconds": 227.215,
+  "top": "residue",
+  "ports": [
+    {
+      "name": "gain",
+      "direction": "input",
+      "width": 6,
+      "signed": true,
+      "offset": 1,
+      "upto": true
+    },
+    {
+      "name": "sample",
+      "direction": "input",
+      "width": 8,
+      "signed": true,
+      "offset": 3,
+      "upto": false
+    },
+    {
+      "name": "play",
+      "direction": "input",
+      "width": 1,
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "audio",
+      "direction": "output",
+      "width": 14,
+      "signed": true,
+      "offset": 1,
+      "upto": false
+    },
+    {
+      "name": "monitor",
+      "direction": "output",
+      "width": 3,
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    }
+  ],
+  "sites": [
+    {
+      "cell": "$source.v:10$mul$1",
+      "operation": "$mul",
+      "location": "source.v:10.33-10.46",
+      "width": 14,
+      "signed": true,
+      "operands": [
+        6,
+        8
+      ],
+      "outputs": [
+        "audio",
+        "monitor"
+      ]
+    }
+  ],
+  "proposals": 2,
+  "counterexamples": [
+    {
+      "shortcut": {
+        "rule": "visible-values",
+        "sites": [
+          "$source.v:10$mul$1"
+        ],
+        "operand": 0,
+        "values": [
+          16381
+        ],
+        "keep": [
+          0
+        ]
+      },
+      "inputs": {
+        "gain": 58,
+        "sample": 63,
+        "play": 1
+      },
+      "mismatches": {
+        "monitor": {
+          "original": 6,
+          "shortcut": 3
+        }
+      }
+    }
+  ],
+  "source_net": "9561a4a66b6efe7b253b4a7190efd9e0be11d431f13cd17bc2e3880693fd4b02",
+  "source_mapped": {
+    "z3": "unsat",
+    "launch_to_capture_edges": 2,
+    "proof_sha256": "f68e7826a6c0de47c9296fdd6a125a86d2a49e2187d38c0ef444d47ae332799f"
+  },
+  "before": [
+    {
+      "seed": 19,
+      "mhz": 50,
+      "fmax_mhz": 105.50749206542969,
+      "meets": true,
+      "cells": 147,
+      "used": {
+        "ICESTORM_LC": 147,
+        "ICESTORM_PLL": 0,
+        "ICESTORM_RAM": 0,
+        "SB_GB": 1,
+        "SB_IO": 33,
+        "SB_WARMBOOT": 0
+      },
+      "route_sha256": "e86ccadfe429dafdbcd0db7694817927c1e96d49b1eac4268bc1c3dd9f9e6573",
+      "argv": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--seed",
+        "19",
+        "--freq",
+        "50",
+        "--json",
+        "source-net.json",
+        "--asc",
+        "source-19.asc",
+        "--report",
+        "source-19.json",
+        "--threads",
+        "1",
+        "--pcf",
+        "pins.pcf",
+        "--timing-allow-fail"
+      ]
+    },
+    {
+      "seed": 7,
+      "mhz": 50,
+      "fmax_mhz": 115.30035400390625,
+      "meets": true,
+      "cells": 147,
+      "used": {
+        "ICESTORM_LC": 147,
+        "ICESTORM_PLL": 0,
+        "ICESTORM_RAM": 0,
+        "SB_GB": 1,
+        "SB_IO": 33,
+        "SB_WARMBOOT": 0
+      },
+      "route_sha256": "25b48bc99126d6a4a2f12d6f246b000368f015d92789bb8b3057d9405605940c",
+      "argv": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--seed",
+        "7",
+        "--freq",
+        "50",
+        "--json",
+        "source-net.json",
+        "--asc",
+        "source-7.asc",
+        "--report",
+        "source-7.json",
+        "--threads",
+        "1",
+        "--pcf",
+        "pins.pcf",
+        "--timing-allow-fail"
+      ]
+    },
+    {
+      "seed": 43,
+      "mhz": 50,
+      "fmax_mhz": 108.54227447509766,
+      "meets": true,
+      "cells": 147,
+      "used": {
+        "ICESTORM_LC": 147,
+        "ICESTORM_PLL": 0,
+        "ICESTORM_RAM": 0,
+        "SB_GB": 1,
+        "SB_IO": 33,
+        "SB_WARMBOOT": 0
+      },
+      "route_sha256": "fdb4d4827730bd276f1f8253567aca53b3156c4f7dea743950a173a48e4079b6",
+      "argv": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--seed",
+        "43",
+        "--freq",
+        "50",
+        "--json",
+        "source-net.json",
+        "--asc",
+        "source-43.asc",
+        "--report",
+        "source-43.json",
+        "--threads",
+        "1",
+        "--pcf",
+        "pins.pcf",
+        "--timing-allow-fail"
+      ]
+    }
+  ],
+  "accepted": 0,
+  "after": [
+    {
+      "seed": 19,
+      "mhz": 50,
+      "fmax_mhz": 161.23831176757812,
+      "meets": true,
+      "cells": 65,
+      "used": {
+        "ICESTORM_LC": 65,
+        "ICESTORM_PLL": 0,
+        "ICESTORM_RAM": 0,
+        "SB_GB": 1,
+        "SB_IO": 33,
+        "SB_WARMBOOT": 0
+      },
+      "route_sha256": "a1b4cd6ac741811c5da90ea1e3bf27eccb8731d6b59023304903054bde5e9f5f",
+      "argv": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--seed",
+        "19",
+        "--freq",
+        "50",
+        "--json",
+        "result-net.json",
+        "--asc",
+        "result-19.asc",
+        "--report",
+        "result-19.json",
+        "--threads",
+        "1",
+        "--pcf",
+        "pins.pcf",
+        "--timing-allow-fail"
+      ]
+    },
+    {
+      "seed": 7,
+      "mhz": 50,
+      "fmax_mhz": 161.23831176757812,
+      "meets": true,
+      "cells": 65,
+      "used": {
+        "ICESTORM_LC": 65,
+        "ICESTORM_PLL": 0,
+        "ICESTORM_RAM": 0,
+        "SB_GB": 1,
+        "SB_IO": 33,
+        "SB_WARMBOOT": 0
+      },
+      "route_sha256": "e4bbe980d2e27d32b2b983a640f99f0c5abfc0022a26b7cb0257517ed2026595",
+      "argv": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--seed",
+        "7",
+        "--freq",
+        "50",
+        "--json",
+        "result-net.json",
+        "--asc",
+        "result-7.asc",
+        "--report",
+        "result-7.json",
+        "--threads",
+        "1",
+        "--pcf",
+        "pins.pcf",
+        "--timing-allow-fail"
+      ]
+    },
+    {
+      "seed": 43,
+      "mhz": 50,
+      "fmax_mhz": 153.44483947753906,
+      "meets": true,
+      "cells": 65,
+      "used": {
+        "ICESTORM_LC": 65,
+        "ICESTORM_PLL": 0,
+        "ICESTORM_RAM": 0,
+        "SB_GB": 1,
+        "SB_IO": 33,
+        "SB_WARMBOOT": 0
+      },
+      "route_sha256": "9d152df8d5b385140e14f4cb0b1a9f4fbc76ce717f1f5f154110bfca4c25c7c0",
+      "argv": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--seed",
+        "43",
+        "--freq",
+        "50",
+        "--json",
+        "result-net.json",
+        "--asc",
+        "result-43.asc",
+        "--report",
+        "result-43.json",
+        "--threads",
+        "1",
+        "--pcf",
+        "pins.pcf",
+        "--timing-allow-fail"
+      ]
+    }
+  ],
+  "reason": "proved and smaller on every requested placement",
+  "files": {
+    "site.smt2": "a9b0d6a9c06fea56d8cde8585ad433a4c9b61e3adce02f01a617e1d045b99682",
+    "check.ys": "595c9ab4a53bfdc73d81237344f1dafbae7586fa5d76e9f253d749e03f42eded",
+    "whole-v.cnf.gz": "18fd5cf64fe3f7f3a621ab4c624cb384e313bdd6ddec15d1bfb6d3a907150fc7",
+    "clocked.v": "ae5eba1d17126b39eab36a26f9e184d0872f07aaf4bd8ea0ad92faf27cb2958f",
+    "pins.pcf": "45ecea5b85041d5ebf074d64839a1fb5ab20e76bf3b6bd3a160da40337bbb120",
+    "source-synth.ys": "dc114f9023676b585201926b2ca984ff32537f58fccc6f045f900ddfed34b1da",
+    "source-net.json.gz": "8ae15b89e86b87846fd455ffbad5c95d85c4d8dec6ef9de8bc7f5b8e77742274",
+    "source-mapped.smt2": "f68e7826a6c0de47c9296fdd6a125a86d2a49e2187d38c0ef444d47ae332799f",
+    "source-19.json": "162e0c03b8591e85fe1d12f29534b0f916be2b560fb3d67709b41db0ecd0e8f7",
+    "source-19.asc.gz": "5087d322d4a59f9bd23a8b25c55f95c9be8631285d7383a00e6f1177b09080ef",
+    "source-7.json": "6c8ac6d0a83783c727b335cda82ec109f37f5031ae912c7f84c44f2bad6895e0",
+    "source-7.asc.gz": "7ccede0a3f867aff58d29cdea66a005c58a103aa8df4ff467bc3273dda32a531",
+    "source-43.json": "5638d8228b5cd6f01c25b64d0791c0ccd476a12422274167290d9f7996f13827",
+    "source-43.asc.gz": "d3bbbe677dca9372e52c6f266ad989982c04e36bf722ca04ac1e07abcd8f8296",
+    "result-synth.ys": "a5a311c1858a8de8e8c2dc47ce0dba6c2fa41c876f82f14c49c492b3dc8aae00",
+    "result-net.json.gz": "bc2531ed3bcef0d0ce5e6503c70e4605eac05a7ac92206460cd35bd25bc854fc",
+    "result-mapped.smt2": "94035baeb271eaeaaeb0faf6628f57471522ccf3cddbebfb045f64b85f2d709b",
+    "result-19.json": "85aa4e0ce8f93454d6f73cc7ce2c9827f89e9a6fbb987d872f3ef2578fb7d688",
+    "result-19.asc.gz": "cbe4fbdf9f8af0f8b6f60c09c7a822880784d44e67ce5a9dc967c72a97bc551a",
+    "result-7.json": "19fa3c7592fa6cf89db05ea0b6bebaad96e58216e4af78168f4b85dba916e376",
+    "result-7.asc.gz": "f554a7f91c3de77496c28ae19072ee1f157091d46a2c1aa9f3ffc398adcb4213",
+    "result-43.json": "e3155523847b890c87f17acfffd6f2141e4ecf55dcbbc03e27fe6739557e62e3",
+    "result-43.asc.gz": "22cae8ae83400060672071370b7a23877bd6887916c94f5bf54cfe92e5e30174"
+  },
+  "result_sha256": "f38ca5a27e46af1eb7a5b98a67afc131a528a416678fd725a8c008c2a67518f1"
+}

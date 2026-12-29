@@ -2,7 +2,7 @@
 
 Give TraceForge a combinational Verilog module. It looks for arithmetic that a control signal makes unnecessary, proves the condition where the operation occurs, and returns a smaller circuit if it still meets the chosen clock. Otherwise you get the original bytes. You can run it from the command line or inside Yosys.
 
-[Run the Yosys pass](docs/rtl.md) · [Examples](examples/rtl) · [RTL evaluation protocol](rtl_study/PROTOCOL.md) · [Original learning study](#replay-the-learned-rewrite)
+[Run the Yosys pass](docs/rtl.md) · [Examples](examples/rtl) · [All 58 results](rtl_study/README.md) · [RTL paper](output/pdf/conditional-arithmetic.pdf) · [LaTeX](output/pdf/conditional-arithmetic-source.zip) · [Original learning study](#replay-the-learned-rewrite)
 
 ## Try an unmodified module
 
@@ -30,6 +30,19 @@ yosys -m ./traceforge.so -p 'read_verilog -sv examples/rtl/residue.sv; hierarchy
 ```
 
 This requires a matching Yosys development installation and C++ compiler. The pass only replaces the live top after equivalence and routing. The scratchpad entry `traceforge.changed` reports the decision. A signed example with a three-bit monitor and opposite bus directions reduced 147 cells to 65 at 50 MHz.
+
+## Reuse one verified rule
+
+[One rule from RTL-OPT](proofs/portable/rtlopt-producer/rules.json) applied twice inside an independently authored Yosys test. The original implementation used 221 cells, an unedited round trip used 219, and the rewritten design used **164**. All placements met 50 MHz. To use that exact rule without a model, run
+
+```sh
+traceforge rtl proofs/portable/yosys-consumer/source.v --reuse proofs/portable/rtlopt-producer --seeds 19,7,43 --out target-job
+python -I scripts/check_rtl_job.py target-job proofs/portable/yosys-consumer/source.v
+```
+
+[Rebuild the rule](proofs/portable/README.md) · [Inspect the consumer proofs](proofs/portable/yosys-consumer) · [Read the eight-page paper](output/pdf/conditional-arithmetic.pdf)
+
+**Coverage matters.** The [frozen evaluation](rtl_study/README.md) accepted 10 of 58 files. Nine also beat a no-edit control. Two of ten prospective Yosys fixtures improved. The full ledger counts rejected candidates, unknowns, unsupported modules and timing failures. The separate learning experiment below addresses how model feedback changes discovery.
 
 ## Original learning experiment
 

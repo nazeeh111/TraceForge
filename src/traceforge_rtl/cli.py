@@ -98,6 +98,12 @@ def parser(internal=False):
         p.add_argument(
             "--no-learned", action="store_true", help="disable the frozen disjoint-add rule"
         )
+        p.add_argument("--reuse", type=Path, help="apply only rules from a portable file or job")
+        p.add_argument(
+            "--distill",
+            action="store_true",
+            help="require a win over an unedited round trip, then export rules.json",
+        )
         p.add_argument("--quiet", action="store_true")
     rb = sub.add_parser("replay", help="rebuild and verify a saved RTL job from source")
     rb.add_argument("job", type=Path)
@@ -123,6 +129,11 @@ def describe(report, out):
             lines.append(f"  {site['rule']} at {site['location']}   {site['guard']}")
             if site["keep_low"]:
                 lines.append(f"  Kept the low {site['keep_low']} bits on every input")
+        if "control" in report:
+            row = report["attempts"][report["accepted"]]
+            lines.append(f"  {row['gain_over_control_pct']:.1f}% smaller than unedited lowering")
+        if report.get("distill"):
+            lines.append("  Exported rules.json")
         if report["readback"]:
             lines.append("  Verified extracted FPGA logic on every placement.")
     else:
@@ -178,6 +189,8 @@ def run(args):
             verify_bitmap=args.readback,
             inspect=args.inspect,
             learned=not args.no_learned,
+            distill=args.distill,
+            library=args.reuse,
             notify=notify,
         )
         if native:

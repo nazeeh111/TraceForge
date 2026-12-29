@@ -1,0 +1,773 @@
+{
+  "schema": "traceforge-rtl/2",
+  "kind": "v",
+  "source_sha256": "fcddfd5270dadee6bfef6369613d0ac16b6ae0e9e52403db9a3ab236f5cf4cdc",
+  "decision": "keep",
+  "gain_pct": 0,
+  "device": "iCE40 HX8K CT256",
+  "mhz": 50,
+  "seeds": [
+    19,
+    7,
+    43
+  ],
+  "tries": 1,
+  "timeout": 600,
+  "inspect": false,
+  "readback": false,
+  "learned": true,
+  "attempts": [
+    {
+      "plans": [
+        {
+          "rule": "share-sum",
+          "sites": [
+            "$source.v:11$sub$2",
+            "$source.v:12$add$3"
+          ],
+          "keep": [
+            0,
+            0
+          ],
+          "selectors": [
+            [
+              "b",
+              66
+            ],
+            [
+              "b",
+              179
+            ]
+          ]
+        }
+      ],
+      "sites": [
+        {
+          "cell": "$source.v:11$sub$2",
+          "operation": "$sub",
+          "location": "source.v:11.31-11.34",
+          "width": 16,
+          "signed": false,
+          "operands": [
+            16,
+            16
+          ],
+          "outputs": [
+            "res"
+          ],
+          "guard": "sel",
+          "rule": "share-sum",
+          "keep_low": 0,
+          "overflow": "wrap",
+          "operands_named": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "cell": "$source.v:12$add$3",
+          "operation": "$add",
+          "location": "source.v:12.38-12.41",
+          "width": 16,
+          "signed": false,
+          "operands": [
+            16,
+            16
+          ],
+          "outputs": [
+            "res"
+          ],
+          "guard": "~(sel)",
+          "rule": "share-sum",
+          "keep_low": 0,
+          "overflow": "wrap",
+          "operands_named": [
+            "c",
+            "d"
+          ]
+        }
+      ],
+      "status": "rejected",
+      "cost_start": 11,
+      "obligations": [
+        {
+          "claim": "site 0 word law",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 0 reachable and observable",
+          "expected": "sat"
+        },
+        {
+          "claim": "site 0 active replacement",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 0 unconditional low bits",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 0 inactive joint cut",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 1 word law",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 1 reachable and observable",
+          "expected": "sat"
+        },
+        {
+          "claim": "site 1 active replacement",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 1 unconditional low bits",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 1 inactive joint cut",
+          "expected": "unsat"
+        },
+        {
+          "claim": "group 0 exclusion 0",
+          "expected": "unsat"
+        },
+        {
+          "claim": "no parallel mux selects an unknown default in any frame",
+          "expected": "unsat"
+        },
+        {
+          "claim": "every parallel mux has at most one selection",
+          "expected": "unsat"
+        },
+        {
+          "claim": "all outputs of edited graph",
+          "expected": "unsat"
+        }
+      ],
+      "site_sha256": "b950d5d9c77638ecdf154892eb947de6779d46244584682aa87b6c6737a7f487",
+      "whole": {
+        "v": {
+          "yosys": "unsat",
+          "yices": "unsat",
+          "cnf_sha256": "53bf3176d92e7b6715a674d418528ad27020fe6582f0b9a1d075909b3119218c",
+          "result_sha256": "59ab897489e1abaf88a214683f9abafee40d60152faf0de3a72a8ff9a347a77d"
+        }
+      },
+      "result_net": "79267ce1d52632b14b91a8770e27135e5c618827ade22fe2dabbcbb9130c7edb",
+      "result_mapped": {
+        "z3": "unsat",
+        "launch_to_capture_edges": 2,
+        "proof_sha256": "7f75bc018a8894d6fb435f6f0d42159040d7bf2d1f40dfe4cd203c7a417e47b5"
+      },
+      "after": [
+        {
+          "seed": 19,
+          "mhz": 50,
+          "fmax_mhz": 152.2997283935547,
+          "meets": true,
+          "cells": 210,
+          "used": {
+            "ICESTORM_LC": 210,
+            "ICESTORM_PLL": 0,
+            "ICESTORM_RAM": 0,
+            "SB_GB": 1,
+            "SB_IO": 114,
+            "SB_WARMBOOT": 0
+          },
+          "route_sha256": "96295af7cf412ef9d0fa36d8e0b487c46edd9dffdf2dd6983429a74a7a52f195",
+          "argv": [
+            "nextpnr-ice40",
+            "--hx8k",
+            "--package",
+            "ct256",
+            "--seed",
+            "19",
+            "--freq",
+            "50",
+            "--json",
+            "result-net.json",
+            "--asc",
+            "result-19.asc",
+            "--report",
+            "result-19.json",
+            "--threads",
+            "1",
+            "--pcf",
+            "pins.pcf",
+            "--timing-allow-fail"
+          ]
+        },
+        {
+          "seed": 7,
+          "mhz": 50,
+          "fmax_mhz": 152.2997283935547,
+          "meets": true,
+          "cells": 210,
+          "used": {
+            "ICESTORM_LC": 210,
+            "ICESTORM_PLL": 0,
+            "ICESTORM_RAM": 0,
+            "SB_GB": 1,
+            "SB_IO": 114,
+            "SB_WARMBOOT": 0
+          },
+          "route_sha256": "c14354fec9c122a78cac29c54221648d08d33cf82c29fcc113b1e3cf7a6b48a3",
+          "argv": [
+            "nextpnr-ice40",
+            "--hx8k",
+            "--package",
+            "ct256",
+            "--seed",
+            "7",
+            "--freq",
+            "50",
+            "--json",
+            "result-net.json",
+            "--asc",
+            "result-7.asc",
+            "--report",
+            "result-7.json",
+            "--threads",
+            "1",
+            "--pcf",
+            "pins.pcf",
+            "--timing-allow-fail"
+          ]
+        },
+        {
+          "seed": 43,
+          "mhz": 50,
+          "fmax_mhz": 157.8531951904297,
+          "meets": true,
+          "cells": 210,
+          "used": {
+            "ICESTORM_LC": 210,
+            "ICESTORM_PLL": 0,
+            "ICESTORM_RAM": 0,
+            "SB_GB": 1,
+            "SB_IO": 114,
+            "SB_WARMBOOT": 0
+          },
+          "route_sha256": "228ebe99057327358e5594822eaa6a1472fffe29ae58ffb84ca56fec2abab796",
+          "argv": [
+            "nextpnr-ice40",
+            "--hx8k",
+            "--package",
+            "ct256",
+            "--seed",
+            "43",
+            "--freq",
+            "50",
+            "--json",
+            "result-net.json",
+            "--asc",
+            "result-43.asc",
+            "--report",
+            "result-43.json",
+            "--threads",
+            "1",
+            "--pcf",
+            "pins.pcf",
+            "--timing-allow-fail"
+          ]
+        }
+      ],
+      "reason": "no strict routed area reduction",
+      "cost_end": 26
+    }
+  ],
+  "notes": [
+    {
+      "sites": [
+        "$source.v:10$add$1",
+        "$source.v:11$sub$2",
+        "$source.v:12$add$3",
+        "$source.v:13$sub$4"
+      ],
+      "reason": "inactive or overlapping selectors"
+    },
+    {
+      "sites": [
+        "$source.v:10$add$1",
+        "$source.v:11$sub$2",
+        "$source.v:12$add$3"
+      ],
+      "reason": "inactive or overlapping selectors"
+    },
+    {
+      "sites": [
+        "$source.v:10$add$1",
+        "$source.v:11$sub$2",
+        "$source.v:13$sub$4"
+      ],
+      "reason": "inactive or overlapping selectors"
+    },
+    {
+      "sites": [
+        "$source.v:10$add$1",
+        "$source.v:12$add$3",
+        "$source.v:13$sub$4"
+      ],
+      "reason": "inactive or overlapping selectors"
+    },
+    {
+      "sites": [
+        "$source.v:11$sub$2",
+        "$source.v:12$add$3",
+        "$source.v:13$sub$4"
+      ],
+      "reason": "inactive or overlapping selectors"
+    },
+    {
+      "sites": [
+        "$source.v:10$add$1",
+        "$source.v:11$sub$2"
+      ],
+      "reason": "inactive or overlapping selectors"
+    },
+    {
+      "sites": [
+        "$source.v:10$add$1",
+        "$source.v:12$add$3"
+      ],
+      "reason": "inactive or overlapping selectors"
+    },
+    {
+      "sites": [
+        "$source.v:10$add$1",
+        "$source.v:13$sub$4"
+      ],
+      "reason": "inactive or overlapping selectors"
+    },
+    {
+      "sites": [
+        "$source.v:11$sub$2",
+        "$source.v:13$sub$4"
+      ],
+      "reason": "inactive or overlapping selectors"
+    },
+    {
+      "sites": [
+        "$source.v:10$add$1"
+      ],
+      "rule": "disjoint-add",
+      "reason": "an exposed bit blocks the rule"
+    },
+    {
+      "sites": [
+        "$source.v:11$sub$2"
+      ],
+      "rule": "contained-sub",
+      "reason": "an exposed bit blocks the rule"
+    },
+    {
+      "sites": [
+        "$source.v:12$add$3"
+      ],
+      "rule": "disjoint-add",
+      "reason": "an exposed bit blocks the rule"
+    },
+    {
+      "sites": [
+        "$source.v:13$sub$4"
+      ],
+      "rule": "contained-sub",
+      "reason": "an exposed bit blocks the rule"
+    }
+  ],
+  "state": "complete",
+  "costs": [
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 2.258
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 0.3921
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.4483
+    },
+    {
+      "tool": "cvc5",
+      "status": "ok",
+      "seconds": 0.6271
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.942
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.7932
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.7241
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.4309
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.9459
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.6697
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.2811
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 2.1806
+    },
+    {
+      "tool": "cvc5",
+      "status": "ok",
+      "seconds": 0.8695
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 0.7705
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 2.7256
+    },
+    {
+      "tool": "yices-sat",
+      "status": "ok",
+      "seconds": 1.3677
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 39.9948
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 3.3441
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 11.3914
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 7.9346
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 13.4613
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 49.76
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 3.0258
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 20.1757
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 17.9436
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 15.1524
+    }
+  ],
+  "phase": "Finished",
+  "seconds": 225.2,
+  "top": "opt_share_test",
+  "ports": [
+    {
+      "name": "a",
+      "direction": "input",
+      "width": 16,
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "b",
+      "direction": "input",
+      "width": 16,
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "c",
+      "direction": "input",
+      "width": 16,
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "d",
+      "direction": "input",
+      "width": 16,
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "sel",
+      "direction": "input",
+      "width": 1,
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "res",
+      "direction": "output",
+      "width": 48,
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    }
+  ],
+  "sites": [
+    {
+      "cell": "$source.v:10$add$1",
+      "operation": "$add",
+      "location": "source.v:10.31-10.34",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "res"
+      ]
+    },
+    {
+      "cell": "$source.v:13$sub$4",
+      "operation": "$sub",
+      "location": "source.v:13.38-13.41",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "res"
+      ]
+    },
+    {
+      "cell": "$source.v:11$sub$2",
+      "operation": "$sub",
+      "location": "source.v:11.31-11.34",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "res"
+      ]
+    },
+    {
+      "cell": "$source.v:12$add$3",
+      "operation": "$add",
+      "location": "source.v:12.38-12.41",
+      "width": 16,
+      "signed": false,
+      "operands": [
+        16,
+        16
+      ],
+      "outputs": [
+        "res"
+      ]
+    }
+  ],
+  "proposals": 2,
+  "counterexamples": [
+    {
+      "shortcut": {
+        "rule": "disjoint-add",
+        "sites": [
+          "$source.v:10$add$1"
+        ],
+        "keep": [
+          0
+        ]
+      },
+      "inputs": {
+        "a": 37739,
+        "b": 45417,
+        "c": 0,
+        "d": 0,
+        "sel": 1
+      },
+      "mismatches": {
+        "res": {
+          "original": 248498217829588,
+          "shortcut": 248498217857899
+        }
+      }
+    }
+  ],
+  "source_net": "c431d4ee8732311d6ca867154a5e61aaf95333eafae65ee4dfc0fdd6d4772e31",
+  "source_mapped": {
+    "z3": "unsat",
+    "launch_to_capture_edges": 2,
+    "proof_sha256": "6bbc34caaeabe7a579a03ad362ca4c62a53315f83c0e34ed7f77385be0de3c41"
+  },
+  "before": [
+    {
+      "seed": 19,
+      "mhz": 50,
+      "fmax_mhz": 154.6072998046875,
+      "meets": true,
+      "cells": 205,
+      "used": {
+        "ICESTORM_LC": 205,
+        "ICESTORM_PLL": 0,
+        "ICESTORM_RAM": 0,
+        "SB_GB": 1,
+        "SB_IO": 114,
+        "SB_WARMBOOT": 0
+      },
+      "route_sha256": "f95d47446a7a3a3e335096fc7844ac06f7617d2e39d9144187ccb9286a56727e",
+      "argv": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--seed",
+        "19",
+        "--freq",
+        "50",
+        "--json",
+        "source-net.json",
+        "--asc",
+        "source-19.asc",
+        "--report",
+        "source-19.json",
+        "--threads",
+        "1",
+        "--pcf",
+        "pins.pcf",
+        "--timing-allow-fail"
+      ]
+    },
+    {
+      "seed": 7,
+      "mhz": 50,
+      "fmax_mhz": 153.11590576171875,
+      "meets": true,
+      "cells": 205,
+      "used": {
+        "ICESTORM_LC": 205,
+        "ICESTORM_PLL": 0,
+        "ICESTORM_RAM": 0,
+        "SB_GB": 1,
+        "SB_IO": 114,
+        "SB_WARMBOOT": 0
+      },
+      "route_sha256": "abe928b97f6a174e917c0301f528a2640c4d485626b02b89573cd6071216265f",
+      "argv": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--seed",
+        "7",
+        "--freq",
+        "50",
+        "--json",
+        "source-net.json",
+        "--asc",
+        "source-7.asc",
+        "--report",
+        "source-7.json",
+        "--threads",
+        "1",
+        "--pcf",
+        "pins.pcf",
+        "--timing-allow-fail"
+      ]
+    },
+    {
+      "seed": 43,
+      "mhz": 50,
+      "fmax_mhz": 172.95053100585938,
+      "meets": true,
+      "cells": 205,
+      "used": {
+        "ICESTORM_LC": 205,
+        "ICESTORM_PLL": 0,
+        "ICESTORM_RAM": 0,
+        "SB_GB": 1,
+        "SB_IO": 114,
+        "SB_WARMBOOT": 0
+      },
+      "route_sha256": "3ea9b26bd8545807c637a43dc7f614a13c84d32aaae038d32c79a1036b065a23",
+      "argv": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--seed",
+        "43",
+        "--freq",
+        "50",
+        "--json",
+        "source-net.json",
+        "--asc",
+        "source-43.asc",
+        "--report",
+        "source-43.json",
+        "--threads",
+        "1",
+        "--pcf",
+        "pins.pcf",
+        "--timing-allow-fail"
+      ]
+    }
+  ],
+  "reason": "no strict routed area reduction",
+  "result_sha256": "fcddfd5270dadee6bfef6369613d0ac16b6ae0e9e52403db9a3ab236f5cf4cdc"
+}

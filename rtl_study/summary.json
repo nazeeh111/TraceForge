@@ -1,0 +1,76 @@
+{
+  "compiler": "1a9408450fd9450493de9950da07442d2979c6ac",
+  "groups": {
+    "examples": {
+      "count": 8,
+      "proved": 7,
+      "accepted": 5,
+      "beats_control": 5,
+      "mean_gain_pct": 24.642872607853093,
+      "elapsed_seconds": 2239.342,
+      "control_seconds": 590.445,
+      "ablation_seconds": 5.441,
+      "outcomes": {
+        "accepted": 5,
+        "area tie or increase": 2,
+        "no proposal": 1
+      }
+    },
+    "rtlopt": {
+      "count": 40,
+      "proved": 5,
+      "accepted": 3,
+      "beats_control": 2,
+      "mean_gain_pct": 1.54463058419244,
+      "elapsed_seconds": 2906.962,
+      "control_seconds": 257.745,
+      "ablation_seconds": 0,
+      "outcomes": {
+        "accepted": 3,
+        "area tie or increase": 1,
+        "baseline timing": 1,
+        "frontend syntax": 1,
+        "no proposal": 13,
+        "parameterized top": 8,
+        "uncertain search": 2,
+        "unknown value": 1,
+        "unsupported state or cell": 10
+      }
+    },
+    "yosys": {
+      "count": 10,
+      "proved": 2,
+      "accepted": 2,
+      "beats_control": 2,
+      "mean_gain_pct": 5.495852187028658,
+      "elapsed_seconds": 292.582,
+      "control_seconds": 154.252,
+      "ablation_seconds": 0,
+      "outcomes": {
+        "accepted": 2,
+        "unknown value": 8
+      }
+    },
+    "all": {
+      "count": 58,
+      "proved": 14,
+      "accepted": 10,
+      "beats_control": 9,
+      "mean_gain_pct": 5.411840105186361,
+      "elapsed_seconds": 5438.886,
+      "control_seconds": 1002.442,
+      "ablation_seconds": 5.441,
+      "outcomes": {
+        "accepted": 10,
+        "area tie or increase": 3,
+        "baseline timing": 1,
+        "frontend syntax": 1,
+        "no proposal": 14,
+        "parameterized top": 8,
+        "uncertain search": 2,
+        "unknown value": 9,
+        "unsupported state or cell": 10
+      }
+    }
+  }
+}

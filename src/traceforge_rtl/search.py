@@ -8,6 +8,7 @@ from pathlib import Path
 from .common import Refuse, digest, read, require
 from .guards import controls, guard, narrow, to_smt
 from .logic import Cut, Formula, all_of, bv, neq
+from .portable import compile_rule, instantiate, shape
 from .recode import infer
 
 LEARNED_SHA = "b5b0ecee1ccd20cc84d6e4a70a555824e561342fb1682237968dfaab63332b1f"
@@ -28,7 +29,7 @@ def learned_add():
     return r["name"]
 
 
-def gates(g, tools, sites, notes):
+def gates(g, tools, sites, notes, library=None):
     # One backward traversal per candidate group, followed by a SAT test for
     # exclusivity. There need not be a common mux or even a common output.
     tested = 0
@@ -43,6 +44,10 @@ def gates(g, tools, sites, notes):
                 if tested >= 64:
                     break
                 if any(not g.parents[s].isdisjoint(group) for s in group):
+                    continue
+                if library is not None and not any(
+                    row["inputs"] == shape(g, group) for row in library["rules"]
+                ):
                     continue
                 tested += 1
                 info = controls(g, group)
@@ -124,13 +129,17 @@ def mul_plans(g, s, tools, cut, xy, highest):
         yield dict(rule="narrow-product", sites=[s], sizes=sizes)
 
 
-def single(g, s, tools, notes):
+def single(g, s, tools, notes, library=None):
     f = Formula(g)
     cut = Cut(f, g, s)
     w = cut.width
     xy = [f.fresh(w, f.base.word(v)) for v in g.operands(s)]
     op = g.cells[s]["type"]
-    if op == "$mul":
+    if library is not None:
+        options = instantiate(library, g, s)
+        if not options:
+            return
+    elif op == "$mul":
         live = f.check(tools, [cut.toggle(i) for i in range(w)])
         if "sat" not in live:
             notes.append(dict(sites=[s], reason="no sensitizable bit"))
@@ -185,20 +194,50 @@ def savings(g, plan):
     return total
 
 
-def discover(g, tools, notes, max_sites=12, learned=True):
+def carries_residue(plan):
+    """Cheap sufficient conditions. The separate unconditional low-bit proof is mandatory."""
+    if len(plan["sites"]) != 1 or not plan["keep"][0]:
+        return False
+    k = plan["keep"][0]
+    if plan["rule"] == "affine-product":
+        j, d, _, m, c = plan["encoding"]
+        return j == 0 and d >= k and (m - 1) % (1 << k) == 0 and c % (1 << k) == 0
+    if plan["rule"] == "narrow-product":
+        return min(d for d, _ in plan["sizes"]) >= k
+    return False
+
+
+def discover(g, tools, notes, max_sites=12, learned=True, library=None, compact=True):
     sites = sorted(g.sites(), key=lambda s: (g.cells[s]["type"] != "$mul", -len(g.y(s)), s))[
         :max_sites
     ]
-    if len(g.sites()) > len(sites):
+    large = len(g.sites()) > len(sites)
+    if large:
+        # Preserve siblings at a shared arithmetic stage. Lexicographic
+        # source order can exhaust the budget on one opcode in an unroll.
+        sites = sorted(g.sites(), key=lambda s: (-len(g.y(s)), len(g.parents[s]), s))[:max_sites]
+    if large:
         notes.append(dict(reason="site budget", visited=sites))
-    proposals = list(gates(g, tools, sites, notes))
+    proposals = list(gates(g, tools, sites, notes, library))
+    if library is not None:
+        proposals = [p for p in proposals if compile_rule(g, p) in library["rules"]]
+    if large and proposals:
+        notes.append(dict(reason="prioritized disjoint groups before costly local search"))
+        sites = []
     for s in sites:
         if not learned and g.cells[s]["type"] == "$add":
             continue
         try:
-            proposals.extend(single(g, s, tools, notes))
+            proposals.extend(single(g, s, tools, notes, library))
         except Refuse as exc:
             notes.append(dict(sites=[s], reason=str(exc)))
+            if large:
+                notes.append(dict(reason="bounded remaining search after an uncertain query"))
+                break
+    if compact:
+        for p in proposals:
+            if carries_residue(p):
+                p["fused_low"] = True
     proposals.sort(key=lambda p: -savings(g, p))
     # Try a non-interacting set first, then the individual alternatives. All
     # joint edits face fresh proofs with their peers independently perturbed.

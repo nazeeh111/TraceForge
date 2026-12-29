@@ -15,6 +15,7 @@ from .common import Tools, digest, dump, read, require
 from .explain import describe, illustrations
 from .mapped import verify_map
 from .physical import improvement, route, synth
+from .portable import pack, validate
 from .readback import readback
 from .report import render
 from .search import discover
@@ -77,6 +78,35 @@ def export(root, out, seeds, kind, verify_bitmap):
     return manifest
 
 
+def control(tools, g, raw, kind, seeds, mhz):
+    """Measure the unedited lowering. Only a paired, verified gain can be distilled."""
+    d = tools.root / "normalization"
+    d.mkdir()
+    t = Tools(d, tools.timeout)
+    t.costs = tools.costs
+    (d / ("source." + kind)).write_bytes(raw)
+    emit(t, g)
+    proof = whole(t, g, kind)
+    mod, sha = synth(t, g, "result", kind)
+    mapped = verify_map(t, g, mod, "result")
+    routes = [route(t, "result", mhz, seed) for seed in seeds]
+    require(all(a["meets"] for a in routes), "normalization missed the target")
+    return dict(whole=proof, net=sha, mapped=mapped, routes=routes)
+
+
+def control_files(root, out, seeds, kind):
+    suffixes = ["." + kind, "-mapped.smt2", "-net.json.gz"]
+    for seed in seeds:
+        suffixes.extend([f"-{seed}.json", f"-{seed}.asc.gz"])
+    result = {}
+    for suffix in suffixes:
+        data = (root / "normalization" / ("result" + suffix)).read_bytes()
+        name = "control" + suffix
+        atomic(out / name, data)
+        result[name] = digest(data)
+    return result
+
+
 def clean_error(exc, root):
     return str(exc).replace(str(root), "<job>")[:800]
 
@@ -94,6 +124,9 @@ def optimize(
     inspect=False,
     verify_bitmap=False,
     learned=True,
+    distill=False,
+    compact=True,
+    library=None,
     notify=None,
 ):
     """Publish result only after every gate has passed. Never reuse an existing job."""
@@ -117,6 +150,9 @@ def optimize(
         inspect=inspect,
         readback=verify_bitmap,
         learned=learned,
+        distill=distill,
+        compact=compact,
+        library=None,
         attempts=[],
         notes=[],
         state="running",
@@ -137,10 +173,22 @@ def optimize(
             status("Elaborating module")
             g = elaborate(tools, raw, kind, top)
             report.update(top=g.top, ports=g.ports, sites=[g.describe(s) for s in g.sites()])
+            if library is not None:
+                if isinstance(library, Path):
+                    file = library / "rules.json" if library.is_dir() else library
+                    require(file.stat().st_size <= 65536, "rule library too large")
+                    library = read(file)
+                report["library"] = validate(library)
             status(f"Checking visibility at {len(g.sites())} arithmetic sites")
-            options = discover(g, tools, report["notes"], learned=learned)
+            options = discover(
+                g, tools, report["notes"], learned=learned, library=library, compact=compact
+            )
             report["proposals"] = len(options)
-            report["counterexamples"] = illustrations(g, tools, options, report["notes"])
+            report["counterexamples"] = (
+                illustrations(g, tools, options, report["notes"])
+                if len(g.sites()) <= 12 and learned and library is None
+                else []
+            )
             require(options, "no applicable opportunity in the search budget")
             baseline = None
             for index, plans in enumerate(options[:tries]):
@@ -186,6 +234,18 @@ def optimize(
                         status(f"Routing candidate {index + 1} with seed {seed}")
                         row["after"].append(route(tools, "result", mhz, seed))
                     gain = improvement(baseline, row["after"])
+                    if distill or library is not None:
+                        if "control" not in report:
+                            status("Checking area after the same lowering without the edit")
+                            report["control"] = control(tools, g, raw, kind, seeds, mhz)
+                        row["gain_over_control_pct"] = improvement(
+                            report["control"]["routes"], row["after"]
+                        )
+                    if distill:
+                        packet = pack(g, plans, raw)
+                        require(
+                            len(packet["rules"]) == 1, "cannot isolate a single rule in this edit"
+                        )
                     if verify_bitmap:
                         row["readback"] = []
                         for routed in row["after"]:
@@ -194,11 +254,17 @@ def optimize(
                                 readback(tools, kind, routed["seed"], routed["route_sha256"])
                             )
                     artifacts = export(root, out, seeds, kind, verify_bitmap)
+                    if distill or library is not None:
+                        artifacts.update(control_files(root, out, seeds, kind))
                     winner = (root / ("result." + kind)).read_bytes()
                     require(
                         digest(winner) == row["whole"][kind]["result_sha256"],
                         "output changed after proof",
                     )
+                    if distill:
+                        blob = dump(packet).encode()
+                        atomic(out / "rules.json", blob)
+                        artifacts["rules.json"] = digest(blob)
                     row["status"] = "accepted"
                     report.update(
                         decision="replace",
@@ -270,7 +336,10 @@ def compare_evidence(saved, fresh, route_again):
         saved["result_sha256"] == actual["whole"][saved["kind"]]["result_sha256"],
         "different verified result",
     )
+    identical(fresh.get("library"), saved.get("library"), "library")
+    identical(fresh.get("distill", False), saved.get("distill", False), "distill mode")
     if route_again:
+        identical(fresh.get("control"), saved.get("control"), "normalization")
         require(fresh["decision"] == "replace", "no routed winner")
         for key in (
             "before",
@@ -339,6 +408,9 @@ def replay(job, *, source=None, route_again=True, notify=None):
             inspect=not route_again,
             verify_bitmap=saved["readback"],
             learned=saved["learned"],
+            distill=saved.get("distill", False),
+            compact=saved.get("compact", False),
+            library=saved.get("library"),
             notify=notify,
         )
         compare_evidence(saved, fresh, route_again)

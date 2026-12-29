@@ -1,0 +1,3 @@
+*/source.v -text -whitespace
+# Bit-exact IceStorm output carries a terminal blank line.
+*/*-extracted.v -text -whitespace

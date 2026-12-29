@@ -62,7 +62,7 @@ struct TraceForgePass : public Pass {
     void help() override
     {
         log("\n    traceforge [-mhz 50] [-seeds 19,7,43] [-tries 3] [-out directory]\n");
-        log("               [-timeout seconds] [-python executable] [-inspect] [-readback] [-no-learned]\n\n");
+        log("               [-timeout seconds] [-python executable] [-inspect] [-readback] [-no-learned]\n               [-distill] [-reuse file]\n\n");
         log("Use a full selection after hierarchy -top. Accept only a smaller\n");
         log("registered HX8K implementation at the requested clock on every seed.\n");
         log("A missing proof, a tie or a tool failure leaves the module in place.\n");
@@ -80,7 +80,7 @@ struct TraceForgePass : public Pass {
         std::vector<std::string> opts;
         for (size_t i = 1; i < args.size(); i++) {
             auto flag = args[i];
-            if (flag == "-inspect" || flag == "-readback" || flag == "-no-learned") {
+            if (flag == "-inspect" || flag == "-readback" || flag == "-no-learned" || flag == "-distill") {
                 opts.push_back("-" + flag);
                 continue;
             }
@@ -89,7 +89,7 @@ struct TraceForgePass : public Pass {
             if (flag == "-python")
                 helper = {args[i], "-m", "traceforge_rtl"};
             else if (flag == "-out" || flag == "-seeds" || flag == "-mhz" ||
-                     flag == "-tries" || flag == "-timeout")
+                     flag == "-tries" || flag == "-timeout" || flag == "-reuse")
                 opts.push_back("-" + flag + "=" + args[i]);
             else
                 log_cmd_error("Unknown traceforge option %s.\n", flag.c_str());

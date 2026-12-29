@@ -111,6 +111,8 @@ def mapped_formula(graph, module):
         neq(f.base.outputs[name], concat([value(b, 2) for b in reversed(word)]))
         for name, word in outputs.items()
     )
+    if f.default_hits:
+        diff = any_of([diff, *f.default_hits])
     return f.script([diff])
 
 

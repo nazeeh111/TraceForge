@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+    <title>crossfade · TraceForge</title><style>
+:root{--ink:#141719;--muted:#59636c;--line:#dee2e6;--blue:#1859ae;--ok:#146246;
+--amber:#95460c;--mono:"Geist Mono","SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{font:15px/1.5 Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+font-variant-numeric:tabular-nums;background:#f8f9fa;color:var(--ink);margin:0;overflow-wrap:anywhere}
+header,main,footer{max-width:1040px;padding:0 32px;margin:auto}
+header,nav,.pair,.legend,.title{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{justify-content:space-between;padding-block:20px}
+nav{font-size:14px}a{color:var(--blue);text-underline-offset:4px}
+h1,h2,h3,p,pre{margin:0}h1{font-size:32px;line-height:1.2;font-weight:600}
+h2{font-size:20px;font-weight:600;margin-bottom:16px}h3{font-weight:600;font-size:16px}
+strong{font-weight:600}code,pre,.num{font-family:var(--mono);font-size:14px}
+p+p,summary+*,h3+p{margin-top:8px}small,.muted,footer{font-size:14px;color:var(--muted)}
+article,section{background:white;border:1px solid var(--line);border-radius:8px;padding:24px}
+main{display:grid;gap:16px}main>*,.cols>*{min-width:0}
+.title{justify-content:space-between;margin-bottom:12px}.verdict{color:var(--ok);font-weight:600}
+.hold{color:var(--amber)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.big{font-size:36px;font-weight:500;line-height:1.2}.metrics{display:grid;gap:24px;
+grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+.metrics span{display:block;color:var(--muted);font-size:14px;margin-bottom:4px}
+.site+.site,details+details,.example+.example{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.condition{display:block;color:var(--blue);margin-top:4px}
+.strip{display:flex;gap:2px;margin-top:16px}
+.strip span{flex:1;min-width:0;border-radius:2px;background:#235c9b;color:white;text-align:center;
+font:13px/32px var(--mono);overflow:hidden}
+.strip span.retained{background:#ffdd9a;color:#543600}
+.legend{margin-top:8px;gap:16px;color:var(--muted);font-size:14px}
+.legend span:before{display:inline-block;content:"";margin-right:8px;width:12px;height:12px;
+border-radius:2px;vertical-align:-1px;background:#235c9b}
+.legend .retained:before{background:#ffdd9a}
+pre{white-space:pre-wrap;word-break:break-word;border-radius:4px;background:#f3f5f7;
+padding:12px;margin:12px 0}summary{color:var(--blue);cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{font-weight:400;text-align:right;padding:8px 0;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}th:first-child,td:first-child{text-align:left}
+input{accent-color:var(--blue);width:100%;margin:12px 0}
+label,.pair{justify-content:space-between}
+.probe{margin-top:20px}.probe p{font-size:14px}output{font-weight:600}
+.bar{display:grid;align-items:center;grid-template-columns:80px 1fr 40px;gap:8px;font-size:14px}
+.bar+.bar{margin-top:12px}.bar i{background:#657586;height:20px;border-radius:2px}
+.bar i.new{background:var(--ok)}.bar strong{text-align:right}
+.bars{margin:16px 0 20px}.proof{display:grid;gap:12px}
+.proof a{font-size:14px}footer{padding-block:20px 36px}
+.example code{color:var(--amber)}.warn{font-size:14px;color:var(--amber)}
+.file{font-size:14px}a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+@media(max-width:720px){
+ header,main,footer{padding-inline:16px}header{gap:8px}article,section{padding:16px}
+ .cols{grid-template-columns:1fr}.metrics{gap:8px}.big{font-size:24px}h1{font-size:24px}
+ .metrics span,th,td,small,.legend{font-size:13px}.strip{gap:1px}
+ .strip span{font-size:11px}.strip.dense span{color:transparent}
+ .legend{gap:8px}.title{gap:8px}nav{gap:12px}
+}
+@media(max-width:400px){.metrics{grid-template-columns:1fr 1fr}.metrics div:last-child{grid-column:1/-1}}
+@media print{body{background:white}.probe,nav{display:none}section,article{break-inside:avoid}}
+</style>
+    <header><strong>TraceForge / RTL</strong><nav><a href="source.v">Source</a>
+    <a href="result.v">Result</a><a href="report.json">Decision record</a></nav></header>
+    <main><article><div class="title"><h1>crossfade</h1><strong class="verdict">Verified replacement</strong></div>
+    <p>All 3 placements met the target on both implementations.</p><div class="metrics"><div><span>Area saved</span><strong class="big">27.2%</strong></div><div><span>Clock target</span><strong class="big">50 MHz</strong></div><div><span>Elapsed time</span><strong class="big">328.6 s</strong></div></div></article>
+    <div class="cols"><section><h2>Applied arithmetic changes</h2><div class="site"><h3>Share one multiplier</h3><small>source.v:11.22-11.30</small>
+    <pre>wire [11:0] lx = x * left;</pre><p>Condition proved at this site</p><code class="condition">play_left</code>
+    <div class="strip " aria-hidden="true"><span class="guarded" title="Bit 11 · guarded">11</span><span class="guarded" title="Bit 10 · guarded">10</span><span class="guarded" title="Bit 9 · guarded">9</span><span class="guarded" title="Bit 8 · guarded">8</span><span class="guarded" title="Bit 7 · guarded">7</span><span class="guarded" title="Bit 6 · guarded">6</span><span class="guarded" title="Bit 5 · guarded">5</span><span class="guarded" title="Bit 4 · guarded">4</span><span class="guarded" title="Bit 3 · guarded">3</span><span class="guarded" title="Bit 2 · guarded">2</span><span class="guarded" title="Bit 1 · guarded">1</span><span class="retained" title="Bit 0 · retained">0</span></div>
+    <div class="legend"><span>11 guarded bits</span><span class="retained">1 always computed</span></div>
+    <p class="muted">12 bits, unsigned, wrapping · Outputs l, odd</p></div><div class="site"><h3>Share one multiplier</h3><small>source.v:12.22-12.31</small>
+    <pre>wire [11:0] rx = x * right;</pre><p>Condition proved at this site</p><code class="condition">play_right</code>
+    <div class="strip " aria-hidden="true"><span class="guarded" title="Bit 11 · guarded">11</span><span class="guarded" title="Bit 10 · guarded">10</span><span class="guarded" title="Bit 9 · guarded">9</span><span class="guarded" title="Bit 8 · guarded">8</span><span class="guarded" title="Bit 7 · guarded">7</span><span class="guarded" title="Bit 6 · guarded">6</span><span class="guarded" title="Bit 5 · guarded">5</span><span class="guarded" title="Bit 4 · guarded">4</span><span class="guarded" title="Bit 3 · guarded">3</span><span class="guarded" title="Bit 2 · guarded">2</span><span class="guarded" title="Bit 1 · guarded">1</span><span class="retained" title="Bit 0 · retained">0</span></div>
+    <div class="legend"><span>11 guarded bits</span><span class="retained">1 always computed</span></div>
+    <p class="muted">12 bits, unsigned, wrapping · Outputs r, odd</p></div></section><section><h2>Routed area and timing</h2>
+    <p class="muted">Logic cells for seed 19</p><div class="bars"><div class="bar"><span>Original</span><i class="" style="width:100.000%"></i><strong>180</strong></div><div class="bar"><span>Candidate</span><i class="new" style="width:72.778%"></i><strong>131</strong></div></div>
+    <table><thead><tr><th>Seed</th><th>Original<br>MHz</th><th>Candidate<br>MHz</th><th>Logic<br>cells</th></tr></thead>
+    <tbody><tr data-limit="104.58062744140625"><td>19</td><td>133.0</td><td>104.6</td><td>180 → 131</td></tr><tr data-limit="104.58062744140625"><td>7</td><td>132.2</td><td>104.6</td><td>180 → 131</td></tr><tr data-limit="89.84725952148438"><td>43</td><td>115.5</td><td>89.8</td><td>180 → 131</td></tr></tbody></table>
+    <div class="probe"><label class="pair" for="target">Check a different clock <output id="requested">50 MHz</output></label>
+    <input id="target" type="range" min="1" max="143" value="50">
+    <p id="fits" aria-live="polite"></p><p class="muted">Uses the measured placements. Moving this slider leaves the decision and the routes unchanged.</p></div></section></div><section><h2>Why the shortcut fails</h2><div class="example"><h3>Share one multiplier · full word</h3>
+        <p class="muted">Raw input words</p><code>x=21, left=32, right=7, select=0, mute=0</code>
+        <table><thead><tr><th>Output</th><th>Original</th><th>Shortcut</th></tr></thead>
+        <tbody><tr><td>odd</td><td>1</td><td>0</td></tr></tbody></table></div>
+    <p class="muted">This input disproves an unrestricted substitution. A saved replacement must pass the separate checks below.</p></section>
+    <section><h2>Verification</h2><div class="proof"><div class="proof"><p>14 site and graph checks in Z3 and cvc5. All outputs compared by Yosys and the exported CNF checked with Yices. Both mapped networks checked against the original in Z3.</p>
+        <nav><a href="site.smt2">Site obligations</a><a href="check.ys">Yosys miter</a>
+        <a href="result-mapped.smt2">Mapped proof</a><a href="pins.pcf">Pin assignment</a></nav>
+        <details><summary>Independent checks in this directory</summary><pre>traceforge replay .
+yosys -s check.ys
+yices-sat whole.cnf</pre></details></div><div><details><summary>Candidate 1 · accepted</summary>
+        <p></p><table><tbody><tr><td>site 0 word law</td><td>unsat</td></tr><tr><td>site 0 reachable and observable</td><td>sat</td></tr><tr><td>site 0 active replacement</td><td>unsat</td></tr><tr><td>site 0 unconditional low bits</td><td>unsat</td></tr><tr><td>site 0 inactive joint cut</td><td>unsat</td></tr><tr><td>site 0 residual boundary</td><td>sat</td></tr><tr><td>site 1 word law</td><td>unsat</td></tr><tr><td>site 1 reachable and observable</td><td>sat</td></tr><tr><td>site 1 active replacement</td><td>unsat</td></tr><tr><td>site 1 unconditional low bits</td><td>unsat</td></tr><tr><td>site 1 inactive joint cut</td><td>unsat</td></tr><tr><td>site 1 residual boundary</td><td>sat</td></tr><tr><td>group 0 exclusion 0</td><td>unsat</td></tr><tr><td>all outputs of edited graph</td><td>unsat</td></tr></tbody></table></details></div></div></section></main>
+    <footer>iCE40 HX8K · CT256 · Registered test harness · Source SHA-256 <code>999d87849ad28f6e0dfede0cbfff80b8ce7c1579f2053f646e7a19dea224e43d</code></footer>
+    <script>
+const slider=document.querySelector('#target');
+if(slider){
+  const refresh=()=>{
+    let n=0,count=0;
+    for(const row of document.querySelectorAll('[data-limit]')){
+      const pass=Number(row.dataset.limit)>=Number(slider.value);
+      row.classList.toggle('hold',!pass);
+      if(pass)n++;
+      count++;
+    }
+    document.querySelector('#requested').textContent=slider.value+' MHz';
+    document.querySelector('#fits').textContent=n+' of '+count+' pairs meet this clock';
+  };
+  slider.addEventListener('input',refresh);
+  refresh();
+}
+</script></html>

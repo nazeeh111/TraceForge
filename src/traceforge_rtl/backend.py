@@ -7,6 +7,7 @@ import re
 
 from .common import digest, dump, identifier, read, require
 from .graph import Graph, interface
+from .logic import Formula, any_of
 
 NORMALIZE = (
     "proc; select -assert-none m:* t:$*ff* t:$*latch* t:$mem* t:$sr t:$fsm; "
@@ -63,7 +64,14 @@ def elaborate(tools, raw, kind, top):
     require(len(design["modules"]) == 1, "cannot isolate top")
     inferred = next(iter(design["modules"]))
     require(top is None or top == inferred, "unexpected top")
-    return Graph(design, inferred)
+    graph = Graph(design, inferred)
+    if graph.unknown_defaults:
+        f = Formula(graph)
+        selected = any_of(f.default_hits)
+        if f.check(tools, [selected], both=True) == ["sat"]:
+            inputs = f.model(tools, selected, f.pi)
+            require(False, f"reachable unknown default at input words {inputs}")
+    return graph
 
 
 def emit(tools, graph):

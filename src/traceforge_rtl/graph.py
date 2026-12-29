@@ -67,7 +67,15 @@ def interface(module):
 
 
 def inputs(cell):
-    return [b for key, word in cell["connections"].items() if key != "Y" for b in word]
+    # Preserve the actual X in the serialized design. Only a parallel
+    # mux default is eligible for a separate unreachability proof.
+    return [
+        b
+        for key, word in cell["connections"].items()
+        if key != "Y"
+        for b in word
+        if not (cell["type"] == "$pmux" and key == "A" and b == "x")
+    ]
 
 
 def valid_cell(c):
@@ -142,6 +150,11 @@ class Graph:
         for name, c in self.cells.items():
             valid_cell(c)
             self.drive(c["connections"]["Y"], name)
+        self.unknown_defaults = [
+            name
+            for name, c in self.cells.items()
+            if c["type"] == "$pmux" and "x" in c["connections"]["A"]
+        ]
         dependencies = {}
         for name, c in self.cells.items():
             deps = []

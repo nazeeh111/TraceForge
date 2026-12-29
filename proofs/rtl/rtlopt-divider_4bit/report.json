@@ -1,0 +1,1044 @@
+{
+  "schema": "traceforge-rtl/2",
+  "kind": "v",
+  "source_sha256": "eaa18a54ed185ba45101040c2e4f0d63cf1b5dd78cadc78e826dd4899cf33cee",
+  "decision": "replace",
+  "gain_pct": 12.0,
+  "device": "iCE40 HX8K CT256",
+  "mhz": 50,
+  "seeds": [
+    19,
+    7,
+    43
+  ],
+  "tries": 1,
+  "timeout": 600,
+  "inspect": false,
+  "readback": false,
+  "learned": true,
+  "attempts": [
+    {
+      "plans": [
+        {
+          "rule": "share-sum",
+          "sites": [
+            "$source.v:19$sub$10",
+            "$source.v:22$add$11"
+          ],
+          "keep": [
+            0,
+            0
+          ],
+          "selectors": [
+            [
+              "!",
+              [
+                "b",
+                53
+              ]
+            ],
+            [
+              "b",
+              53
+            ]
+          ]
+        }
+      ],
+      "sites": [
+        {
+          "cell": "$source.v:19$sub$10",
+          "operation": "$sub",
+          "location": "source.v:19.25-19.46",
+          "width": 4,
+          "signed": false,
+          "operands": [
+            4,
+            4
+          ],
+          "outputs": [
+            "result",
+            "odd"
+          ],
+          "guard": "!(net 53 (1 bits))",
+          "rule": "share-sum",
+          "keep_low": 0,
+          "overflow": "wrap",
+          "operands_named": [
+            "net 4 (4 bits)",
+            "net 6 (4 bits)"
+          ]
+        },
+        {
+          "cell": "$source.v:22$add$11",
+          "operation": "$add",
+          "location": "source.v:22.25-22.46",
+          "width": 4,
+          "signed": false,
+          "operands": [
+            4,
+            4
+          ],
+          "outputs": [
+            "result",
+            "odd"
+          ],
+          "guard": "net 53 (1 bits)",
+          "rule": "share-sum",
+          "keep_low": 0,
+          "overflow": "wrap",
+          "operands_named": [
+            "net 4 (4 bits)",
+            "net 6 (4 bits)"
+          ]
+        }
+      ],
+      "status": "accepted",
+      "cost_start": 23,
+      "obligations": [
+        {
+          "claim": "site 0 word law",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 0 reachable and observable",
+          "expected": "sat"
+        },
+        {
+          "claim": "site 0 active replacement",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 0 unconditional low bits",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 0 inactive joint cut",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 1 word law",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 1 reachable and observable",
+          "expected": "sat"
+        },
+        {
+          "claim": "site 1 active replacement",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 1 unconditional low bits",
+          "expected": "unsat"
+        },
+        {
+          "claim": "site 1 inactive joint cut",
+          "expected": "unsat"
+        },
+        {
+          "claim": "group 0 exclusion 0",
+          "expected": "unsat"
+        },
+        {
+          "claim": "all outputs of edited graph",
+          "expected": "unsat"
+        }
+      ],
+      "site_sha256": "a9338131415abb7330bce8b0bd5f7495d99065b30a68ea50890bb3225bcdf169",
+      "whole": {
+        "v": {
+          "yosys": "unsat",
+          "yices": "unsat",
+          "cnf_sha256": "f78e67b6b69e2860856eac8b12aae1ca214d8cd498ffeefad9cc8abb357e21ce",
+          "result_sha256": "0e46c41ba06e860dc3c2afdc2df6397cf8a041b17963eb174549a10c07556835"
+        }
+      },
+      "result_net": "3c99774c1c0f11176faa4ddd3b2b2ac990fa2ba62f3e8ec7b587c928fe34d825",
+      "result_mapped": {
+        "z3": "unsat",
+        "launch_to_capture_edges": 2,
+        "proof_sha256": "e638346ae47d123d86e8c16780c10c8f6475dc5cadec1f234aaa2bef3ab465c3"
+      },
+      "after": [
+        {
+          "seed": 19,
+          "mhz": 50,
+          "fmax_mhz": 80.2825927734375,
+          "meets": true,
+          "cells": 44,
+          "used": {
+            "ICESTORM_LC": 44,
+            "ICESTORM_PLL": 0,
+            "ICESTORM_RAM": 0,
+            "SB_GB": 1,
+            "SB_IO": 15,
+            "SB_WARMBOOT": 0
+          },
+          "route_sha256": "99c06548f2199a0cda9eb0baaeb43d36b630efd3c03abeae8e3a1faa7fa61c85",
+          "argv": [
+            "nextpnr-ice40",
+            "--hx8k",
+            "--package",
+            "ct256",
+            "--seed",
+            "19",
+            "--freq",
+            "50",
+            "--json",
+            "result-net.json",
+            "--asc",
+            "result-19.asc",
+            "--report",
+            "result-19.json",
+            "--threads",
+            "1",
+            "--pcf",
+            "pins.pcf",
+            "--timing-allow-fail"
+          ]
+        },
+        {
+          "seed": 7,
+          "mhz": 50,
+          "fmax_mhz": 80.2825927734375,
+          "meets": true,
+          "cells": 44,
+          "used": {
+            "ICESTORM_LC": 44,
+            "ICESTORM_PLL": 0,
+            "ICESTORM_RAM": 0,
+            "SB_GB": 1,
+            "SB_IO": 15,
+            "SB_WARMBOOT": 0
+          },
+          "route_sha256": "e0feebd3ef0bddecdfb37edb008a118101290d30b685a274310d20c3cf650e52",
+          "argv": [
+            "nextpnr-ice40",
+            "--hx8k",
+            "--package",
+            "ct256",
+            "--seed",
+            "7",
+            "--freq",
+            "50",
+            "--json",
+            "result-net.json",
+            "--asc",
+            "result-7.asc",
+            "--report",
+            "result-7.json",
+            "--threads",
+            "1",
+            "--pcf",
+            "pins.pcf",
+            "--timing-allow-fail"
+          ]
+        },
+        {
+          "seed": 43,
+          "mhz": 50,
+          "fmax_mhz": 82.19628143310547,
+          "meets": true,
+          "cells": 44,
+          "used": {
+            "ICESTORM_LC": 44,
+            "ICESTORM_PLL": 0,
+            "ICESTORM_RAM": 0,
+            "SB_GB": 1,
+            "SB_IO": 15,
+            "SB_WARMBOOT": 0
+          },
+          "route_sha256": "245680d929ef6504e8721b11939d5501849b6b58960af221b3f177f591b42690",
+          "argv": [
+            "nextpnr-ice40",
+            "--hx8k",
+            "--package",
+            "ct256",
+            "--seed",
+            "43",
+            "--freq",
+            "50",
+            "--json",
+            "result-net.json",
+            "--asc",
+            "result-43.asc",
+            "--report",
+            "result-43.json",
+            "--threads",
+            "1",
+            "--pcf",
+            "pins.pcf",
+            "--timing-allow-fail"
+          ]
+        }
+      ],
+      "cost_end": 38
+    }
+  ],
+  "notes": [
+    {
+      "sites": [
+        "$source.v:19$sub$10"
+      ],
+      "rule": "contained-sub",
+      "reason": "an exposed bit blocks the rule",
+      "counterexample": {
+        "input.A": 11,
+        "input.B": 1,
+        "cut_left": 5,
+        "cut_right": 13
+      }
+    },
+    {
+      "sites": [
+        "$source.v:19$sub$15"
+      ],
+      "rule": "contained-sub",
+      "reason": "an exposed bit blocks the rule",
+      "counterexample": {
+        "input.A": 14,
+        "input.B": 3,
+        "cut_left": 1,
+        "cut_right": 9
+      }
+    },
+    {
+      "sites": [
+        "$source.v:19$sub$20"
+      ],
+      "rule": "contained-sub",
+      "reason": "an exposed bit blocks the rule",
+      "counterexample": {
+        "input.A": 7,
+        "input.B": 3,
+        "cut_left": 1,
+        "cut_right": 9
+      }
+    },
+    {
+      "sites": [
+        "$source.v:19$sub$5"
+      ],
+      "rule": "contained-sub",
+      "reason": "an exposed bit blocks the rule",
+      "counterexample": {
+        "input.A": 11,
+        "input.B": 3,
+        "cut_left": 12,
+        "cut_right": 4
+      }
+    },
+    {
+      "sites": [
+        "$source.v:22$add$11"
+      ],
+      "rule": "disjoint-add",
+      "reason": "an exposed bit blocks the rule",
+      "counterexample": {
+        "input.A": 1,
+        "input.B": 3,
+        "cut_left": 12,
+        "cut_right": 4
+      }
+    },
+    {
+      "sites": [
+        "$source.v:22$add$16"
+      ],
+      "rule": "disjoint-add",
+      "reason": "an exposed bit blocks the rule",
+      "counterexample": {
+        "input.A": 5,
+        "input.B": 2,
+        "cut_left": 5,
+        "cut_right": 13
+      }
+    },
+    {
+      "sites": [
+        "$source.v:22$add$21"
+      ],
+      "rule": "disjoint-add",
+      "reason": "an exposed bit blocks the rule",
+      "counterexample": {
+        "input.A": 3,
+        "input.B": 2,
+        "cut_left": 3,
+        "cut_right": 11
+      }
+    },
+    {
+      "sites": [
+        "$source.v:29$add$24"
+      ],
+      "rule": "disjoint-add",
+      "reason": "an exposed bit blocks the rule",
+      "counterexample": {
+        "input.A": 8,
+        "input.B": 1,
+        "cut_left": 9,
+        "cut_right": 1
+      }
+    }
+  ],
+  "state": "complete",
+  "costs": [
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 0.9147
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 1.5117
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.7611
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 1.8081
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 1.6297
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.8423
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.4826
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.7165
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.7653
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.4689
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.2804
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.7606
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.3794
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.3091
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.3907
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.2763
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.4477
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.1681
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.4492
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.905
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.5918
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.6999
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.7031
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.7691
+    },
+    {
+      "tool": "cvc5",
+      "status": "ok",
+      "seconds": 1.7691
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 0.8977
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 0.5875
+    },
+    {
+      "tool": "yices-sat",
+      "status": "ok",
+      "seconds": 0.6627
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 48.9507
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.7239
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 5.4296
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 4.9879
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 6.6591
+    },
+    {
+      "tool": "yosys",
+      "status": "ok",
+      "seconds": 33.7472
+    },
+    {
+      "tool": "z3",
+      "status": "ok",
+      "seconds": 0.9138
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 3.5755
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 3.1997
+    },
+    {
+      "tool": "nextpnr-ice40",
+      "status": "ok",
+      "seconds": 5.867
+    }
+  ],
+  "phase": "Finished",
+  "seconds": 145.37,
+  "top": "divider_4bit",
+  "ports": [
+    {
+      "name": "A",
+      "direction": "input",
+      "width": 4,
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "B",
+      "direction": "input",
+      "width": 2,
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "result",
+      "direction": "output",
+      "width": 4,
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "odd",
+      "direction": "output",
+      "width": 4,
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    }
+  ],
+  "sites": [
+    {
+      "cell": "$source.v:19$sub$5",
+      "operation": "$sub",
+      "location": "source.v:19.25-19.46",
+      "width": 4,
+      "signed": false,
+      "operands": [
+        4,
+        4
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$10",
+      "operation": "$sub",
+      "location": "source.v:19.25-19.46",
+      "width": 4,
+      "signed": false,
+      "operands": [
+        4,
+        4
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$11",
+      "operation": "$add",
+      "location": "source.v:22.25-22.46",
+      "width": 4,
+      "signed": false,
+      "operands": [
+        4,
+        4
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$15",
+      "operation": "$sub",
+      "location": "source.v:19.25-19.46",
+      "width": 4,
+      "signed": false,
+      "operands": [
+        4,
+        4
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$16",
+      "operation": "$add",
+      "location": "source.v:22.25-22.46",
+      "width": 4,
+      "signed": false,
+      "operands": [
+        4,
+        4
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:19$sub$20",
+      "operation": "$sub",
+      "location": "source.v:19.25-19.46",
+      "width": 4,
+      "signed": false,
+      "operands": [
+        4,
+        4
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:22$add$21",
+      "operation": "$add",
+      "location": "source.v:22.25-22.46",
+      "width": 4,
+      "signed": false,
+      "operands": [
+        4,
+        4
+      ],
+      "outputs": [
+        "result",
+        "odd"
+      ]
+    },
+    {
+      "cell": "$source.v:29$add$24",
+      "operation": "$add",
+      "location": "source.v:29.21-29.42",
+      "width": 4,
+      "signed": false,
+      "operands": [
+        4,
+        4
+      ],
+      "outputs": [
+        "odd"
+      ]
+    }
+  ],
+  "proposals": 3,
+  "counterexamples": [
+    {
+      "shortcut": {
+        "rule": "contained-sub",
+        "sites": [
+          "$source.v:19$sub$5"
+        ],
+        "keep": [
+          0
+        ]
+      },
+      "inputs": {
+        "A": 3,
+        "B": 1
+      },
+      "mismatches": {
+        "result": {
+          "original": 3,
+          "shortcut": 15
+        },
+        "odd": {
+          "original": 0,
+          "shortcut": 4
+        }
+      }
+    },
+    {
+      "shortcut": {
+        "rule": "disjoint-add",
+        "sites": [
+          "$source.v:29$add$24"
+        ],
+        "keep": [
+          0
+        ]
+      },
+      "inputs": {
+        "A": 14,
+        "B": 3
+      },
+      "mismatches": {
+        "odd": {
+          "original": 2,
+          "shortcut": 15
+        }
+      }
+    }
+  ],
+  "source_net": "708074596a648092edf093f6bb332295964ebc6a9a4847897810bfe3d14b9196",
+  "source_mapped": {
+    "z3": "unsat",
+    "launch_to_capture_edges": 2,
+    "proof_sha256": "a16bd0ba64c5f315a09f0377794a36d87331e5560dcd59d7353a0796e49d88fb"
+  },
+  "before": [
+    {
+      "seed": 19,
+      "mhz": 50,
+      "fmax_mhz": 94.89466857910156,
+      "meets": true,
+      "cells": 50,
+      "used": {
+        "ICESTORM_LC": 50,
+        "ICESTORM_PLL": 0,
+        "ICESTORM_RAM": 0,
+        "SB_GB": 1,
+        "SB_IO": 15,
+        "SB_WARMBOOT": 0
+      },
+      "route_sha256": "b7e822510b0c0544e9502ef67e0621228d32f657f73b0f06f201eb3b8d1ea088",
+      "argv": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--seed",
+        "19",
+        "--freq",
+        "50",
+        "--json",
+        "source-net.json",
+        "--asc",
+        "source-19.asc",
+        "--report",
+        "source-19.json",
+        "--threads",
+        "1",
+        "--pcf",
+        "pins.pcf",
+        "--timing-allow-fail"
+      ]
+    },
+    {
+      "seed": 7,
+      "mhz": 50,
+      "fmax_mhz": 83.29862213134766,
+      "meets": true,
+      "cells": 50,
+      "used": {
+        "ICESTORM_LC": 50,
+        "ICESTORM_PLL": 0,
+        "ICESTORM_RAM": 0,
+        "SB_GB": 1,
+        "SB_IO": 15,
+        "SB_WARMBOOT": 0
+      },
+      "route_sha256": "ef5002d3459856d3929e3b8409fe4a50483dde727c6a3669655253770e001882",
+      "argv": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--seed",
+        "7",
+        "--freq",
+        "50",
+        "--json",
+        "source-net.json",
+        "--asc",
+        "source-7.asc",
+        "--report",
+        "source-7.json",
+        "--threads",
+        "1",
+        "--pcf",
+        "pins.pcf",
+        "--timing-allow-fail"
+      ]
+    },
+    {
+      "seed": 43,
+      "mhz": 50,
+      "fmax_mhz": 96.98380279541016,
+      "meets": true,
+      "cells": 50,
+      "used": {
+        "ICESTORM_LC": 50,
+        "ICESTORM_PLL": 0,
+        "ICESTORM_RAM": 0,
+        "SB_GB": 1,
+        "SB_IO": 15,
+        "SB_WARMBOOT": 0
+      },
+      "route_sha256": "3e979f7139e6d1d34054cef3ace7f4e56ef66ec04ffc452bda5759601be9a99f",
+      "argv": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--seed",
+        "43",
+        "--freq",
+        "50",
+        "--json",
+        "source-net.json",
+        "--asc",
+        "source-43.asc",
+        "--report",
+        "source-43.json",
+        "--threads",
+        "1",
+        "--pcf",
+        "pins.pcf",
+        "--timing-allow-fail"
+      ]
+    }
+  ],
+  "accepted": 0,
+  "after": [
+    {
+      "seed": 19,
+      "mhz": 50,
+      "fmax_mhz": 80.2825927734375,
+      "meets": true,
+      "cells": 44,
+      "used": {
+        "ICESTORM_LC": 44,
+        "ICESTORM_PLL": 0,
+        "ICESTORM_RAM": 0,
+        "SB_GB": 1,
+        "SB_IO": 15,
+        "SB_WARMBOOT": 0
+      },
+      "route_sha256": "99c06548f2199a0cda9eb0baaeb43d36b630efd3c03abeae8e3a1faa7fa61c85",
+      "argv": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--seed",
+        "19",
+        "--freq",
+        "50",
+        "--json",
+        "result-net.json",
+        "--asc",
+        "result-19.asc",
+        "--report",
+        "result-19.json",
+        "--threads",
+        "1",
+        "--pcf",
+        "pins.pcf",
+        "--timing-allow-fail"
+      ]
+    },
+    {
+      "seed": 7,
+      "mhz": 50,
+      "fmax_mhz": 80.2825927734375,
+      "meets": true,
+      "cells": 44,
+      "used": {
+        "ICESTORM_LC": 44,
+        "ICESTORM_PLL": 0,
+        "ICESTORM_RAM": 0,
+        "SB_GB": 1,
+        "SB_IO": 15,
+        "SB_WARMBOOT": 0
+      },
+      "route_sha256": "e0feebd3ef0bddecdfb37edb008a118101290d30b685a274310d20c3cf650e52",
+      "argv": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--seed",
+        "7",
+        "--freq",
+        "50",
+        "--json",
+        "result-net.json",
+        "--asc",
+        "result-7.asc",
+        "--report",
+        "result-7.json",
+        "--threads",
+        "1",
+        "--pcf",
+        "pins.pcf",
+        "--timing-allow-fail"
+      ]
+    },
+    {
+      "seed": 43,
+      "mhz": 50,
+      "fmax_mhz": 82.19628143310547,
+      "meets": true,
+      "cells": 44,
+      "used": {
+        "ICESTORM_LC": 44,
+        "ICESTORM_PLL": 0,
+        "ICESTORM_RAM": 0,
+        "SB_GB": 1,
+        "SB_IO": 15,
+        "SB_WARMBOOT": 0
+      },
+      "route_sha256": "245680d929ef6504e8721b11939d5501849b6b58960af221b3f177f591b42690",
+      "argv": [
+        "nextpnr-ice40",
+        "--hx8k",
+        "--package",
+        "ct256",
+        "--seed",
+        "43",
+        "--freq",
+        "50",
+        "--json",
+        "result-net.json",
+        "--asc",
+        "result-43.asc",
+        "--report",
+        "result-43.json",
+        "--threads",
+        "1",
+        "--pcf",
+        "pins.pcf",
+        "--timing-allow-fail"
+      ]
+    }
+  ],
+  "reason": "proved and smaller on every requested placement",
+  "files": {
+    "site.smt2": "a9338131415abb7330bce8b0bd5f7495d99065b30a68ea50890bb3225bcdf169",
+    "check.ys": "116ba1feeff28556b9964dc82c27c6a39830fdba95427e1bb7707e4e9490dc07",
+    "whole-v.cnf.gz": "3744aeb5949a90d5bce766d2b9a19f1298807ed9f76c28c2f04f06b4192930ec",
+    "clocked.v": "dc27e7c0ce6035b7cc38d16ebab741775b68f20c9f6b391925cd234900af1f34",
+    "pins.pcf": "0b74212608b6b1c779b699430ab0d3aa66b6b9d0df8ed46f2ba234af8aaf30dc",
+    "source-synth.ys": "dc114f9023676b585201926b2ca984ff32537f58fccc6f045f900ddfed34b1da",
+    "source-net.json.gz": "cbccc6e6859fdde3dda47a6cad5a8a27e8a7fe231cb9fac950edb8a5ab4c00b0",
+    "source-mapped.smt2": "a16bd0ba64c5f315a09f0377794a36d87331e5560dcd59d7353a0796e49d88fb",
+    "source-19.json": "8157dc580f323c1c5f50a6b54e8e706a35a50f6a8cb359f917edf2c8817ea2d4",
+    "source-19.asc.gz": "15055ace734c9c8af4994b4827597a60a3e90526a4a30abe866dacdec656a2a8",
+    "source-7.json": "e6c6412df7a2f4736caf83699f2be6a32344810b21025d65cf993e85591530c3",
+    "source-7.asc.gz": "c3f56fd0e8fe6951ef590bdc36eb133033a62e501b99421dd6a1d0e9b6ff8615",
+    "source-43.json": "6292b910d50b4fe1a216491fe3c9e6c7fcee57080eb758ed90bced607bd31e68",
+    "source-43.asc.gz": "7670ad512459974823cd07c2bb933e4d3893ac9d5b628b64abbd82d840cfa211",
+    "result-synth.ys": "a5a311c1858a8de8e8c2dc47ce0dba6c2fa41c876f82f14c49c492b3dc8aae00",
+    "result-net.json.gz": "a5228412baa17b558e9cdee5520e142bfe00dcfdaf3b32a248f1204f0d03705a",
+    "result-mapped.smt2": "e638346ae47d123d86e8c16780c10c8f6475dc5cadec1f234aaa2bef3ab465c3",
+    "result-19.json": "6a294b9a35296430cd147c2aae78c845b4c969b6acf599624245a27bb9146f64",
+    "result-19.asc.gz": "68f6411c10fc0518055204a06ff9084aff489dbe5e99d03e5f61ac268f628980",
+    "result-7.json": "3a2a0dd8b86dad31a8577b2899f4e72050f0798e2326403d47c8b7653a97c1be",
+    "result-7.asc.gz": "3cbd8f249c4e08eaab3b3d85bcceefe9ea804d906f9358db499a912a54f3b29f",
+    "result-43.json": "61b2c49af3659f47796085367d64d140a2a854d85e674f9edb4d4c11d280efbc",
+    "result-43.asc.gz": "b9cbb21d74fb22c8e5d545018116bdc6d672de7d0b7e1b7985c2761166b20e4e"
+  },
+  "result_sha256": "0e46c41ba06e860dc3c2afdc2df6397cf8a041b17963eb174549a10c07556835"
+}

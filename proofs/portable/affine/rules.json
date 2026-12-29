@@ -1,0 +1,26 @@
+{
+  "schema": "traceforge-portable/1",
+  "source_sha256": "a5892fe601444ffacf2189912d54c5b26d59a3f901c68cf48102f991951396ff",
+  "rules": [
+    {
+      "rule": "affine-product",
+      "operand": 0,
+      "encoding": [
+        0,
+        4,
+        false,
+        17,
+        0
+      ],
+      "inputs": [
+        [
+          "mul",
+          15,
+          false
+        ]
+      ],
+      "condition": "affine-encoding",
+      "overflow": "wrap"
+    }
+  ]
+}

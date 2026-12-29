@@ -1,0 +1,12 @@
+{
+  "top": "opt_share_test",
+  "source_sha256": "a4a0c4ac21202323e3b116833642371ba54331e8dffc8597f1e760daadd11d8e",
+  "result_sha256": "9053cc1b857eb4a4863b34a3503db84d63040e4f27e587d47ff375800d4c6f1a",
+  "whole": "unsat",
+  "inactive_cuts": "unsat",
+  "sites": 4,
+  "nonvacuity": 4,
+  "adverse_cases": 6,
+  "placement_pairs": 3,
+  "gain_pct": 25.79185520361991
+}

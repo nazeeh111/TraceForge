@@ -1,0 +1,18 @@
+read_verilog -sv -noautowire source.v
+hierarchy -check -top add_sub
+proc; select -assert-none m:* t:$*ff* t:$*latch* t:$mem* t:$sr t:$fsm; flatten -noscopeinfo; opt_clean; check -assert; scc -expect 0
+write_json gold.json
+rename add_sub gold
+design -stash gold
+read_verilog -sv -noautowire result.v
+hierarchy -check -top add_sub
+proc; select -assert-none m:* t:$*ff* t:$*latch* t:$mem* t:$sr t:$fsm; flatten -noscopeinfo; opt_clean; check -assert; scc -expect 0
+write_json gate.json
+rename add_sub gate
+design -stash gate
+design -copy-from gold gold
+design -copy-from gate gate
+miter -equiv -flatten gold gate compare
+hierarchy -check -top compare
+check -assert
+sat -verify -set-def-inputs -prove trigger 0 -dump_cnf whole.cnf compare

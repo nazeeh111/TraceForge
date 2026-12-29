@@ -1,0 +1,15 @@
+read_verilog -sv -noautowire source.v
+read_verilog -sv -noautowire clocked.v
+hierarchy -check -top traceforge_clocked
+proc; flatten -noscopeinfo; opt_clean; check -assert; scc -expect 0
+design -stash gold
+read_verilog -sv -noautowire result-43-extracted.v
+hierarchy -check -top routed
+proc; flatten -noscopeinfo; opt_clean; check -assert; scc -expect 0
+setattr -unset init w:*
+write_json extracted.json
+design -copy-from gold traceforge_clocked
+miter -equiv -flatten traceforge_clocked routed compare
+hierarchy -check -top compare
+check -assert
+sat -verify -seq 3 -prove-skip 2 -set-init-def -set-def-inputs -prove trigger 0 -dump_cnf routed.cnf compare

@@ -1,0 +1,4 @@
+# Preserve unmodified input bytes from each upstream fixture.
+*/source.v -text -whitespace
+# Bit-exact IceStorm output carries a terminal blank line.
+*/*-extracted.v -text -whitespace

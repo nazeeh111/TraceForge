@@ -171,6 +171,10 @@ class Builder:
             w = len(g.y(s))
             require(0 <= k < w <= len(new), "invalid residual")
             low = []
+            # If the new word itself computes an exact residue, one producer
+            # suffices. The verifier still checks the entire original prefix.
+            if plan.get("fused_low"):
+                k = 0
             if k:
                 x, y = g.operands(s)
                 low = self.binary(old["type"][1:], x[:k], y[:k])

@@ -108,6 +108,7 @@ def describe(g, plans):
             guard=show_gate(g, p, i),
             rule=p["rule"],
             keep_low=p["keep"][i],
+            **({"fused_low": True} if p.get("fused_low") else {}),
             overflow="wrap",
             operands_named=[name_word(g, g.cells[s]["connections"][k]) for k in "AB"],
         )
