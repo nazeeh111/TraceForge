@@ -22,11 +22,15 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def build(out, bundle, archive=None):
+def build(out, bundle, archive=None, *, observability=False):
+    stem = "conditional-arithmetic" if observability else "datapath-rewrites"
+    source = Path("paper/observability" if observability else "paper")
+    pages = 8 if observability else 13
+    receipt_file = "conditional-arithmetic.json" if observability else "paper.json"
     out.mkdir(parents=True, exist_ok=True)
-    inputs = Path("paper/main.tex").read_bytes()
+    inputs = (source / "main.tex").read_bytes()
     if archive is None:
-        archive = out / "datapath-rewrites-source.zip"
+        archive = out / f"{stem}-source.zip"
         with ZipFile(archive, "w") as z:
             entry = ZipInfo("main.tex", (2026, 12, 28, 0, 0, 0))
             entry.external_attr = 0o100644 << 16
@@ -64,7 +68,7 @@ def build(out, bundle, archive=None):
             ),
             "TeX warnings in final pass",
         )
-        pdf = out / "datapath-rewrites.pdf"
+        pdf = out / f"{stem}.pdf"
         shutil.copyfile(sandbox / "main.pdf", pdf)
         receipt = {
             "source_sha256": sha(archive),
@@ -76,8 +80,8 @@ def build(out, bundle, archive=None):
         if shutil.which("pdfinfo"):
             info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
             receipt["pages"] = int(re.search(r"Pages:\s+(\d+)", info)[1])
-            require(receipt["pages"] == 13, "unexpected pagination")
-        (out / "paper.json").write_text(json.dumps(receipt, indent=2) + "\n")
+            require(receipt["pages"] == pages, "unexpected pagination")
+        (out / receipt_file).write_text(json.dumps(receipt, indent=2) + "\n")
         print(receipt)
 
 
@@ -88,5 +92,6 @@ if __name__ == "__main__":
     ap.add_argument(
         "--archive", type=Path, help="compile an existing source ZIP after checking its contents"
     )
+    ap.add_argument("--observability", action="store_true", help="build the conditional RTL paper")
     args = ap.parse_args()
-    build(args.out, args.bundle, args.archive)
+    build(args.out, args.bundle, args.archive, observability=args.observability)

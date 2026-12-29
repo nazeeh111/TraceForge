@@ -1,0 +1,10 @@
+{
+  "source_sha256": "bb3d54044f3a0fedb9675f479c269c07851503158a3d742439eed5bfbf2e9a34",
+  "tex_sha256": "2bda260de0a7b445aeef925dde842366d9232801641959f13f69648db46a56d5",
+  "pdf_sha256": "bf0d679f95946555a8f1d3b113d322a0c870f21b1619b241c9fe90f493717e02",
+  "engine": "tectonic",
+  "compiled_from": [
+    "main.tex"
+  ],
+  "pages": 8
+}

@@ -1,0 +1,445 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=.90in,bottom=.94in,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[font=small,labelfont=bf,skip=6pt,hypcap=false]{caption}
+\definecolor{ink}{RGB}{25,52,75}
+\definecolor{sea}{RGB}{7,99,87}
+\definecolor{quiet}{RGB}{76,95,108}
+\definecolor{line}{RGB}{213,225,230}
+\definecolor{mist}{RGB}{236,244,246}
+\definecolor{gold}{RGB}{255,221,149}
+\usepackage[colorlinks=true,allcolors=ink,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={Which bits still matter? Proving conditional arithmetic rewrites at shared RTL sites},pdfauthor={}}
+\setlength{\parskip}{3.5pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\word}{\mathbb{B}}
+\newcommand{\low}{\operatorname{lo}}
+\newcommand{\obs}{\operatorname{obs}}
+\newcommand{\bitand}{\mathbin{\&}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\barpair}[2]{{\color{quiet}\rule{#1pt}{5pt}}\kern1pt{\color{sea}\rule{#2pt}{5pt}}}
+\newcommand{\divline}{\par\noindent{\color{line}\rule{\linewidth}{.7pt}}\par}
+\newcommand{\barcell}[1]{\makebox[24pt][l]{#1}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Which bits still matter?\par}
+\vspace{5pt}
+{\Large Proving conditional arithmetic rewrites\\[2pt] at shared RTL sites\par}
+\end{center}
+\begin{abstract}
+An enable can hide most of a multiplication while a diagnostic output still
+observes its low bits. We present a bounded optimization pass that asks
+which changes to one internal word can reach any output. Repeated uses
+of the word receive the same perturbation. The pass infers a condition for
+the upper bits, retains a small unconditional residue and checks an edited
+module against the original. It then compares registered FPGA routes with
+fixed pins. In a frozen 58-file evaluation, 14 proposals passed the formal
+checks and ten reduced logic cells at 50\,MHz on all three placements.
+Nine also beat an unedited round trip. Two of ten prospectively selected
+resource-sharing tests improved. In a constructed example, the pass
+recovered a four-bit encoding of a variable coefficient while retaining a
+two-bit monitor, reducing 151 cells to 106. These are results for small
+combinational modules. Coverage and proof time limit their generality.
+\end{abstract}
+
+\section{A small observation can keep an expensive operation alive}
+
+Consider the following synthesizable pattern. Every value of each primary
+input is legal. The port \code{tap} is read even when \code{play} is false.
+\begin{center}
+\begin{minipage}{.95\linewidth}
+\small\ttfamily
+wire [14:0] p = code * sample;\\
+assign word = play \&\& !bad ? p : \{8'h00, sample\};\\
+assign tap = p[1:0];
+\end{minipage}
+\end{center}
+A full replacement valid only during playback can corrupt the monitor.
+An exact replacement of the entire internal word can also demand far more
+than the caller observes. The opportunity lies between those two choices.
+
+Our unit of reuse is a typed arithmetic transformation. Its use at each
+new site requires a fresh argument about control, fanout and cost. The
+implementation accepts a self-contained Verilog compilation unit or a
+snapshot of a live Yosys design. It has no model dependency at use time.
+It preserves the original module on uncertainty.
+
+\lead{Questions.} Can a solver recover enough context to reduce an operation
+with shared consumers? Does an improvement survive placement, and how much
+of it survives a control for lowering alone? Sections~\ref{sec:contract}
+and~\ref{sec:search} give the local proof and inference procedure.
+Sections~\ref{sec:experiment}--\ref{sec:transfer} separate measured
+transfer from hand-designed examples and post-evaluation changes.
+\clearpage
+
+\section{A local contract for a shared word}\label{sec:contract}
+
+Let \(\word_w=\{0,1\}^w\), numbered from the least significant bit.
+Operands are extended according to the elaborated operation's signedness
+and narrowed to its result width. Arithmetic wraps modulo \(2^w\).
+The contract includes the width, range direction, offset, signedness,
+direction, order and name of each port. We study two-state, acyclic,
+combinational logic.
+
+For primary inputs \(I\), let \(F_s(I,t)\) denote the vector of \emph{all}
+outputs after replacing the producer at site \(s\) by \(t\in\word_w\).
+The intervention is at the producer. Every consumer, including every
+reconvergent path, sees the same \(t\). Define
+\begin{equation}
+ D_s(I,t,u) = [F_s(I,t)\ne F_s(I,u)], \qquad
+ L_k(t,u) = [\low_k(t)=\low_k(u)] .
+\end{equation}
+Here \(\low_k\) selects the \(k\) least significant bits and \(L_0\) is
+always true. Write \(y_s\) for the source word and \(r_s\) for its replacement.
+For a predicate \(G_s(I)\) and \(0\le k<w\), require
+\begin{align}
+ G_s(I) &\Longrightarrow y_s(I)=r_s(I), \label{eq:active}\\
+ &L_k(y_s(I),r_s(I)), \label{eq:low}\\
+ \neg G_s(I)\land L_k(t,u) &\Longrightarrow \neg D_s(I,t,u).
+ \label{eq:hidden}
+\end{align}
+All free variables are universally quantified. In particular,
+\(G_s\) is a fact to establish at the point of use. It places no restriction
+on callers.
+
+\lead{Proposition.} These obligations suffice for output equivalence.
+For simultaneous edits it suffices to establish~\eqref{eq:hidden} with
+the other selected producers cut to independent arbitrary words, each
+held equal in the two copies. The operands and predicates of each edit
+must be independent of the edited sites.
+
+\lead{Proof.} Fix \(I\). When \(G_s\) holds, substituting \(r_s\) leaves
+the word unchanged by~\eqref{eq:active}. Otherwise set \(t=y_s\) and
+\(u=r_s\). Equation~\eqref{eq:low} supplies the premise about the residue,
+so~\eqref{eq:hidden} gives equality at every output. For several sites,
+order the edits arbitrarily. At each step assign the other cut words their
+current values. They include the results of earlier edits and the original
+values at later sites. Independence preserves operands and predicates,
+and equality at consecutive steps is transitive. \hfill\rule{5pt}{5pt}
+
+\lead{Rejecting vacuity.} In the original context we require a witness for
+\(G_s\land L_k(t,u)\land D_s(I,t,u)\). When \(k>0\), a change to bit
+\(k-1\) alone must be observable outside the guard. This supplies evidence
+for the chosen prefix boundary. A separate whole-module check remains
+mandatory even when all local arguments succeed.
+\clearpage
+
+\section{Finding the condition}\label{sec:search}
+
+The pass first proposes plausible transformations. A verifier rebuilds
+the obligations from the original graph and the actual proposed patch.
+Synthesis and formal checking never consume a model's assessment of
+correctness.
+
+\lead{Which bits must survive?} For a proposed guard, query each bit \(j\)
+for the existence of a triple satisfying
+\begin{equation}
+ \neg G_s(I)\land D_s(I,t,u)\land (t\oplus u=2^j).
+\end{equation}
+Use \(k=0\) if no such triple exists, otherwise set \(k\) one above the
+highest witnessed index. Reject \(k=w\). Recheck the joint condition
+in~\eqref{eq:hidden} with arbitrary changes to the upper bits. A contiguous
+low residue is convenient for modular arithmetic, since
+\begin{equation}
+ \low_k(a b)=\low_k\bigl(\low_k(a)\,\low_k(b)\bigr).
+\end{equation}
+The same identity holds for sums and differences. Keeping an entire prefix
+can be expensive if the only extra observation is a high flag.
+
+\lead{Variable coefficients.} Let \(h\) be the highest bit with an
+observable toggle, and \(b(I)\) a multiplier operand extended to the result
+width. Project the relation \(D_s\land L_h\) onto \(b(I)\). Blocking each
+observed coefficient in turn can enumerate up to four distinct values.
+Only an unsatisfiable query for another value certifies completeness. The
+pass also tests narrower sign and zero extensions. With a larger domain it
+fits hypotheses of the form
+\begin{equation}
+ b = m\,z+c \pmod{2^w},\qquad
+ z=\operatorname{extend}(b[j+d-1:j]).
+ \label{eq:affine}
+\end{equation}
+For sampled pairs \((b_i,z_i)\), subtract the first equation to obtain
+\(m(z_i-z_0)=b_i-b_0\) modulo \(2^w\). The implementation intersects the
+resulting congruences and ranks short slices with sparse coefficients.
+A visible counterexample refines the fit for up to six rounds. If a fit
+survives, the word law is \(a(mz+c)=m(az)+ac\) modulo \(2^w\). The site
+proof separately checks the chosen slice, its sign extension and its use.
+
+\lead{Sharing.} A backward pass propagates demand from outputs through
+selects, parallel selects and bit masks. If proposed activations for two
+to four sites are mutually exclusive, preselecting operands can share the
+operator. A selectable subtraction uses \(a+\neg b+1\), where \(\neg b\)
+is the bitwise complement. A reversed subtraction complements the other
+operand. The pass proves exclusion and the site contract for each member,
+even when they feed different destinations.
+\clearpage
+
+\section{What a recovered encoding means}
+
+In the example on page one, \code{code} has eight bits and \code{sample}
+has seven. The design compares two permuted four-bit vectors. The signal
+\code{bad} is the reduction OR of their XOR. Playback additionally requires
+a two-bit mode to equal 2. The vectors are
+\begin{align*}
+ A&=(b_7,b_1,b_6,b_0), & B&=(b_3,b_5,b_2,b_4).
+\end{align*}
+All 256 coefficients remain legal. If the upper bits are needed then
+\(A=B\), which equates the high and low nibbles of the original code.
+Thus \(b=17z\), where \(z=\low_4(b)\). This relation admits 16 coefficients,
+including 255. The cheaper upper result uses a four-bit multiplier operand.
+
+\begin{center}
+\setlength{\fboxsep}{0pt}
+{\small\color{quiet}Product bit index, most significant first}\par\smallskip
+\newcommand{\hi}[1]{\colorbox{ink}{\makebox[24pt][c]{\rule[-5pt]{0pt}{18pt}\color{white}\small #1}}}
+\newcommand{\lo}[1]{\colorbox{gold}{\makebox[24pt][c]{\rule[-5pt]{0pt}{18pt}\color{ink}\small #1}}}
+\hi{14}\,\hi{13}\,\hi{12}\,\hi{11}\,\hi{10}\,\hi{9}\,\hi{8}\,\hi{7}\,\hi{6}\,\hi{5}\,\hi{4}\,\hi{3}\,\hi{2}\,\lo{1}\,\lo{0}\par
+\smallskip
+{\small\color{ink}13 guarded bits from \(17(az)\)\hspace{20pt}
+\color{quiet}2 unconditional bits from \(ab\)}
+\captionof{figure}{The tap reads both low bits on every cycle. A second,
+two-bit product supplies them. No change to the mode decoder is required.}
+\end{center}
+
+\lead{Observable versus incorrect.} If \(b=16\) and \(a=1\), replacing \(ab\) by
+\(17a\low_4(b)\) changes the internal word from 16 to 0 but leaves the tap
+unchanged. For \(b=1\) the shortcut changes 1 to 17, again preserving the
+tap. In fact \(17\equiv1\bmod 4\), so the same low bits also follow
+algebraically in this particular example. A bit can be observable even
+when a particular replacement happens to reproduce it. The implemented
+prefix method can retain redundant logic. The measured cost includes it. A subsequent variant
+proved the low bits directly and removed that product in RTL. The routed
+count remained 106 cells on all three placements.
+
+\lead{When the distinction is essential.} A signed example exposes the
+lowest three bits of a variable product. Its high result matters only at
+coefficient \(-3\). At sample 1 and coefficient 2, the correct low word
+is 2 while the unrestricted shortcut yields 5 modulo 8. Keeping the
+three-bit residue repairs the difference. In a separate example, the
+top product bit drives an overflow flag for every coefficient. At sample
+52 and gain 47 the original flag is 1, while replacing the gain by 4
+yields 0. The compiler keeps the original.
+
+\lead{Limits of the inference.} The affine fit and the grouping heuristic
+search a finite grammar. They do not characterize all possible arithmetic
+implementations or determine a global optimum. Every emitted circuit still
+faces the independent checks below.
+\clearpage
+\section{From a candidate to a measured implementation}\label{sec:experiment}
+
+The frozen build processes a self-contained Verilog file with Yosys.
+It elaborates processes and flattens the selected top. Four-state behavior,
+memories, state, an unfixed parameterized top and operations outside
+the supported subset are excluded. A graph can have up to 2,048 cells.
+Arithmetic candidates have result widths from 2 to 64 bits. The search
+visits at most 12 sites, considers up to 64 sharing groups, and can include
+six producers in one joint proposal.
+
+\lead{Acceptance sequence.} A candidate passes the following checks in
+order. A tool error, inconsistent answer or missing proof prevents its use.
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\item Construct the source and edited bit-vector graphs, plus the cut
+copies. Z3 and cvc5 must agree on all satisfiability queries~\cite{z3,cvc5}.
+They share one encoder. Parallel selects require a separate proof that no
+two choices overlap.
+\item Reopen the original file and emitted Verilog. Check their interfaces.
+Use a Yosys equivalence miter on all defined input words and confirm the
+exported Boolean formula is unsatisfiable with Yices. A live compiler pass
+also checks the emitted RTLIL it will install.
+\item Add identical input and output registers. Use the stock
+\code{synth\_ice40} flow~\cite{pnr}. Interpret the mapped look-up tables,
+carry primitives and registers in a second model. Prove the value captured
+after two rising edges equals the source function of the first sampled
+input for arbitrary initial register contents and subsequent inputs.
+\item Place and route using nextpnr for an iCE40 HX8K in a CT256 package.
+Use fixed pin assignments, one thread, 50\,MHz and seeds 19, 7 and 43.
+Require each side to meet the target, strictly fewer occupied logic cells
+on every pair, and no increase in any other reported resource.
+\end{enumerate}
+
+For the external add/subtract and constructed encoding examples, a further
+check recovers logic from each candidate's routed ASCII configuration with
+IceStorm~\cite{ice}. It checks clock polarity and connectivity, removes
+initial-value constraints, and repeats a two-edge sequential equivalence
+test against the registered reference.
+
+\lead{Evidence boundary.} Each accepted result has a separate audit that
+rebuilds a positional Verilog miter and exposes internal producer words
+as fresh ports in the source design. It checks liveness, the negative
+cut obligations and mutual exclusion with Yosys and Yices. It imports no
+optimizer code. The audits still share Yosys elaboration and device models.
+The measurements are static timing estimates for the registered harness.
+They establish no board timing or ASIC area claim.
+\clearpage
+
+\section{Coverage, cost and routed outcomes}\label{sec:outcomes}
+
+We fixed the implementation and evaluation protocol before obtaining the
+bodies of ten Yosys \code{opt\_share} fixtures~\cite{fixtures}. Their
+filenames were known. The other groups are a previously screened 40-file
+external inventory~\cite{rtlopt} and eight development cases, comprising
+seven constructed examples and a previously studied LLVM lowering.
+The add/subtract function occurs in similar form in two repositories.
+File-level means here are descriptive, without an independence assumption.
+
+For a file \(d\), let \(A_{d,s}\) and \(B_{d,s}\) be original and candidate
+logic cells on seed \(s\). The reported gain is
+\begin{equation}
+ g_d=\begin{cases}
+ 100\min_s(1-B_{d,s}/A_{d,s})&\mbox{if all gates pass},\\
+ 0&\mbox{otherwise}.
+ \end{cases}
+ \qquad \bar g=\frac{1}{N}\sum_{d=1}^N g_d .
+\end{equation}
+The first ranked proposal was the only trial per file. Files without a
+proposal remain in \(N\). Unmeasured area is never imputed.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Group & Files & Proved & Accepted & Beat control & Mean \(g_d\)\\
+\midrule
+Development & 8 & 7 & 5 & 5 & 24.64\%\\
+External inventory & 40 & 5 & 3 & 2 & 1.54\%\\
+Prospective fixtures & 10 & 2 & 2 & 2 & 5.50\%\\
+\midrule
+All files & 58 & 14 & 10 & 9 & 5.41\%\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Proved counts whole-module equivalences before physical
+acceptance. The control repeats the entire lowering without the arithmetic
+edit, measured separately for each accepted file.}
+\end{center}
+
+\lead{Where the other files went.} Of the 44 files without a proved
+proposal, 14 had no proposal in the budget, two incurred solver uncertainty,
+ten had unsupported state or cells, nine had unknown values, eight had
+parameterized tops and one failed frontend parsing. Of the fourteen proved
+proposals, two grew in area, one tied, and one original missed 50\,MHz.
+The last case had a worst measured clock of 39.8\,MHz.
+
+\lead{Elapsed cost.} The 58 job times sum to 5,438.9\,s. Of this,
+2,482.3\,s went to files left unchanged. The two largest divider searches
+alone took 660.7 and 816.7\,s. The median was 1.38\,s, reflecting many
+early exits. The control jobs added 1,002.4\,s and the learned-rule
+ablation added 5.4\,s. These are sums of elapsed job times on a shared
+host with some overlap. They exclude separate audits and are neither
+dedicated CPU seconds nor forecasts of deployment latency.
+\clearpage
+
+\section{What transferred, and what caused the savings?}\label{sec:transfer}
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Logic cells}&\multicolumn{2}{c}{Worst MHz}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+File & Original & Control & Edited & Original & Edited\\
+\midrule
+Separate channel products &180&180&131&115.5&89.8\\
+Interleaved coefficient &151&151&106&107.7&101.3\\
+Signed residue &147&147&65&105.5&153.4\\
+Two rates &160&160&59&110.6&166.3\\
+LLVM disjoint addition &33&33&26&272.1&655.3\\
+\midrule
+External add/subtract &96&95&68&164.2&180.6\\
+Eight-bit ALU &97&102&77&157.5&170.5\\
+Four-bit divider &50&\textbf{43}&44&83.3&80.3\\
+\midrule
+Fixture add/subtract &96&95&68&164.2&180.6\\
+Fixture concatenation &221&219&164&147.0&137.4\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Every accepted file. Logic-cell counts were constant
+across the three placements for these pairs. Clock columns show the minimum
+reported maximum frequency for each implementation.}
+\end{center}
+
+\lead{Transfer between repositories.} In the external module one bit
+selects the sum or difference of two 16-bit words. A later export test
+retained only the operation pair, result types, wrapping behavior, the
+required control relation and a source digest. A consumer fixture
+concatenates two selected pairs. The pass bound the exported rule twice,
+recomputed its guards and proved all four sites together. It used no
+model inference. The consumer saved 57 cells against the raw input and
+55 against the control. This explicit export experiment followed the
+frozen evaluation and reused files already measured there.
+
+\lead{Attribution.} The four-bit divider saved six cells against its
+input but used one more than its unedited control. The frozen acceptance
+criterion therefore overstates the number of useful arithmetic edits
+by at least one for this comparison. The subsequent export mode requires
+a win against both references. It also requires an isolatable rule.
+
+\lead{Learning boundary.} Only the disjoint addition template came from
+a frozen learned proposal. It replaces \(x+y\) by \(x\lor y\) when
+\(x\bitand y=0\). Removing that template eliminated the LLVM proposal.
+In contrast, a correct use on an enabled packet merger increased 67 cells
+to 68. The other improvements use engineered identities and solver-inferred
+conditions. This evaluation cannot rank training feedback strategies.
+\clearpage
+
+\section{Interpretation and reproducibility}
+
+\lead{Related work.} SAT-based computation of internal don't-cares
+predates this study~\cite{odc}. Yosys includes SAT-based resource sharing
+and a pass for mutually exclusive cells~\cite{share}. Verified RTL
+rewriting and the inference of reusable equational rules have substantial
+precedent~\cite{rover,ruler}. The combination evaluated here uses a
+shared-word intervention, explicit low-bit retention, and separate checks
+of the delivered artifact and its physical cost. The stock synthesis flow
+is the measured baseline. We did not exhaust alternative synthesis scripts
+or commercial optimizers.
+
+\lead{Failures matter.} Eight of the ten prospective fixtures were
+initially refused for unknown values. A post-evaluation variant proved an
+implicit default unreachable for one exhaustive decoder. The resulting
+edit still failed the area comparison. For the other seven fixtures it
+found primary inputs that reached an unknown default. These additional
+checks leave the original table unchanged. Testing a wider grammar on
+this same suite would be development work.
+
+\lead{Reproduction.} The frozen implementation is revision
+\code{1a9408450fd9}. The archived sources include upstream paths and
+digests. The evidence contains per-file decisions, rejected trials,
+solver inputs, mapped networks, timing reports and configuration images.
+The independent checker verified 19 producer sites across ten accepted
+jobs. Replay requires matching tools and a fresh run directory. The
+release distinguishes replay of the frozen panel from later rule export
+and decoder diagnostics.
+
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{10}
+\setlength{\itemsep}{1.7pt}
+\bibitem{odc} A. Mishchenko and R. K. Brayton.
+\href{https://people.eecs.berkeley.edu/~alanmi/publications/2004/iwls04_satdc.pdf}{SAT-Based Complete Don't-Care Computation for Network Optimization}. IWLS, 2004.
+\bibitem{share} Yosys contributors. \href{https://yosyshq.readthedocs.io/projects/yosys/en/0.38/cmd/share.html}{SAT-based resource sharing} and \href{https://github.com/YosysHQ/yosys/blob/ad144c7065c262b0fc5efa8cfab6f8c642a44183/passes/opt/opt_share.cc}{mutually exclusive cell merging}. Command manual and source.
+\bibitem{rover} S. Coward, T. Drane and G. A. Constantinides.
+ROVER: RTL Optimization via Verified E-Graph Rewriting. \arx{2406.12421}, 2024.
+\bibitem{ruler} C. Nandi et al. Rewrite Rule Inference Using Equality Saturation. \arx{2108.10436}, 2021.
+\bibitem{z3} L. de Moura and N. Bj{\o}rner.
+\href{https://www.microsoft.com/en-us/research/publication/z3-an-efficient-smt-solver/}{Z3: An Efficient SMT Solver}. TACAS, 2008.
+\bibitem{cvc5} H. Barbosa et al.
+\href{https://cs.stanford.edu/~preiner/publications/2022/BarbosaBBKLMMMN-TACAS22.pdf}{cvc5: A Versatile and Industrial-Strength SMT Solver}. TACAS, 2022.
+\bibitem{pnr} D. Shah et al. Yosys+nextpnr: an Open Source Framework from Verilog to Bitstream for Commercial FPGAs. \arx{1903.10407}, 2019.
+\bibitem{ice} Project IceStorm contributors.
+\href{https://prjicestorm.readthedocs.io/en/latest/overview.html}{Project IceStorm documentation}. Configuration format and tools.
+\bibitem{fixtures} Yosys contributors.
+\href{https://github.com/YosysHQ/yosys/tree/ad144c7065c262b0fc5efa8cfab6f8c642a44183/tests/opt}{Optimization regression tests}. Revision \code{ad144c7065c2}.
+\bibitem{rtlopt} Y. Lu et al. A New Benchmark for the Appropriate Evaluation of RTL Code Optimization. \arx{2601.01765}, 2026. \href{https://github.com/hkust-zhiyao/RTL-OPT/tree/25e4bbe052f02fde7f34eb8c3e37a7656e7dce20/benchmark}{Sources at \code{25e4bbe052f0}}.
+\end{thebibliography}
+\endgroup
+\end{document}
