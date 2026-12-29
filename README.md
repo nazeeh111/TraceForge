@@ -1,5 +1,38 @@
 # TraceForge
 
+Give TraceForge a combinational Verilog module. It looks for arithmetic that a control signal makes unnecessary, proves the condition where the operation occurs, and returns a smaller circuit if it still meets the chosen clock. Otherwise you get the original bytes. You can run it from the command line or inside Yosys.
+
+[Run the Yosys pass](docs/rtl.md) · [Examples](examples/rtl) · [RTL evaluation protocol](rtl_study/PROTOCOL.md) · [Original learning study](#replay-the-learned-rewrite)
+
+## Try an unmodified module
+
+Use Python 3.11+ with Yosys, nextpnr-ice40, Z3, cvc5 and yices-sat on PATH. There are no runtime Python package dependencies. From the repository root, run
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+traceforge rtl examples/rtl/rtl-opt/add_sub.v --mhz 50 --seeds 19,7,43 --out job
+traceforge replay job --source examples/rtl/rtl-opt/add_sub.v
+```
+
+Open `job/report.html` for the guard, protected bits, concrete counterexamples and timing measurements. Use `job/result.v` as the implementation. Add `--readback` with IceStorm installed to prove the logic extracted from each passing FPGA configuration. For a fast diagnosis without placement, run `traceforge rtl examples/rtl/live_flag.sv --inspect`.
+
+The [original add/subtract module](examples/rtl/rtl-opt/add_sub.v) from RTL-OPT used 96 logic cells in development. Sharing one carry chain used 68. Both met 50 MHz on the same pins and three seeds. A [second example](examples/rtl/interleaved.sv) has an unrestricted eight-bit coefficient. The compiler discovered that whenever the high product bits matter, the coefficient equals 17 times its low nibble. It narrowed one multiplier input and preserved a two-bit tap on every input, reducing 151 cells to 106.
+
+The comparison uses registered I/O on an iCE40 HX8K CT256. A lower maximum frequency can still meet the required target. These selected examples illustrate what works. The [RTL guide](docs/rtl.md) covers limits, failed edits, the fixed pin map and how to repeat the proofs. The new integration includes one frozen learned addition rule alongside engineering rules and solver-inferred conditions. It runs without model inference.
+
+## Load the native pass
+
+```sh
+traceforge plugin -o traceforge.so
+yosys -m ./traceforge.so -p 'read_verilog -sv examples/rtl/residue.sv; hierarchy -top residue; traceforge -mhz 50 -out signed-job; write_verilog -noattr installed.v'
+```
+
+This requires a matching Yosys development installation and C++ compiler. The pass only replaces the live top after equivalence and routing. The scratchpad entry `traceforge.changed` reports the decision. A signed example with a three-bit monitor and opposite bus directions reduced 147 cells to 65 at 50 MHz.
+
+## Original learning experiment
+
 TraceForge turns a model's suggested replacement expression into a typed, reusable circuit rule. It rebuilds the proof from the caller's source, checks the rule at each use, proves the emitted Verilog and compares routed area at a common clock. Deployment uses no model inference.
 
 **One rule transferred from a five-bit discovery problem to an eight-bit LLVM circuit.** The compiler replaced a carry chain with bitwise OR, saving 7 of 33 routed logic cells at 50 MHz. All 65,536 input pairs remained legal. The gain held on three placement seeds.
@@ -55,7 +88,7 @@ The [second study](followup/README.md) kept 128 new LLVM circuit families separa
 
 [Both panels](viewer/README.md) can be explored offline. The [site checker](scripts/check_steps.py) independently reconstructed all 79 distinct applied transformations. An additional [post-synthesis audit](docs/mapped.md) proved all 230 registered primary implementations against their input specifications.
 
-## Optimize another design
+## Optimize a word program with the v0.1 frontend
 
 ```sh
 traceforge optimize examples/merge.v --rules rules/expert.json --out .work/merge

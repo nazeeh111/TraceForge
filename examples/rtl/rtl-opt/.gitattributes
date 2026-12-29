@@ -1,0 +1,2 @@
+# Preserve upstream whitespace for exact source comparisons.
+*.v -text -whitespace

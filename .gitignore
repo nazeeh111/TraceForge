@@ -11,3 +11,8 @@ dist/
 .DS_Store
 .env*
 tmp/
+
+# Local plugin and per-design jobs may contain private HDL.
+traceforge.so
+*.traceforge/
+*.traceforge-[0-9]*/

@@ -1,0 +1,27 @@
+{
+  "name": "r591bdc88e074f4a11_u5_u8",
+  "width": 8,
+  "signed": false,
+  "overflow": "wrap",
+  "lhs": [
+    "add",
+    "x",
+    "y"
+  ],
+  "rhs": [
+    "or",
+    "x",
+    "y"
+  ],
+  "when": [
+    [
+      "eq",
+      [
+        "and",
+        "x",
+        "y"
+      ],
+      0
+    ]
+  ]
+}

@@ -1,0 +1,23 @@
+# Conditional arithmetic integration test
+
+This is an engineering evaluation. Feedback-model inference and training are disabled. The separate v0.1.0 experiment controls the learning question. The new compiler has one frozen model-origin template and several engineering templates. Attribute changes from mapping, lowering and the new templates separately.
+
+## Before opening the additional fixtures
+
+Pin the compiler and this file in Git before obtaining the prospective fixture bodies. Test the following groups independently, with each source file retained byte for byte.
+
+* **Development examples.** All seven modules in examples/rtl/*.sv plus the previously measured LLVM example in examples/transfer/original.v. The modules were designed to test mechanisms. Two served as negative physical examples during development.
+* **External inventory.** All 40 revision-pinned rows in results/coverage.json at hkust-zhiyao/RTL-OPT commit 25e4bbe052f02fde7f34eb8c3e37a7656e7dce20. The earlier restricted frontend already screened the inventory. During development the new integration examined add_sub, addr_calcu, adder_select, alu_8bit, mul_const, mul_subexpression and mult_if. Prior work also used the four sub_* examples. No new holdout claim applies to this inventory.
+* **Prospective integration tests.** Every Verilog file with the prefix tests/opt/opt_share_ in YosysHQ/yosys commit ad144c7065c262b0fc5efa8cfab6f8c642a44183. The ten filenames were selected from the repository tree before retrieving the file contents. The suffixes are add_sub, cat, cat_multiuser, diff_port_widths, extend, large_pmux_cat, large_pmux_cat_multipart, large_pmux_multipart, large_pmux_part and mux_tree. No exclusions after seeing the outcomes. The small public suite exercises the optimization pass. It is not a random sample of hardware projects.
+
+Each file is a single self-contained compilation unit. Use the automatic root rule. Do not edit the inputs, expand test macros externally, specialize top parameters, manually select a better submodule, hand-supply a predicate, weaken the proof, or tune the search for a measured design. Count every file in its group's denominator. For a multi-root unit with no unique inferred top, return the input. Recoverable infrastructure incidents require an explicit retry entry and identical settings. Report any engineering correction made after the freeze separately.
+
+## Objective and cost
+
+Use the first ranked set of proposals per design. Run normal synthesis on the supplied artifact and emitted artifact with the same registered harness, fixed pin assignment, Yosys synth_ice40 and nextpnr-ice40 HX8K CT256. Use a 50 MHz target and placement seeds 19, 7 and 43 with one nextpnr thread. Use a 600 second timeout per external invocation with the compiler's shorter search and proof limits. Require all requested placements to pass. For the add_sub external example and the interleaved development example additionally extract the candidate configuration for all three seeds and re-prove the registered outputs. Run that extra check on these two regardless of the expected benefit. Record actual time for rejected proposals.
+
+The primary metric is the arithmetic mean of per-file verified saving percentages. Each accepted design contributes the smallest percentage reduction across placement pairs. Each refusal, timeout, uncovered case, clock violation, resource increase or tie contributes zero. Also report absolute logic cells for each placement and the minimum achieved clock for each side. No estimate of measurements on unsupported designs enters the calculation. Neither Pareto improvement in maximum frequency nor board sign-off is implied.
+
+For each accepted file, run a separate **normalization control** with the same elaboration, JSON round trip, opt -full, Verilog emission, proofs and registered routes without editing any arithmetic. Compare it to both the original and winner. If a control does not meet the target or cannot be verified, mark the within-control contrast unavailable. For any accepted file using the learned rule, remove it and repeat the identical search budget with the same inputs. Keep the ablation separate from the normalization control. These comparisons do not establish a training effect.
+
+Checkpoint by design and phase. Record the tool versions, hash of every input, sites, trial, solver and route statuses, and wall times. A completed design may be resumed only after verifying input, settings and evidence digests. Preserve failed attempts. If a timeout leaves a job incomplete, keep it outside the published result and record the retry. Release all positive proof jobs, per-row decisions including negative cases, scripts and sources with their licenses.
