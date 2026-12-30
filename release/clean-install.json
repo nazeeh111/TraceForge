@@ -1,0 +1,200 @@
+{
+  "commit": "a06ff90d6066d69713d687266f62536fa398617a",
+  "platform": "macOS arm64",
+  "python": "3.13.2",
+  "wheel": "traceforge-0.2.0-py3-none-any.whl",
+  "wheel_sha256": "b31ad6c17909bc2f0bd09547dc48de39870e0c60f6232cd2636d209a601e33d9",
+  "clean_github_checkout": true,
+  "isolated_install": true,
+  "no_runtime_python_dependencies": true,
+  "entry_points": [
+    "traceforge",
+    "traceforge-rtl"
+  ],
+  "tools": {
+    "yosys": "Yosys 0.70+219 (git sha1 5053d0e26, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)",
+    "nextpnr-ice40": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version nextpnr-0.11.1-79-g22c5adf4)",
+    "z3": "Z3 version 4.15.5 - 64 bit",
+    "cvc5": "This is cvc5 version 1.0.1-dev.2.77d0bec48 [git 77d0bec48 on branch main with local modifications]",
+    "yices-sat": "Yices 2.7.0. Copyright SRI International.",
+    "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-670-g2b8d42dc0-dirty)",
+    "tectonic": "Tectonic 0.17.0"
+  },
+  "passed_tests": 55,
+  "first_study_freeze": "8c919c346a3f54f64db5750d40bcd1ed88851695acedd1b16a9c720a091b9dd0",
+  "second_study_freeze": "40fa8cea768f60550f60c862ccf2718a70c5dfc5649ae21884f6efa63c97499a",
+  "original_study_decisions": 18770,
+  "rtl_panel": {
+    "compiler": "1a9408450fd9450493de9950da07442d2979c6ac",
+    "groups": {
+      "examples": {
+        "count": 8,
+        "proved": 7,
+        "accepted": 5,
+        "beats_control": 5,
+        "mean_gain_pct": 24.642872607853093,
+        "elapsed_seconds": 2239.342,
+        "control_seconds": 590.445,
+        "ablation_seconds": 5.441,
+        "outcomes": {
+          "accepted": 5,
+          "area tie or increase": 2,
+          "no proposal": 1
+        }
+      },
+      "rtlopt": {
+        "count": 40,
+        "proved": 5,
+        "accepted": 3,
+        "beats_control": 2,
+        "mean_gain_pct": 1.54463058419244,
+        "elapsed_seconds": 2906.962,
+        "control_seconds": 257.745,
+        "ablation_seconds": 0,
+        "outcomes": {
+          "accepted": 3,
+          "area tie or increase": 1,
+          "baseline timing": 1,
+          "frontend syntax": 1,
+          "no proposal": 13,
+          "parameterized top": 8,
+          "uncertain search": 2,
+          "unknown value": 1,
+          "unsupported state or cell": 10
+        }
+      },
+      "yosys": {
+        "count": 10,
+        "proved": 2,
+        "accepted": 2,
+        "beats_control": 2,
+        "mean_gain_pct": 5.495852187028658,
+        "elapsed_seconds": 292.582,
+        "control_seconds": 154.252,
+        "ablation_seconds": 0,
+        "outcomes": {
+          "accepted": 2,
+          "unknown value": 8
+        }
+      },
+      "all": {
+        "count": 58,
+        "proved": 14,
+        "accepted": 10,
+        "beats_control": 9,
+        "mean_gain_pct": 5.411840105186361,
+        "elapsed_seconds": 5438.886,
+        "control_seconds": 1002.442,
+        "ablation_seconds": 5.441,
+        "outcomes": {
+          "accepted": 10,
+          "area tie or increase": 3,
+          "baseline timing": 1,
+          "frontend syntax": 1,
+          "no proposal": 14,
+          "parameterized top": 8,
+          "uncertain search": 2,
+          "unknown value": 9,
+          "unsupported state or cell": 10
+        }
+      }
+    }
+  },
+  "rtl_installation": {
+    "learned": {
+      "top": "llvm_add_add_and_xor",
+      "source_sha256": "1876e0b16ddf6f2b3985f3ead30a0b93cb99133dc1ed1feb8d86daa8e9ff1cd3",
+      "result_sha256": "656b6b59f5c86f29798b39a9e6c224935cde27e7a0d550751dcbcfece0810a65",
+      "whole": "unsat",
+      "inactive_cuts": "unsat",
+      "sites": 1,
+      "nonvacuity": 1,
+      "adverse_cases": 1,
+      "placement_pairs": 3,
+      "gain_pct": 21.21212121212121
+    },
+    "exhaustive_inputs": 65536,
+    "unchanged_rtlil": true,
+    "ablation": true,
+    "exported": {
+      "top": "add_sub",
+      "source_sha256": "3e24786b2d37cbd97e8c69805d4686f50eb1c188bc68bb0acc5e555600041b96",
+      "result_sha256": "94de56516beda0731fc5d150937ebe05058c7c71b5a514585b1f728c49a95d9e",
+      "whole": "unsat",
+      "inactive_cuts": "unsat",
+      "sites": 2,
+      "nonvacuity": 2,
+      "adverse_cases": 3,
+      "placement_pairs": 3,
+      "gain_pct": 29.166666666666668
+    },
+    "consumer": {
+      "top": "opt_share_test",
+      "source_sha256": "713e0cb09cf1e3429c501eebfb26698e49ceee81b698d503e245526c882b5f5c",
+      "result_sha256": "e214a593be062a776dbfde1fb3b748692342c5985a922e2cddc6139e20d12482",
+      "whole": "unsat",
+      "inactive_cuts": "unsat",
+      "sites": 4,
+      "nonvacuity": 4,
+      "adverse_cases": 6,
+      "placement_pairs": 3,
+      "gain_pct": 25.79185520361991
+    },
+    "verilog_sha256": "9053cc1b857eb4a4863b34a3503db84d63040e4f27e587d47ff375800d4c6f1a",
+    "original_to_installed": "unsat",
+    "original_cells": [
+      221,
+      221,
+      221
+    ],
+    "control_cells": [
+      219,
+      219,
+      219
+    ],
+    "installed_cells": [
+      164,
+      164,
+      164
+    ],
+    "replay": {
+      "equivalent": true,
+      "routed": true,
+      "result_sha256": "9053cc1b857eb4a4863b34a3503db84d63040e4f27e587d47ff375800d4c6f1a",
+      "top": "opt_share_test"
+    }
+  },
+  "controls_test": {
+    "checked": 13,
+    "thresholds": 91
+  },
+  "browser_layout": "not checked",
+  "papers": [
+    {
+      "source_sha256": "bb3d54044f3a0fedb9675f479c269c07851503158a3d742439eed5bfbf2e9a34",
+      "tex_sha256": "2bda260de0a7b445aeef925dde842366d9232801641959f13f69648db46a56d5",
+      "pdf_sha256": "bf0d679f95946555a8f1d3b113d322a0c870f21b1619b241c9fe90f493717e02",
+      "engine": "tectonic",
+      "compiled_from": [
+        "main.tex"
+      ],
+      "pages": 8
+    },
+    {
+      "source_sha256": "e6fc14908db03450e5bac5d037af9a428fc2f0db885bd2bc94caf8def9d4c27a",
+      "tex_sha256": "9ed3db0d5caf975dbad96f33f8616800aca3475c454fde76f85c36cd8f7de455",
+      "pdf_sha256": "4a0a20bdeda3ec54309e9b37e538a460c1de2def684226fc9ad435c62ea4ccc6",
+      "engine": "tectonic",
+      "compiled_from": [
+        "main.tex"
+      ],
+      "pages": 13
+    }
+  ],
+  "checked_pages": [
+    8,
+    13
+  ],
+  "recompiled_from_bundles": true,
+  "replay_command": "python -I scripts/accept_rtl.py --full"
+}
