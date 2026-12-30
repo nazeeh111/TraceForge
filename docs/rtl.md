@@ -96,3 +96,11 @@ See [the package](../src/traceforge_rtl), [negative and mutation tests](../tests
 Add `--distill` to a full run. An edit is exportable only when it beats both the original and the unedited lowering and the winning edit uses a single isolatable rule type and shape. A successful job writes `rules.json`. Supply the file or its job directory to `--reuse`. This restricts candidates to the supplied library. A guarded product can bind to either operand order. Preserved bits and control signals are inferred afresh. The new design still faces the same full proofs, routing and no-edit control. In Yosys use `-distill -out DIR` or `-reuse FILE`. See the [two-repository walkthrough](../proofs/portable/README.md).
 
 The current implementation can handle unknowns confined to a parallel mux default after proving that no input can activate it, including in the two-copy obligations. A reachable unknown remains unsupported. Large graphs prioritize sharing groups and stop repeated uncertain searches. These are changes after the [frozen evaluation](../rtl_study/README.md). The offline report uses `uN` and `sN` for unsigned and signed words of width N. Literal values in the counterexamples are raw bit patterns in decimal. The timing slider compares the existing placements to a hypothetical threshold. It performs no extra placement and never changes the acceptance decision.
+
+## Minimize disk usage
+
+Use `traceforge rtl chip.sv --result-only -o smaller.v` to keep just the output. All verification and route checks still run. Temporary evidence is removed on exit. Use a fresh output path. This mode cannot export a rule or retain a report. The Yosys pass already discards temporary files unless you supply `-out`.
+
+## Check an installation
+
+From a checkout with the installed wheel and FPGA tools on PATH, run `python -I scripts/accept_rtl.py --full`. This includes an exhaustive 65,536-case LLVM simulation, a live native-pass refusal with byte-identical RTLIL, the learned-rule ablation, cross-repository rule export and reuse, and a fresh miter between the original Verilog and what Yosys installed. It uses temporary directories and removes them on exit. The optional HTML test `node scripts/check_rtl_report.cjs` checks local evidence links and compares the slider logic against the measured placements. It does not render a browser.

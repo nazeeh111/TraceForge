@@ -53,6 +53,11 @@ def parser(internal=False):
     cli = sub.add_parser("rtl", help="optimize a self-contained .v or .sv module")
     cli.add_argument("source", type=Path)
     cli.add_argument(
+        "--result-only",
+        action="store_true",
+        help="with -o, discard the proof directory after verifying the output",
+    )
+    cli.add_argument(
         "-o", "--output", type=Path, help="also write a new standalone file, or - for stdout"
     )
     cli.add_argument("--json", action="store_true", help="print the full report")
@@ -163,11 +168,17 @@ def run(args):
     require(
         native or output != Path("-") or not args.json, "choose either Verilog or JSON on stdout"
     )
+    transient = native or args.result_only
+    if not native and transient:
+        require(
+            output is not None and args.out is None and not args.distill and not args.inspect,
+            "--result-only needs -o and cannot export a job, rules or inspection",
+        )
     raw = args.source.read_bytes()
     with tempfile.TemporaryDirectory(prefix="tf-pass-") as tmp:
         out = args.out
         if out is None:
-            if native:
+            if transient:
                 out = Path(tmp) / "job"
             else:
                 base = Path(args.source.stem + ".traceforge")
@@ -206,7 +217,7 @@ def run(args):
         if not native and args.json:
             print(dump(report), end="")
         elif not args.quiet:
-            print(describe(report, out if args.out or not native else None), file=sys.stderr)
+            print(describe(report, out if args.out or not transient else None), file=sys.stderr)
         if report["decision"] != "replace" and (native or not args.inspect):
             return 2
         return 0

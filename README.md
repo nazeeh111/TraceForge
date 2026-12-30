@@ -16,7 +16,7 @@ traceforge rtl examples/rtl/rtl-opt/add_sub.v --mhz 50 --seeds 19,7,43 --out job
 traceforge replay job --source examples/rtl/rtl-opt/add_sub.v
 ```
 
-Open `job/report.html` for the guard, protected bits, concrete counterexamples and timing measurements. Use `job/result.v` as the implementation. Add `--readback` with IceStorm installed to prove the logic extracted from each passing FPGA configuration. For a fast diagnosis without placement, run `traceforge rtl examples/rtl/live_flag.sv --inspect`.
+Open `job/report.html` for the guard, protected bits, concrete counterexamples and timing measurements. Use `job/result.v` as the implementation. For low disk usage, `traceforge rtl chip.sv --result-only -o smaller.v` keeps only the output and runs the same checks. Add `--readback` with IceStorm installed to prove the logic extracted from each passing FPGA configuration. For a fast diagnosis without placement, run `traceforge rtl examples/rtl/live_flag.sv --inspect`.
 
 The [original add/subtract module](examples/rtl/rtl-opt/add_sub.v) from RTL-OPT used 96 logic cells in development. Sharing one carry chain used 68. Both met 50 MHz on the same pins and three seeds. A [second example](examples/rtl/interleaved.sv) has an unrestricted eight-bit coefficient. The compiler discovered that whenever the high product bits matter, the coefficient equals 17 times its low nibble. It narrowed one multiplier input and preserved a two-bit tap on every input, reducing 151 cells to 106.
 
